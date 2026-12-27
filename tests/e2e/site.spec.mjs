@@ -46,9 +46,12 @@ test('questionnaire complet jusqu’aux résultats', async ({ page }) => {
   const scores = (await page.locator('ol.resultats .score strong').allTextContents()).map((t) => parseInt(t, 10));
   expect(scores.length).toBeGreaterThan(5);
   expect(scores).toEqual([...scores].sort((a, b) => b - a));
-  // Les programmes sont montrés à part, sans score, par ordre alphabétique.
+  // Les programmes sont montrés à part, sans score, du plus au moins de points communs.
   await expect(page.getByRole('heading', { name: 'Et les programmes ?' })).toBeVisible();
   await expect(page.getByText(/Comme vous sur \d+ sujet/).first()).toBeVisible();
+  const communs = (await page.locator('ol.programmes > li').allTextContents()).map((t) => t.match(/Comme vous sur (\d+) sujets?, pas comme vous sur (\d+)/).slice(1).map(Number));
+  expect(communs.length).toBeGreaterThan(5);
+  expect(communs).toEqual([...communs].sort((a, b) => b[0] - a[0] || a[1] - b[1]));
   await page.getByText('Lire les citations').first().click();
   await expect(page.locator('.positions li').first()).toBeVisible();
   await page.getByText('Comparer question par question').first().click();
@@ -139,7 +142,11 @@ test('revenir en arrière garde la réponse, utilisable au clavier', async ({ pa
 test('le contexte d’une question s’ouvre et reste accessible', async ({ page }) => {
   await page.goto('index.html');
   await page.getByRole('button', { name: 'Commencer' }).click();
-  await page.getByText('Mieux comprendre').click();
+  await expect(page.getByRole('heading', { name: 'Les dates à retenir' })).toBeHidden();
+  // Déjà ouvert à côté de la question sur grand écran, replié sur téléphone.
+  const ouvert = await page.evaluate(() => matchMedia('(min-width:70rem)').matches);
+  await expect(page.getByRole('heading', { name: 'Les arguments pour' })).toBeVisible({ visible: ouvert });
+  if (!ouvert) await page.getByText('Mieux comprendre').click();
   await expect(page.getByRole('heading', { name: 'Les arguments pour' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Les arguments contre' })).toBeVisible();
   await sansDebordement(page);
@@ -186,6 +193,17 @@ test('le résultat s’imprime avec les réponses données', async ({ page }) =>
   await expect(page.locator('header.site')).toBeHidden();
   await expect(page.locator('#quiz button').first()).toBeHidden();
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(255, 255, 255)');
+});
+
+test('le contexte refermé sur grand écran le reste à la question suivante', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await page.goto('index.html');
+  await page.getByRole('button', { name: 'Commencer' }).click();
+  await page.getByText('Mieux comprendre').click();
+  await expect(page.locator('.contexte')).not.toHaveAttribute('open');
+  await page.getByRole('button', { name: 'Passer' }).click();
+  await expect(page.locator('.etape')).toContainText('Question 2');
+  await expect(page.locator('.contexte')).not.toHaveAttribute('open');
 });
 
 test('chaque page a un aperçu de partage complet', async ({ page, request }) => {

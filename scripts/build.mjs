@@ -32,7 +32,7 @@ const PAGES = [['index.html', 'Questionnaire'], ['comparer.html', 'Comparer'], [
 const STATIQUES = ['axes.mjs', 'fiches.mjs', 'filtre.mjs', 'quiz.mjs', 'score.mjs', 'style.css'];
 const VERSION = createHash('sha256').update(STATIQUES.map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')).join('')).digest('hex').slice(0, 10);
 const versionner = (s) => s.replace(/((?:href|src)="|from '\.\/)([a-z]+\.(?:mjs|css))(?=["'])/g, `$1$2?v=${VERSION}`);
-const LARGES = new Set(['comparer.html', 'candidats.html', 'programmes.html', 'votes.html']);
+const LARGES = new Set(['index.html', 'comparer.html', 'candidats.html', 'programmes.html', 'votes.html']);
 function page(fichier, titre, description, contenu, script = '') {
   const nav = PAGES.map(([f, t]) => `<li><a href="${f}"${f === fichier ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
   return `<!DOCTYPE html>
@@ -107,6 +107,7 @@ const donneesQuiz = {
 };
 const accueil = page('index.html', 'Sur pièces 2027 : comparez vos avis aux votes des partis', 'Un questionnaire sur la présidentielle 2027 fondé sur les votes réels des partis à l’Assemblée et au Parlement européen.', `
 <h1>Présidentielle 2027 : comparez vos avis aux votes réels des partis</h1>
+<div class="accueil">
 <div id="quiz">
 <h2>${questions.length} questions sur ${themes.length} thèmes</h2>
 <p>Chaque question correspond à un vote public de l’Assemblée nationale ou du Parlement européen. Pour chacune, vous voyez ce que change votre réponse, et vous pouvez ouvrir le contexte et les arguments des deux camps.</p>
@@ -132,6 +133,7 @@ const accueil = page('index.html', 'Sur pièces 2027 : comparez vos avis aux vot
 <noscript><p class="note">Le questionnaire a besoin de JavaScript. Les fiches des candidats et les votes restent consultables sans.</p></noscript>
 <p class="note">Le résultat mesure une proximité avec des votes passés, puis montre à part ce que disent les programmes. Il ne dit pas pour qui voter.</p>
 </div>
+<section class="dates carte">
 <h2>Les dates à retenir</h2>
 <ul>
 <li>Fin janvier 2027 : décret de convocation des électeurs. Les parrainages peuvent être envoyés dès le lendemain.</li>
@@ -139,7 +141,9 @@ const accueil = page('index.html', 'Sur pièces 2027 : comparez vos avis aux vot
 <li>11 avril 2027 : premier tour.</li>
 <li>25 avril 2027 : second tour.</li>
 </ul>
-<p class="doux">Sources : ${lien('https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1', 'Élysée, 23 décembre 2026')} et ${lien('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/', 'Toute l’Europe')}. Certains territoires d’outre-mer votent la veille.</p>`,
+<p class="doux">Sources : ${lien('https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1', 'Élysée, 23 décembre 2026')} et ${lien('https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/', 'Toute l’Europe')}. Certains territoires d’outre-mer votent la veille.</p>
+</section>
+</div>`,
 `<script type="application/json" id="donnees">${JSON.stringify(donneesQuiz).replace(/</g, '\\u003c')}</script>
 <script type="module" src="quiz.mjs"></script>`);
 
@@ -420,7 +424,7 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <li>Chaque position s’appuie sur une phrase exacte du programme, avec un lien. Un contrôle hebdomadaire vérifie que la phrase figure toujours à cette adresse.</li>
 <li>« D’accord » et « pas d’accord » se rapportent à notre énoncé. C’est notre lecture de la phrase, que vous pouvez vérifier.</li>
 <li>« En parle sans trancher » signifie que le texte aborde le sujet, mais propose autre chose ou ne répond pas à la question précise.</li>
-<li>Les programmes n’entrent pas dans le score. Ils sont trop inégaux : certains comptent des centaines de pages, d’autres un tract.</li>
+<li>Les programmes n’entrent pas dans le score. Ils sont trop inégaux : certains comptent des centaines de pages, d’autres un tract. Après le questionnaire, ils sont rangés selon le nombre de points communs avec vous, puis selon le nombre de désaccords. Chaque sujet compte une fois, même si vous l’avez marqué comme important. Cet ordre avantage donc les programmes qui abordent beaucoup de nos questions : avec des réponses au hasard, celui de Jean-Luc Mélenchon arrive premier dans 62 % des cas en version courte et 93 % en version complète.</li>
 <li>Nous ne citons que les programmes, pas les déclarations dans la presse.</li>
 </ul>
 <h2 id="familles">Les familles politiques</h2>

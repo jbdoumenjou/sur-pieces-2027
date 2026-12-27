@@ -1,5 +1,5 @@
 import { placer, ZONES } from './axes.mjs';
-import { classer, MIN_REPONSES } from './score.mjs';
+import { classer, MIN_REPONSES, rangerProgrammes } from './score.mjs';
 
 const donnees = JSON.parse(document.getElementById('donnees').textContent);
 const zone = document.getElementById('quiz');
@@ -20,7 +20,7 @@ const retenues = () => Object.fromEntries(questions.filter((q) => reponses[q.id]
 function el(nom, attrs = {}, ...enfants) {
   const n = document.createElement(nom);
   for (const [k, v] of Object.entries(attrs)) {
-    if (k === 'onclick') n.addEventListener('click', v);
+    if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
     else if (v === true) n.setAttribute(k, '');
     else if (v !== false && v !== null) n.setAttribute(k, v);
   }
@@ -35,6 +35,10 @@ function afficher(...noeuds) {
   titre.focus();
 }
 
+// Sur grand écran, le contexte est affiché à côté de la question, sauf si la personne l'a refermé.
+const grandEcran = matchMedia('(min-width:70rem)');
+let contexteVoulu = true;
+
 function montrerQuestion() {
   const q = questions[index];
   const r = reponses[q.id];
@@ -48,15 +52,15 @@ function montrerQuestion() {
   const bouton = (texte, valeur) =>
     el('button', { type: 'button', class: 'reponse', 'aria-pressed': String(r?.valeur === valeur && valeur !== null), onclick: () => repondre(valeur) }, texte);
   const nb = Object.keys(retenues()).length;
-  afficher(
+  afficher(el('div', { class: 'question' }, el('div', {},
     el('p', { class: 'etape' }, `Question ${index + 1} sur ${questions.length}`),
     el('ul', { class: 'tags', 'aria-label': 'Sujets' }, ...q.sujets.map((s) => el('li', {}, s))),
     el('progress', { max: questions.length, value: index, 'aria-label': 'Avancement du questionnaire' }),
     el('h2', { class: 'enonce' }, q.enonce),
     el('ul', { class: 'sens' }, el('li', {}, el('strong', {}, 'D’accord : '), q.accord), el('li', {}, el('strong', {}, 'Pas d’accord : '), q.desaccord)),
     el('div', { class: 'choix' }, bouton('D’accord', 1), bouton('Pas d’accord', -1), bouton('Passer', null)),
-    el('p', {}, el('label', {}, el('input', { type: 'checkbox', id: 'important', checked: Boolean(r?.important) }), ' Ce sujet compte double pour moi')),
-    el('details', { class: 'contexte' }, el('summary', {}, 'Mieux comprendre : situation et arguments'),
+    el('p', {}, el('label', {}, el('input', { type: 'checkbox', id: 'important', checked: Boolean(r?.important) }), ' Ce sujet compte double pour moi'))),
+    el('details', { class: 'contexte', open: grandEcran.matches && contexteVoulu, ontoggle: (ev) => { if (grandEcran.matches) contexteVoulu = ev.target.open; } }, el('summary', {}, 'Mieux comprendre : situation et arguments'),
       el('h3', {}, 'Aujourd’hui'), el('p', {}, q.aujourdhui),
       el('h3', {}, 'Les arguments pour'), el('p', {}, q.pour),
       el('h3', {}, 'Les arguments contre'), el('p', {}, q.contre),
@@ -64,8 +68,7 @@ function montrerQuestion() {
       el('p', { class: 'doux' }, 'Sources : ', ...q.sources.flatMap((s, i) => [i ? ', ' : '', el('a', { href: s.url }, s.media)]))),
     el('p', { class: 'nav' },
       index > 0 ? el('button', { type: 'button', class: 'discret', onclick: () => { index -= 1; montrerQuestion(); } }, 'Question précédente') : null,
-      nb >= MIN_REPONSES ? el('button', { type: 'button', class: 'discret', onclick: montrerResultats }, 'Voir mes résultats maintenant') : null),
-  );
+      nb >= MIN_REPONSES ? el('button', { type: 'button', class: 'discret', onclick: montrerResultats }, 'Voir mes résultats maintenant') : null)));
 }
 
 const libelle = (p) => (p === null || p === undefined ? 'Pas de vote exploitable' : p > 0.5 ? 'D’accord' : p < -0.5 ? 'Pas d’accord' : 'Partagé ou abstention');
@@ -95,8 +98,8 @@ function carte(e) {
 
 const s = (n) => (n > 1 ? 's' : '');
 
-/** Compare les réponses au programme d'un candidat, sans score. Rend null si le programme ne tranche aucune des questions répondues. */
-function programme(c) {
+/** Compare les réponses au programme d'un candidat. Rend null si le programme ne tranche aucune des questions répondues. */
+function comparerProgramme(c) {
   const lignes = questions.filter((q) => reponses[q.id] && donnees.programmes[q.id]?.[c.id]).map((q) => {
     const p = donnees.programmes[q.id][c.id];
     const constat = p.avis === 'nuance' ? 'En parle sans trancher' : (p.avis === 'accord') === (reponses[q.id].valeur === 1) ? 'Comme vous' : 'Pas comme vous';
@@ -104,7 +107,10 @@ function programme(c) {
   });
   const nb = (x) => lignes.filter((l) => l.constat === x).length;
   const [oui, non, flou] = [nb('Comme vous'), nb('Pas comme vous'), nb('En parle sans trancher')];
-  if (!oui && !non) return null;
+  return oui || non ? { c, lignes, oui, non, flou } : null;
+}
+
+function programme({ c, lignes, oui, non, flou }) {
   return el('li', { class: 'carte' },
     el('h4', {}, el('a', { href: `candidats.html#${c.id}` }, c.nom), ' ', etiquette(c)),
     c.ancien ? el('p', { class: 'doux' }, c.ancien) : null,
@@ -157,7 +163,7 @@ function montrerResultats() {
     el('p', { class: 'doux ecran' }, 'Le résultat disparaît quand vous fermez la page. Le document contient vos réponses, donc vos opinions politiques : choisissez bien à qui vous l’envoyez.'),
     el('h3', {}, 'Vous et les candidats en un coup d’œil'),
     el('p', {}, axes.length ? 'Vos réponses sur les grands axes, d’après les votes. L’astérisque signale un candidat placé grâce à son programme.' : 'Vos réponses ne suffisent pas pour vous placer sur un axe. Répondez à plus de questions pour l’obtenir.'),
-    ...axes,
+    axes.length ? el('div', { class: 'duo' }, ...axes) : null,
     axes.length && axes.length < donnees.axes.length ? el('p', { class: 'doux' }, `Il manque ${donnees.axes.length - axes.length} axe${s(donnees.axes.length - axes.length)}, faute de réponses sur ces sujets.`) : null,
     el('p', {}, el('a', { href: 'comparer.html' }, 'Voir la comparaison complète')),
     el('h3', {}, 'Formations présentes sur la plupart des votes'),
@@ -168,8 +174,9 @@ function montrerResultats() {
     insuffisantes.length ? el('div', {}, el('h3', {}, 'Trop peu de votes pour comparer'),
       el('ul', {}, ...insuffisantes.map((e) => el('li', {}, `${e.nom} : ${e.communes} vote${e.communes > 1 ? 's' : ''} comparable${e.communes > 1 ? 's' : ''} sur ${nb}`)))) : null,
     el('h3', {}, 'Et les programmes ?'),
-    el('p', {}, 'Voici ce que disent les programmes sur les questions auxquelles vous avez répondu, par ordre alphabétique. Ce n’est pas un classement : un programme court aborde peu de sujets.'),
-    el('ul', { class: 'resultats' }, ...donnees.lus.map(programme).filter(Boolean)),
+    el('p', {}, 'Voici ce que disent les programmes sur les questions auxquelles vous avez répondu. Ils vont de celui qui a le plus de points communs avec vous à celui qui en a le moins. À égalité, celui qui a le moins de désaccords passe devant.'),
+    el('p', { class: 'note' }, 'Attention : cet ordre avantage les programmes qui abordent beaucoup de nos questions. Celui de Jean-Luc Mélenchon en aborde le plus : il arrive souvent en haut, même avec des réponses données au hasard. Regardez aussi les désaccords.'),
+    el('ol', { class: 'resultats programmes' }, ...rangerProgrammes(donnees.lus.map(comparerProgramme).filter(Boolean)).map(programme)),
     el('h3', {}, 'Les autres candidats'),
     el('p', {}, `${donnees.sansVotes.join(', ')} : pas de votes nationaux ou européens que l’on puisse leur attribuer. `, el('a', { href: 'candidats.html' }, 'Consultez leurs fiches et leurs programmes.')),
     pourImpression(),

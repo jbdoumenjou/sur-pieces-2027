@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { accord, classer, MIN_REPONSES, position, positionPersonne } from '../../src/score.mjs';
+import { accord, classer, MIN_REPONSES, position, positionPersonne, rangerProgrammes } from '../../src/score.mjs';
 import { entites, questions } from '../../scripts/donnees.mjs';
 
 const AN = 'Assemblée nationale';
@@ -92,4 +92,10 @@ test('des réponses opposées donnent un score complémentaire', () => {
   const a = classer(entites, rep(1)).classees;
   const b = new Map(classer(entites, rep(-1)).classees.map((x) => [x.id, x.score]));
   for (const x of a) assert.ok(Math.abs(x.score + b.get(x.id) - 1) < 1e-9);
+});
+
+test('programmes : points communs, puis désaccords, puis ordre alphabétique reçu', () => {
+  const liste = [{ id: 'a', oui: 2, non: 1 }, { id: 'b', oui: 5, non: 4 }, { id: 'c', oui: 2, non: 0 }, { id: 'd', oui: 2, non: 1 }];
+  assert.deepEqual(rangerProgrammes(liste).map((x) => x.id), ['b', 'c', 'a', 'd']);
+  assert.equal(liste[0].id, 'a');
 });

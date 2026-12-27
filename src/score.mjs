@@ -64,3 +64,6 @@ export function classer(entites, reponses) {
     insuffisantes: groupe('insuffisantes').sort(parNom),
   };
 }
+
+/** Range les programmes : le plus de points communs d'abord, puis le moins de désaccords. À égalité, l'ordre reçu est gardé. */
+export const rangerProgrammes = (liste) => [...liste].sort((a, b) => b.oui - a.oui || a.non - b.non);
