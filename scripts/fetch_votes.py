@@ -5,7 +5,7 @@ Usage : python3 scripts/fetch_votes.py [--cache DOSSIER] [--check]
   --check  compare avec le fichier existant et échoue en cas de différence.
 Bibliothèque standard uniquement.
 """
-import argparse, csv, gzip, json, sys, tempfile, urllib.request, zipfile
+import argparse, csv, gzip, json, sys, tempfile, time, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -16,14 +16,27 @@ POSITIONS_AN = {"pours": "pour", "contres": "contre", "abstentions": "abstention
 POSITIONS_PE = {"FOR": "pour", "AGAINST": "contre", "ABSTENTION": "abstention"}
 
 
-def telecharger(url, cible):
-    if not cible.exists():
-        req = urllib.request.Request(url, headers={"User-Agent": "sur-pieces-2027"})
-        tmp = cible.with_suffix(".part")
-        with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
-            while bloc := r.read(1 << 20):
-                f.write(bloc)
-        tmp.rename(cible)
+def telecharger(url, cible, essais=4):
+    """Télécharge une archive. Réessaie si le serveur répond par une erreur ou une page à la place du fichier."""
+    signature = b"PK" if ".zip" in cible.name else b"\x1f\x8b"
+    tmp = cible.with_suffix(".part")
+    for essai in range(1, essais + 1):
+        if cible.exists():
+            return cible
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "sur-pieces-2027"})
+            with urllib.request.urlopen(req, timeout=120) as r, open(tmp, "wb") as f:
+                while bloc := r.read(1 << 20):
+                    f.write(bloc)
+            with open(tmp, "rb") as f:
+                if f.read(2) != signature:
+                    raise OSError("la réponse n'est pas l'archive attendue")
+            tmp.rename(cible)
+        except OSError as e:
+            if essai == essais:
+                raise SystemExit(f"Téléchargement impossible après {essais} essais : {url} ({e})")
+            print(f"Essai {essai} raté pour {url} : {e}", file=sys.stderr)
+            time.sleep(15 * essai)
     return cible
 
 
