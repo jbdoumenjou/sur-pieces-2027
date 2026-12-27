@@ -64,6 +64,40 @@ test('trop peu de réponses : aucun classement', async ({ page }) => {
   await expect(page.locator('.resultats')).toHaveCount(0);
 });
 
+test('le choix des thèmes filtre les questions et se modifie après coup', async ({ page }) => {
+  await page.goto('index.html');
+  const commencer = page.getByRole('button', { name: 'Commencer' });
+  await page.getByRole('button', { name: 'Tout décocher' }).click();
+  await expect(commencer).toBeDisabled();
+  await page.getByLabel(/Éducation \(/).check();
+  await expect(page.locator('#compte')).toContainText('au moins 8');
+  await page.getByLabel(/Santé \(/).check();
+  await expect(page.locator('#compte')).toContainText('10 questions');
+  await sansDebordement(page);
+  await axe(page);
+  await commencer.click();
+  for (let i = 1; i <= 10; i++) {
+    await expect(page.locator('.etape')).toContainText(`Question ${i} sur 10`);
+    await page.getByRole('button', { name: 'D’accord', exact: true }).click();
+  }
+  await expect(page.getByText('Calcul fait sur vos 10 réponses')).toBeVisible();
+  await expect(page.getByText('Il manque 6 axes')).toBeVisible();
+  // On ajoute un thème : les réponses déjà données sont gardées.
+  await page.getByRole('button', { name: 'Changer de thèmes' }).first().click();
+  await page.getByLabel(/Logement \(/).check();
+  await commencer.click();
+  await expect(page.locator('.etape')).toContainText('sur 13');
+  for (let i = 0; i < 13 && await page.locator('.etape').count(); i++) await page.getByRole('button', { name: 'D’accord', exact: true }).click();
+  await expect(page.getByText('Calcul fait sur vos 13 réponses')).toBeVisible();
+});
+
+test('le dossier de vérification est en ligne et lié', async ({ page, request }) => {
+  await page.goto('methode.html');
+  const liens = await page.locator('a[href^="verification/"]').evaluateAll((l) => l.map((a) => a.href));
+  expect(liens).toHaveLength(5);
+  for (const u of liens) expect((await request.get(u)).ok()).toBeTruthy();
+});
+
 test('revenir en arrière garde la réponse, utilisable au clavier', async ({ page }) => {
   await page.goto('index.html');
   await page.getByRole('button', { name: 'Commencer' }).focus();

@@ -1,4 +1,64 @@
 {
+ "an-16-1361": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2023-04-04",
+  "formations": {
+   "DEM": {
+    "abstention": 2,
+    "contre": 1,
+    "pour": 38
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 22,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 159
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 20,
+    "pour": 1
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 29
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 74,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 58
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 84
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 29,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "batho": "contre",
+   "dupont-aignan": "pour",
+   "le-pen": "pour",
+   "roussel": "contre"
+  },
+  "titre": "l'ensemble de la proposition de loi visant à protéger les logements contre l'occupation illicite (deuxième lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1361"
+ },
  "an-16-1533": {
   "adopte": true,
   "chambre": "Assemblée nationale",
@@ -59,6 +119,63 @@
   "titre": "l'ensemble du projet de loi relatif à l'accélération des procédures liées à la construction de nouvelles installations nucléaires à proximité de sites nucléaires existants et au fonctionnement des installations existantes (texte de la commission mixte paritaire).",
   "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1533"
  },
+ "an-16-1780": {
+  "adopte": false,
+  "chambre": "Assemblée nationale",
+  "date": "2023-06-07",
+  "formations": {
+   "DEM": {
+    "abstention": 4,
+    "contre": 14,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 7,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 1,
+    "contre": 42,
+    "pour": 1
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 8,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 3,
+    "contre": 3,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 44,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 30
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 43
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 2,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "dupont-aignan": "pour"
+  },
+  "titre": "la proposition de résolution relative au dérapage du coût pour l’État de la couverture santé des étrangers en situation irrégulière et des demandeurs d’asile provenant de pays d’origine sûrs et au nombre d’étrangers en situation irrégulière (art. 34-1 de la Constitution).",
+  "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1780"
+ },
  "an-16-3213": {
   "adopte": true,
   "chambre": "Assemblée nationale",
@@ -118,6 +235,66 @@
   },
   "titre": "l'ensemble du projet de loi pour contrôler l'immigration, améliorer l'intégration (texte de la commission mixte paritaire).",
   "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3213"
+ },
+ "an-17-10062": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2026-11-19",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 9
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 25
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 7,
+    "pour": 6
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 8
+   },
+   "HOR": {
+    "abstention": 4,
+    "contre": 0,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 35
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 4,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 82,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 59
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 2,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "l'ensemble de la proposition de loi pour retrouver la confiance et l'équilibre dans les rapports locatifs (deuxième lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10062"
  },
  "an-17-1607": {
   "adopte": true,
@@ -556,6 +733,126 @@
   "titre": "l'ensemble de la proposition de loi visant à rendre accessible à tous les étudiants le repas à 1 euro (première lecture).",
   "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/606"
  },
+ "an-17-6124": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2026-04-09",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 8
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 21,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 16
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 2,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 27
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 34,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 7
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 18
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 10,
+    "pour": 0
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "l'ensemble de la proposition de loi visant à renforcer la pénalisation de l’organisation de rave-parties (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6124"
+ },
+ "an-17-7231": {
+  "adopte": false,
+  "chambre": "Assemblée nationale",
+  "date": "2026-06-01",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 5,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 7,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 1,
+    "contre": 21,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 2,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 1,
+    "contre": 4,
+    "pour": 2
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 44,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 10
+   },
+   "RN": {
+    "abstention": 7,
+    "contre": 0,
+    "pour": 7
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 11,
+    "pour": 0
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 6,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "l'amendement n° 1 de M. Breton de suppression de l'article 7 de la proposition de loi visant à protéger les enfants et à lutter contre les violences en milieu scolaire (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7231"
+ },
  "an-17-7454": {
   "adopte": true,
   "chambre": "Assemblée nationale",
@@ -750,6 +1047,66 @@
   },
   "titre": "l'ensemble de la proposition de loi relative au droit à l'aide à mourir (lecture définitive).",
   "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8280"
+ },
+ "an-17-840": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2025-02-18",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 12
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 6
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 25
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 2
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 19
+   },
+   "LFI": {
+    "abstention": 23,
+    "contre": 0,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 1,
+    "contre": 1,
+    "pour": 9
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 44,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 37
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 3,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "l'ensemble de la proposition de loi visant à proroger le dispositif d'expérimentation favorisant l'égalité des chances pour l'accès à certaines écoles de service public (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/840"
  },
  "an-17-8431": {
   "adopte": true,
@@ -1000,6 +1357,306 @@
   "titre": "l'ensemble de la proposition de loi instaurant un impôt plancher de 2 % sur le patrimoine des ultra riches (première lecture).",
   "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/881"
  },
+ "an-17-8898": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2026-10-20",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 12,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 17
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 24,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 9,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 28
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 13,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 66
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 24
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 9
+   }
+  },
+  "personnes": {},
+  "titre": "l'amendement n° 34 de Mme Runel et les amendements identiques suivants de suppression de l'article 2 du projet de loi de financement de la sécurité sociale pour 2027 (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8898"
+ },
+ "an-17-8955": {
+  "adopte": false,
+  "chambre": "Assemblée nationale",
+  "date": "2026-10-21",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 7,
+    "pour": 2
+   },
+   "ECO": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 12
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 17,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 8,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 23
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 6,
+    "pour": 1
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 62,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 18
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 7,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "l'amendement n° 1841 de Mme Chikirou après l'article 5 du projet de loi de financement de la sécurité sociale pour 2027 (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8955"
+ },
+ "an-17-9811": {
+  "adopte": false,
+  "chambre": "Assemblée nationale",
+  "date": "2026-11-12",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 5,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 3,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 10,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 4,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 1,
+    "contre": 6,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 26
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 8,
+    "pour": 0
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "l'amendement n° 5 de M. Jean-Philippe Tanguy à l'article 1 du projet de loi de finances de fin de gestion pour 2026 (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9811"
+ },
+ "an-17-9845": {
+  "adopte": false,
+  "chambre": "Assemblée nationale",
+  "date": "2026-11-12",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 4,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 12,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 2
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 2,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 12
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 5,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 23,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 8
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "l'amendement n° 83 de Mme Lejeune à l'article 5 et état B du projet de loi de finances de fin de gestion pour 2026 (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9845"
+ },
+ "an-17-9936": {
+  "adopte": false,
+  "chambre": "Assemblée nationale",
+  "date": "2026-11-17",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 13,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 13,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 26,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 3,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 7,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 23,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 7,
+    "contre": 4,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 67
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 27,
+    "pour": 0
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   }
+  },
+  "personnes": {},
+  "titre": "l'amendement n° 101 de M. Odoul à l'article premier du projet de loi visant la relance et la décentralisation du logement (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9936"
+ },
  "pe-147342": {
   "adopte": true,
   "chambre": "Parlement européen",
@@ -1113,6 +1770,115 @@
   },
   "titre": "CO2 emission standards for cars and vans",
   "url": "https://howtheyvote.eu/votes/152544"
+ },
+ "pe-160117": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2023-11-21",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 10
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 12
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 7
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 15,
+    "contre": 0,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "EU framework for the social and professional situation of artists and workers in the cultural and creative sectors",
+  "url": "https://howtheyvote.eu/votes/160117"
+ },
+ "pe-163076": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2024-01-16",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 6
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 10
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 12
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 16,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "Implementation of the Creative Europe programme 2021-2027",
+  "url": "https://howtheyvote.eu/votes/163076"
  },
  "pe-164499": {
   "adopte": true,

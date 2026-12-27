@@ -5,13 +5,17 @@ const donnees = JSON.parse(document.getElementById('donnees').textContent);
 const zone = document.getElementById('quiz');
 const reponses = {};
 let index = 0;
+let questions = [];
 
 // Ordre tiré au sort à chaque visite, pour qu'aucun thème ne soit toujours en tête.
-const questions = [...donnees.questions];
-for (let i = questions.length - 1; i > 0; i--) {
+const melangees = [...donnees.questions];
+for (let i = melangees.length - 1; i > 0; i--) {
   const j = Math.floor(Math.random() * (i + 1));
-  [questions[i], questions[j]] = [questions[j], questions[i]];
+  [melangees[i], melangees[j]] = [melangees[j], melangees[i]];
 }
+
+/** Réponses aux questions des thèmes choisis. Les autres sont gardées, mais ne comptent pas. */
+const retenues = () => Object.fromEntries(questions.filter((q) => reponses[q.id]).map((q) => [q.id, reponses[q.id]]));
 
 function el(nom, attrs = {}, ...enfants) {
   const n = document.createElement(nom);
@@ -43,7 +47,7 @@ function montrerQuestion() {
   };
   const bouton = (texte, valeur) =>
     el('button', { type: 'button', class: 'reponse', 'aria-pressed': String(r?.valeur === valeur && valeur !== null), onclick: () => repondre(valeur) }, texte);
-  const nb = Object.keys(reponses).length;
+  const nb = Object.keys(retenues()).length;
   afficher(
     el('p', { class: 'etape' }, `Question ${index + 1} sur ${questions.length}`),
     el('ul', { class: 'tags', 'aria-label': 'Sujets' }, ...q.sujets.map((s) => el('li', {}, s))),
@@ -93,7 +97,7 @@ const s = (n) => (n > 1 ? 's' : '');
 
 /** Compare les réponses au programme d'un candidat, sans score. Rend null si le programme ne tranche aucune des questions répondues. */
 function programme(c) {
-  const lignes = donnees.questions.filter((q) => reponses[q.id] && donnees.programmes[q.id]?.[c.id]).map((q) => {
+  const lignes = questions.filter((q) => reponses[q.id] && donnees.programmes[q.id]?.[c.id]).map((q) => {
     const p = donnees.programmes[q.id][c.id];
     const constat = p.avis === 'nuance' ? 'En parle sans trancher' : (p.avis === 'accord') === (reponses[q.id].valeur === 1) ? 'Comme vous' : 'Pas comme vous';
     return { q, p, constat };
@@ -111,7 +115,7 @@ function programme(c) {
 
 /** Place les réponses sur les grands axes, à côté des candidats. */
 function axe(a) {
-  const z = placer(a, Object.fromEntries(Object.entries(reponses).map(([q, r]) => [q, r.valeur])));
+  const z = placer(a, Object.fromEntries(Object.entries(retenues()).map(([q, r]) => [q, r.valeur])));
   if (z === null) return null;
   return el('div', { class: 'carte' }, el('h4', {}, a.nom),
     el('p', { class: 'poles' }, el('span', {}, `← ${a.moins}`), el('span', { class: 'cache' }, ' / '), el('span', {}, `${a.plus} →`)),
@@ -123,20 +127,23 @@ function axe(a) {
 }
 
 function montrerResultats() {
-  const nb = Object.keys(reponses).length;
+  const nb = Object.keys(retenues()).length;
   const recommencer = el('p', { class: 'nav' },
-    el('button', { type: 'button', class: 'discret', onclick: () => { index = 0; montrerQuestion(); } }, 'Revoir mes réponses'));
+    el('button', { type: 'button', class: 'discret', onclick: () => { index = 0; montrerQuestion(); } }, 'Revoir mes réponses'),
+    el('button', { type: 'button', class: 'discret', onclick: montrerAccueil }, 'Changer de thèmes'));
   if (nb < MIN_REPONSES) {
     afficher(el('h2', {}, 'Pas assez de réponses'), el('p', {}, `Il faut au moins ${MIN_REPONSES} réponses pour une comparaison utile. Vous en avez donné ${nb}.`), recommencer);
     return;
   }
-  const { classees, partielles, insuffisantes } = classer(donnees.entites, reponses);
+  const { classees, partielles, insuffisantes } = classer(donnees.entites, retenues());
+  const axes = donnees.axes.map(axe).filter(Boolean);
   afficher(
     el('h2', {}, 'Vos proximités de vote'),
     el('p', {}, `Calcul fait sur vos ${nb} réponses. Il compare vos avis à des votes passés. Les programmes sont présentés plus bas, à part. Un écart de quelques points n’est pas significatif.`),
     el('h3', {}, 'Vous et les candidats en un coup d’œil'),
-    el('p', {}, 'Quatre grands axes, d’après les votes. L’astérisque signale un candidat placé grâce à son programme.'),
-    ...donnees.axes.map(axe).filter(Boolean),
+    el('p', {}, axes.length ? 'Vos réponses sur les grands axes, d’après les votes. L’astérisque signale un candidat placé grâce à son programme.' : 'Vos réponses ne suffisent pas pour vous placer sur un axe. Choisissez plus de thèmes pour l’obtenir.'),
+    ...axes,
+    axes.length && axes.length < donnees.axes.length ? el('p', { class: 'doux' }, `Il manque ${donnees.axes.length - axes.length} axe${s(donnees.axes.length - axes.length)}, faute de réponses sur ces sujets.`) : null,
     el('p', {}, el('a', { href: 'comparer.html' }, 'Voir la comparaison complète')),
     el('h3', {}, 'Formations présentes sur la plupart des votes'),
     el('ol', { class: 'resultats' }, ...classees.map(carte)),
@@ -154,4 +161,32 @@ function montrerResultats() {
   );
 }
 
-document.getElementById('commencer').addEventListener('click', montrerQuestion);
+// Accueil : choix des thèmes. Les nœuds de la page sont gardés pour y revenir depuis les résultats.
+const accueil = [...zone.childNodes];
+const montrerAccueil = () => afficher(...accueil);
+const cases = [...zone.querySelectorAll('input[name=theme]')];
+const commencer = document.getElementById('commencer');
+const basculer = document.getElementById('basculer');
+const compte = document.getElementById('compte');
+function majThemes() {
+  const nb = cases.filter((c) => c.checked).reduce((t, c) => t + Number(c.dataset.nb), 0);
+  const minutes = Math.max(2, Math.round(nb / 4));
+  commencer.disabled = nb < MIN_REPONSES;
+  compte.textContent = nb < MIN_REPONSES ? `${nb} question${s(nb)} : il en faut au moins ${MIN_REPONSES}, choisissez un thème de plus.` : `${nb} questions, environ ${minutes} minutes`;
+  basculer.textContent = cases.every((c) => c.checked) ? 'Tout décocher' : 'Tout cocher';
+}
+for (const c of cases) c.addEventListener('change', majThemes);
+basculer.addEventListener('click', () => {
+  const tout = !cases.every((c) => c.checked);
+  for (const c of cases) c.checked = tout;
+  majThemes();
+});
+commencer.addEventListener('click', () => {
+  const choisis = cases.filter((c) => c.checked).map((c) => c.value);
+  questions = melangees.filter((q) => choisis.includes(q.theme));
+  // Au retour, on reprend à la première question sans réponse.
+  index = Math.max(0, questions.findIndex((q) => !reponses[q.id]));
+  montrerQuestion();
+});
+document.getElementById('themes').hidden = false;
+majThemes();

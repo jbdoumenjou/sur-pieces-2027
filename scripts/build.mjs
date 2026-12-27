@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { axes, BLOCS, candidats, entites, entourage, formations, nomComplet, photos, positionsCandidat, programmes, programmesEtVotes, questions, revirements, sansVotes, votes } from './donnees.mjs';
 import { MIN_POSITIONS, placer, ZONES } from '../src/axes.mjs';
+import { dossier } from './verification.mjs';
 import { COUVERTURE_COMPLETE, COUVERTURE_PARTIELLE, MIN_REPONSES, MIN_VOTANTS_AN } from '../src/score.mjs';
 
 const SORTIE = new URL('../dist/', import.meta.url);
@@ -63,6 +64,8 @@ const ecarts = programmesEtVotes();
 /** Précision affichée quand le texte cité n'est pas un programme pour 2027. */
 const anciennete = (c) => (c.programme?.etat === 'ancien' ? `Programme de ${c.programme.titre.match(/20\d\d/)[0]}` : null);
 
+const themes = [...new Set(questions.map((q) => q.theme))];
+
 // Accueil et questionnaire
 const donneesQuiz = {
   questions: questions.map((q) => ({ id: q.id, theme: q.theme, enonce: q.enonce, sujets: q.sujets, aujourdhui: q.aujourdhui, accord: q.accord, desaccord: q.desaccord, pour: q.pour, contre: q.contre, sources: q.sources, contexte: q.contexte, chambre: votes[q.scrutin].chambre, date: dateFr(votes[q.scrutin].date), url: votes[q.scrutin].url })),
@@ -75,9 +78,18 @@ const donneesQuiz = {
 const accueil = page('index.html', 'Sur pièces 2027 : comparez vos avis aux votes des partis', 'Un questionnaire sur la présidentielle 2027 fondé sur les votes réels des partis à l’Assemblée et au Parlement européen.', `
 <h1>Présidentielle 2027 : comparez vos avis aux votes réels des partis</h1>
 <div id="quiz">
-<h2>${questions.length} questions, 5 à 10 minutes</h2>
+<h2>${questions.length} questions sur ${themes.length} thèmes</h2>
 <p>Chaque question correspond à un vote public de l’Assemblée nationale ou du Parlement européen. Pour chacune, vous voyez ce que change votre réponse, et vous pouvez ouvrir le contexte et les arguments des deux camps.</p>
 <p>Vos réponses restent dans votre navigateur : rien n’est envoyé ni enregistré.</p>
+<fieldset id="themes" hidden>
+<legend>Choisissez vos thèmes</legend>
+<ul class="themes">${themes.map((t, i) => {
+  const nb = questions.filter((q) => q.theme === t).length;
+  return `<li><label><input type="checkbox" name="theme" value="${e(t)}" data-nb="${nb}" id="theme-${i}" checked> ${e(t)} <span class="doux">(${nb})</span></label></li>`;
+}).join('')}</ul>
+<p><button type="button" class="discret petit" id="basculer">Tout décocher</button></p>
+</fieldset>
+<p id="compte" role="status">${questions.length} questions</p>
 <p><button type="button" id="commencer">Commencer</button></p>
 <noscript><p class="note">Le questionnaire a besoin de JavaScript. Les fiches des candidats et les votes restent consultables sans.</p></noscript>
 <p class="note">Le résultat mesure une proximité avec des votes passés, puis montre à part ce que disent les programmes. Il ne dit pas pour qui voter.</p>
@@ -145,11 +157,14 @@ function positionsDe(c) {
 }
 /** Les axes d'un candidat en cinq points, lisibles d'un coup d'œil. */
 function profil(c) {
-  return `<ul class="profil">${axes.map((a) => {
-    const z = placer(a, positions[c.id].valeurs);
-    const texte = z === null ? 'Position inconnue ou trop partielle' : z === 2 ? 'Partagé' : `${ZONES[z]} : ${(z < 2 ? a.moins : a.plus).replace(/^./, (l) => l.toLowerCase())}`;
-    return `<li><strong>${e(a.nom)}</strong>${z === null ? '' : `<span class="piste" aria-hidden="true">${ZONES.map((_, i) => `<span${i === z ? ' class="ici"' : ''}></span>`).join('')}</span>`}<span class="pole">${e(texte)}</span></li>`;
-  }).join('')}</ul>`;
+  const connus = axes.map((a) => [a, placer(a, positions[c.id].valeurs)]);
+  const inconnus = connus.filter(([, z]) => z === null).map(([a]) => a.nom);
+  const reste = !inconnus.length ? '' : `<p class="pole inconnus">${inconnus.length === axes.length ? `Position inconnue sur les ${axes.length} grands axes.` : `Position inconnue ou trop partielle : ${e(inconnus.join(', '))}.`}</p>`;
+  if (inconnus.length === axes.length) return reste;
+  return `<ul class="profil">${connus.filter(([, z]) => z !== null).map(([a, z]) => {
+    const texte = z === 2 ? 'Partagé' : `${ZONES[z]} : ${(z < 2 ? a.moins : a.plus).replace(/^./, (l) => l.toLowerCase())}`;
+    return `<li><strong>${e(a.nom)}</strong><span class="piste" aria-hidden="true">${ZONES.map((_, i) => `<span${i === z ? ' class="ici"' : ''}></span>`).join('')}</span><span class="pole">${e(texte)}</span></li>`;
+  }).join('')}</ul>${reste}`;
 }
 /** Deux positions datées, chacune avec sa source, et l'explication donnée. */
 const etape = (x) => `<div><p class="date">${e(x.date)}</p><p>${e(x.texte)}${x.citation ? `${/['’]$/.test(x.texte) ? '' : ' '}« ${e(x.citation)} »` : ''}</p><p class="doux">Source : ${lien(x.url, x.media)}</p></div>`;
@@ -215,7 +230,6 @@ ${fiches}`, '<script type="module" src="fiches.mjs"></script>');
 const filtre = (singulier, pluriel) => `<div id="filtre" data-singulier="${singulier}" data-pluriel="${pluriel}"><p id="filtre-titre">Afficher un seul sujet :</p><div class="choix" role="group" aria-labelledby="filtre-titre">${['Tous', ...[...new Set(questions.flatMap((q) => q.sujets))].sort((a, b) => a.localeCompare(b, 'fr'))].map((s) => `<button type="button" class="discret petit" disabled>${e(s)}</button>`).join('')}</div><p role="status" class="doux">${questions.length} ${pluriel}.</p><noscript><p>Le filtre a besoin de JavaScript.</p></noscript></div>`;
 
 // Votes
-const themes = [...new Set(questions.map((q) => q.theme))];
 const ligneVote = (f, v) => {
   const c = v.formations[f.id];
   return c && c.pour + c.contre + c.abstention ? `<tr><th scope="row">${e(f.nom)}</th><td class="n">${c.pour}</td><td class="n">${c.contre}</td><td class="n">${c.abstention}</td></tr>` : '';
@@ -290,12 +304,12 @@ function caseDamier(c, q) {
   const prog = positions[c.id].origine[q.id] === 'programme';
   return `<td class="k k-${k}" title="${e(nomComplet(c))} : ${CASES[k][1]}${prog ? ' (programme)' : ''}"><span aria-hidden="true">${CASES[k][0]}${prog ? '*' : ''}</span><span class="cache">${CASES[k][1]}${prog ? ', programme' : ''}</span></td>`;
 }
-const pageComparer = page('comparer.html', 'Comparer les candidats en un coup d’œil', 'Les candidats à la présidentielle 2027 placés sur quatre grands axes, puis sur chaque sujet, d’après leurs votes et leurs programmes.', `
+const pageComparer = page('comparer.html', 'Comparer les candidats en un coup d’œil', 'Les candidats à la présidentielle 2027 placés sur huit grands axes, puis sur chaque sujet, d’après leurs votes et leurs programmes.', `
 <h1>Les candidats en un coup d’œil</h1>
 <p>Chaque candidat est placé d’après les votes de son parti, ou les siens. À défaut, nous utilisons son programme : son nom porte alors un astérisque (*). La couleur indique ${'<a href="methode.html#familles">sa famille politique</a>'}.</p>
-<h2>Quatre grands axes</h2>
+<h2>Huit grands axes</h2>
 <div class="duo">${axesPlaces.map(blocAxe).join('\n')}</div>
-<p class="note"><strong>À savoir :</strong> chaque axe résume seulement quatre votes. Il aide à se repérer, il ne remplace pas le détail. Il faut au moins ${MIN_POSITIONS} positions connues pour y figurer.</p>
+<p class="note"><strong>À savoir :</strong> chaque axe résume seulement deux à quatre votes. Il aide à se repérer, il ne remplace pas le détail. Il faut au moins ${MIN_POSITIONS} positions connues pour y figurer.</p>
 <h2 id="damier">Sujet par sujet</h2>
 <p>Une colonne par candidat, une ligne par sujet. Deux colonnes qui se ressemblent signalent des positions proches. Seuls figurent les candidats dont au moins ${MIN_REPONSES} positions sont connues.</p>
 <ul class="legende"><li><span class="k k-oui">+</span> D’accord</li><li><span class="k k-non">−</span> Pas d’accord</li><li><span class="k k-mi">=</span> Partagé ou abstention</li><li><span class="k"></span> Inconnu</li></ul>
@@ -310,6 +324,8 @@ ${themes.map((t) => `<tbody><tr class="theme"><th scope="rowgroup" colspan="${co
 <h3>Programmes et votes se contredisent-ils ?</h3>
 <p>Nous avons comparé les deux quand c’était possible, soit ${ecarts.total} cas. Résultat : ${ecarts.opposes.length ? `${ecarts.opposes.length} opposition${ecarts.opposes.length > 1 ? 's' : ''} directe${ecarts.opposes.length > 1 ? 's' : ''} (${ecarts.opposes.map(([c, q]) => `${e(nomComplet(c))}, ${e(q.court)}`).join(' ; ')})` : 'aucune opposition directe'}. ${ecarts.partages.length ? `Vote partagé ou abstention malgré un programme clair : ${ecarts.partages.map(([c, q]) => `${e(nomComplet(c))}, <a href="votes.html#${q.id}">${e(q.court)}</a>`).join(' ; ')}.` : ''}</p>`);
 
+const verif = dossier(ETATS, MAJ);
+
 // Méthode
 const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Comment la proximité est calculée, d’où viennent les données et quelles sont les limites.', `
 <h1>Méthode, sources et limites</h1>
@@ -322,10 +338,12 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <li>À l’Assemblée, un vote auquel moins de ${MIN_VOTANTS_AN} députés d’un groupe ont participé n’est pas retenu pour ce groupe.</li>
 </ol>
 <p>Pourquoi séparer ? Un score calculé sur peu de votes varie davantage. Dans nos simulations avec des réponses tirées au hasard, les formations souvent absentes arrivaient en tête bien plus souvent que les autres, sans raison politique.</p>
-<h2 id="axes">Les quatre axes</h2>
-<p>Chaque axe fait la moyenne de quatre votes qui vont dans le même sens d’un parti à l’autre. Au-delà de 75 % dans une direction, la position est dite « nettement » marquée, entre 25 et 75 % « plutôt », en dessous « partagée ».</p>
+<h2 id="axes">Les huit axes</h2>
+<p>Il n’existe pas de liste officielle d’axes politiques. Pour choisir les sujets, nous sommes partis des missions du budget de l’État, le découpage voté chaque année par le Parlement : ${lien('https://www.senat.fr/rap/l25-139-313/l25-139-3132.html', 'Enseignement scolaire')}, ${lien('https://www.senat.fr/rap/l25-139-327/l25-139-3274.html', 'Santé')}, ${lien('https://www.senat.fr/rap/l25-139-37/l25-139-37.html', 'Culture')}, etc. Les arts, les spectacles et les médias publics sont regroupés avec la culture. Les deux extrémités de chaque axe sont notre choix.</p>
+<table><thead><tr><th scope="col">Axe</th><th scope="col">Votes utilisés</th></tr></thead><tbody>${axes.map((a) => `<tr><th scope="row"><strong>${e(a.nom)}</strong></th><td>${Object.keys(a.questions).map((id) => `<a href="votes.html#${id}">${e(questions.find((q) => q.id === id).court)}</a>`).join(', ')}</td></tr>`).join('')}</tbody></table>
+<p>Chaque axe fait la moyenne de deux à quatre votes choisis parce qu’ils vont dans le même sens. Au-delà de 75 % dans une direction, la position est dite « nettement » marquée, entre 25 et 75 % « plutôt », en dessous « partagée ».</p>
 <p>Nous n’avons pas choisi une carte à deux dimensions, comme les boussoles politiques. Elle oblige à mélanger des sujets sans rapport, et ${lien('https://research-portal.uu.nl/en/publications/visualizing-opinion-space-in-voting-advice-applications-a-user-st/', 'une étude')} montre qu’une carte de ce type peut être plus difficile à interpréter.</p>
-<p>Des sujets sont absents des axes parce que leur sens est ambigu. Exemple : La France insoumise a voté la suppression des zones à faibles émissions, avec la droite. Compter ce vote comme un refus de l’écologie serait trompeur. Ils figurent tous dans le ${'<a href="comparer.html#damier">tableau sujet par sujet</a>'}.</p>
+<p>Des sujets sont absents des axes parce que leur sens est ambigu. Exemple : La France insoumise a voté la suppression des zones à faibles émissions, avec la droite. Compter ce vote comme un refus de l’écologie serait trompeur. De même, elle s’est abstenue sur les places réservées aux boursiers, car elle juge la mesure trop faible. Ils figurent tous dans le ${'<a href="comparer.html#damier">tableau sujet par sujet</a>'}.</p>
 <h2 id="revirements">Les changements de position</h2>
 <p>Nous gardons un cas si deux positions du même candidat, sur le même sujet, sont datées et rapportées par un média. La citation exacte est vérifiée dans l’article. Nous ajoutons l’explication du candidat quand nous l’avons trouvée.</p>
 <p>Nous ne déduisons pas une contradiction nous-mêmes. Exemple : voter pour un pesticide et se dire défenseur des animaux peut sembler incohérent, mais ce lien est une opinion. Pour trouver des pistes, nous avons utilisé ${lien('https://verif2027.github.io/', 'Vérif 2027')} et ${lien('https://www.data.gouv.fr/datasets/presidentielle-2027-positions-sourcees-silences-et-revirements-des-candidats-boussole-electorale-swipe-your-president', 'les données de Swipe Your President')}, puis lu les articles d’origine.</p>
@@ -337,11 +355,13 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <h2>Les limites à connaître</h2>
 <ul>
 <li><strong>Le choix des votes est un choix humain.</strong> Prendre d’autres votes changerait les résultats. La liste est publique et chacun peut en proposer d’autres.</li>
-<li><strong>Les formations isolées ressortent plus.</strong> Quand plusieurs partis votent de façon proche, ils se partagent la première place. Avec des réponses au hasard, le Rassemblement national arrive premier dans 21 % des cas et Renaissance dans 6 %. Regardez donc l’ensemble des scores, pas seulement le premier.</li>
+<li><strong>Les formations isolées ressortent plus.</strong> Quand plusieurs partis votent de façon proche, ils se partagent la première place. Avec des réponses au hasard, le Rassemblement national arrive premier dans 23 % des cas et Renaissance dans 7 %. Regardez donc l’ensemble des scores, pas seulement le premier.</li>
 <li><strong>Un vote ne dit pas pourquoi.</strong> Un parti peut rejeter un texte qu’il juge trop faible, ou à cause d’un autre article. Nos énoncés résument parfois un texte plus large.</li>
 <li><strong>Un parti n’est pas un candidat.</strong> Le candidat peut s’écarter des votes de son groupe.</li>
 <li><strong>Un vote passé n’est pas un programme.</strong> Un parti peut changer d’avis. Comparez avec la page ${'<a href="programmes.html">Programmes</a>'}.</li>
-<li><strong>Le Sénat manque pour l’instant</strong>, comme certains sujets : logement, école, culture, fiscalité courante.</li>
+<li><strong>Le Sénat manque pour l’instant</strong>, comme certains sujets, par exemple la fiscalité courante ou les transports.</li>
+<li><strong>Certains votes ont réuni peu de députés.</strong> C’est fréquent pour les amendements : le détail des voix est sur la page ${'<a href="votes.html">Votes</a>'}.</li>
+<li><strong>Refuser un texte n’est pas toujours refuser l’idée.</strong> Exemple : Les Républicains ont rejeté l’amendement sur la privatisation de l’audiovisuel public. Cela ne dit pas qu’ils refusent toute réforme.</li>
 <li><strong>Des candidats n’ont aucun vote attribuable.</strong> Nous préférons le dire plutôt que d’inventer une position.</li>
 </ul>
 <h2>Les sources</h2>
@@ -381,13 +401,22 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <p>La même règle s’applique à tous. Nous citons les enquêtes ouvertes, les procès et les décisions qui concernent la personne, y compris quand elle a été relaxée ou que le dossier a été classé. Une simple plainte, sans enquête connue, n’est pas citée. L’état de la procédure est toujours indiqué.</p>
 <h2>Fabrication</h2>
 <p>Le code, les textes et la sélection des votes ont été préparés avec l’aide d’une intelligence artificielle (Claude), puis publiés par un particulier. Les chiffres de vote sont extraits automatiquement des fichiers officiels, et un contrôle hebdomadaire vérifie qu’ils n’ont pas changé. Les positions des programmes ont été relevées par cette intelligence artificielle : signalez toute lecture qui vous paraît fausse.</p>
+<h2 id="verifier">Faire vérifier le site par une autre IA</h2>
+<p>Un modèle relit mal ses propres erreurs. Vous pouvez donc confier nos ${verif.total} affirmations à d’autres. Le fichier contient les consignes, chaque affirmation avec ses sources, et le format de réponse. Choisissez un assistant qui sait ouvrir des pages web.</p>
+<ul>
+<li><a href="verification/complet.md" download>Dossier complet</a> (${Math.round(Buffer.byteLength(verif.fichiers['complet.md']) / 1024)} Ko)</li>
+${verif.lots.map((l) => `<li><a href="verification/${l.fichier}" download>${e(l.titre)}</a> : ${l.nb} affirmations</li>`).join('\n')}
+<li><a href="verification/affirmations.json" download>Données brutes en JSON</a></li>
+</ul>
+<p>Si le dossier complet est trop long pour l’assistant, donnez-lui les fichiers un par un. ${lien(`${DEPOT}#faire-vérifier-par-dautres-ia`, 'Le dépôt')} explique comment comparer plusieurs réponses. Une alerte reste une piste : il faut relire la source avant de corriger.</p>
 <h2>Vie privée</h2>
 <p>Pas de compte, pas de cookie, pas de mesure d’audience. Le questionnaire fonctionne entièrement dans votre navigateur, et vos réponses disparaissent quand vous fermez la page. L’hébergeur, GitHub Pages, reçoit votre adresse IP comme tout site web.</p>
 <h2>Corriger une erreur</h2>
 <p>${lien(`${DEPOT}/issues/new/choose`, 'Ouvrez un signalement')} avec un lien vers une source fiable. Une personne citée peut demander une correction par la même voie.</p>`);
 
 rmSync(SORTIE, { recursive: true, force: true });
-mkdirSync(SORTIE);
+mkdirSync(new URL('verification/', SORTIE), { recursive: true });
+for (const [nom, texte] of Object.entries(verif.fichiers)) writeFileSync(new URL(`verification/${nom}`, SORTIE), texte);
 for (const [nom, html] of [['index.html', accueil], ['comparer.html', pageComparer], ['candidats.html', pageCandidats], ['programmes.html', pageProgrammes], ['votes.html', pageVotes], ['methode.html', pageMethode]]) writeFileSync(new URL(nom, SORTIE), versionner(html).replaceAll('« ', '«\u00a0').replaceAll(' »', '\u00a0»')); // guillemets jamais seuls en bout de ligne
 for (const f of STATIQUES) writeFileSync(new URL(f, SORTIE), versionner(readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')));
 for (const f of ['photos', 'icone.svg']) cpSync(new URL(`../src/${f}`, import.meta.url), new URL(f, SORTIE), { recursive: true });
