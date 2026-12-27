@@ -29,7 +29,7 @@ function el(nom, attrs = {}, ...enfants) {
 }
 
 function afficher(...noeuds) {
-  zone.replaceChildren(...noeuds);
+  zone.replaceChildren(...noeuds.filter((n) => n !== null && n !== 0));
   const titre = zone.querySelector('h2');
   titre.tabIndex = -1;
   titre.focus();
@@ -126,6 +126,15 @@ function axe(a) {
           c.photo ? el('img', { src: `photos/${c.id}.webp`, alt: '', width: 32, height: 40 }) : el('span', { class: 'rond' }), el('span', {}, c.nom, c.prog ? '*' : '')))))))));
 }
 
+/** Date et adresse du site, puis réponses données : visibles seulement à l'impression. */
+const enTeteImpression = () => el('p', { class: 'impression' }, `Sur pièces 2027, résultat du ${new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(new Date())}. ${location.origin}${location.pathname}`);
+function pourImpression() {
+  return el('div', { class: 'impression' },
+    el('h3', {}, 'Mes réponses'),
+    el('ul', {}, ...questions.filter((q) => reponses[q.id]).map((q) => el('li', {}, `${q.enonce} `,
+      el('strong', {}, `${reponses[q.id].valeur === 1 ? 'D’accord' : 'Pas d’accord'}${reponses[q.id].important ? ', compte double' : ''}`)))));
+}
+
 function montrerResultats() {
   const nb = Object.keys(retenues()).length;
   const reste = donnees.questions.length - questions.length;
@@ -141,8 +150,11 @@ function montrerResultats() {
   const axes = donnees.axes.map(axe).filter(Boolean);
   afficher(
     el('h2', {}, 'Vos proximités de vote'),
+    enTeteImpression(),
     el('p', {}, `Calcul fait sur vos ${nb} réponses. Il compare vos avis à des votes passés. Les programmes sont présentés plus bas, à part. Un écart de quelques points n’est pas significatif.`),
     recommencer(),
+    el('p', { class: 'nav' }, el('button', { type: 'button', class: 'discret', onclick: () => window.print() }, 'Imprimer ou enregistrer en PDF')),
+    el('p', { class: 'doux ecran' }, 'Le résultat disparaît quand vous fermez la page. Le document contient vos réponses, donc vos opinions politiques : choisissez bien à qui vous l’envoyez.'),
     el('h3', {}, 'Vous et les candidats en un coup d’œil'),
     el('p', {}, axes.length ? 'Vos réponses sur les grands axes, d’après les votes. L’astérisque signale un candidat placé grâce à son programme.' : 'Vos réponses ne suffisent pas pour vous placer sur un axe. Répondez à plus de questions pour l’obtenir.'),
     ...axes,
@@ -160,6 +172,7 @@ function montrerResultats() {
     el('ul', { class: 'resultats' }, ...donnees.lus.map(programme).filter(Boolean)),
     el('h3', {}, 'Les autres candidats'),
     el('p', {}, `${donnees.sansVotes.join(', ')} : pas de votes nationaux ou européens que l’on puisse leur attribuer. `, el('a', { href: 'candidats.html' }, 'Consultez leurs fiches et leurs programmes.')),
+    pourImpression(),
     recommencer(),
   );
 }

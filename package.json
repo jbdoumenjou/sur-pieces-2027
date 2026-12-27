@@ -11,6 +11,7 @@
     "html": "html-validate \"dist/*.html\"",
     "e2e": "playwright test",
     "lighthouse": "lhci autorun",
+    "partage": "node scripts/partage.mjs",
     "serve": "python3 -m http.server 4173 --directory dist"
   },
   "devDependencies": {

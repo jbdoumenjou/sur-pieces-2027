@@ -155,3 +155,20 @@ legend{font-weight:600;padding:0 .4rem}
 input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--accent);vertical-align:-.2em}
 button:disabled{opacity:.55;cursor:not-allowed}
 .inconnus{margin:.8rem 0 0}
+.impression{display:none}
+@media print{
+:root{color-scheme:light;--fond:#fff;--texte:#000;--doux:#444;--carte:#fff;--trait:#bbb;--accent:#1f5a52;--sur-accent:#fff;--alerte:#fff}
+body{font-size:11pt;line-height:1.4}
+header.site,footer,.evitement,.nav,.ecran,main:has(.impression)>:not(#quiz),#quiz:has(.impression) details{display:none}
+.cadre,.large>p{max-width:none}
+main{padding-block:0}
+.impression{display:block}
+.carte,.impression li{break-inside:avoid}
+h2,h3,h4{break-after:avoid}
+.carte{padding:.5rem .8rem;margin-block:.5rem}
+#quiz a{color:inherit;text-decoration:none}
+.moi{background:none;color:#000;border:2px solid #000}
+.resultats{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.resultats .carte{margin:0}
+.carte p{margin-block:.3rem}
+}

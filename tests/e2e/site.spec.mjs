@@ -107,6 +107,7 @@ test('version courte par défaut, puis suite sans perdre ses réponses', async (
   await expect(page.getByText(`Calcul fait sur vos ${nb} réponses`)).toBeVisible();
   // Deux questions par axe suffisent pour être placé partout.
   await expect(page.getByText(/Il manque \d+ axe/)).toHaveCount(0);
+  expect(await page.locator('#quiz').innerText()).not.toMatch(/\b(null|undefined|NaN)\b/);
   await sansDebordement(page);
   await axe(page);
   await page.getByRole('button', { name: /^Continuer avec \d+ autres questions/ }).first().click();
@@ -164,6 +165,40 @@ test('la version du site est affichée en bas de chaque page', async ({ page }) 
     await page.goto(p);
     await expect(page.locator('footer')).toContainText(/Version [0-9a-f]{7} du \d+(er)? \S+ 20\d\d/);
   }
+});
+
+test('le résultat s’imprime avec les réponses données', async ({ page }) => {
+  await page.addInitScript(() => { window.print = () => { window.impressions = (window.impressions ?? 0) + 1; }; });
+  await page.goto('index.html');
+  await page.getByRole('button', { name: 'Commencer' }).click();
+  const premier = await page.locator('h2.enonce').textContent();
+  await page.getByLabel('Ce sujet compte double pour moi').check();
+  for (let i = 0; i < 8; i++) await page.getByRole('button', { name: 'D’accord', exact: true }).click();
+  await page.getByRole('button', { name: 'Voir mes résultats maintenant' }).click();
+  for (const x of await page.locator('.impression').all()) await expect(x).toBeHidden();
+  await page.getByRole('button', { name: 'Imprimer ou enregistrer en PDF' }).click();
+  expect(await page.evaluate(() => window.impressions)).toBe(1);
+  await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
+  await expect(page.locator('.impression li')).toHaveCount(8);
+  await expect(page.locator('.impression li').filter({ hasText: premier })).toContainText('D’accord, compte double');
+  await expect(page.locator('p.impression')).toContainText(/résultat du \d+(er)? \S+ 20\d\d/);
+  for (const x of await page.locator('.impression').all()) await expect(x).toBeVisible();
+  await expect(page.locator('header.site')).toBeHidden();
+  await expect(page.locator('#quiz button').first()).toBeHidden();
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(255, 255, 255)');
+});
+
+test('chaque page a un aperçu de partage complet', async ({ page, request }) => {
+  const meta = (nom) => page.locator(`meta[property="og:${nom}"]`).getAttribute('content');
+  for (const p of PAGES) {
+    await page.goto(p);
+    expect(await meta('title')).toBe(await page.title());
+    expect((await meta('description')).length).toBeGreaterThan(40);
+    expect(await meta('image')).toMatch(/^https:\/\/.+\/partage\.png$/);
+  }
+  const image = await (await request.get('partage.png')).body();
+  expect([image.readUInt32BE(16), image.readUInt32BE(20)]).toEqual([1200, 630]);
+  expect(image.length).toBeLessThan(300_000);
 });
 
 test('rien n’est stocké dans le navigateur', async ({ page, context }) => {

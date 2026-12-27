@@ -8,6 +8,7 @@ import { COUVERTURE_COMPLETE, COUVERTURE_PARTIELLE, MIN_REPONSES, MIN_VOTANTS_AN
 
 const SORTIE = new URL('../dist/', import.meta.url);
 const DEPOT = 'https://github.com/jbdoumenjou/sur-pieces-2027';
+const SITE = 'https://jbdoumenjou.github.io/sur-pieces-2027/';
 const MAJ = '27 décembre 2026';
 
 const e = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -43,6 +44,17 @@ function page(fichier, titre, description, contenu, script = '') {
 <meta name="referrer" content="no-referrer">
 <title>${e(titre)}</title>
 <meta name="description" content="${e(description)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sur pièces 2027">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="${e(titre)}">
+<meta property="og:description" content="${e(description)}">
+<meta property="og:url" content="${SITE}${fichier === 'index.html' ? '' : fichier}">
+<meta property="og:image" content="${SITE}partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sur pièces 2027 : vos avis face aux votes réels des partis">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -449,5 +461,5 @@ mkdirSync(new URL('verification/', SORTIE), { recursive: true });
 for (const [nom, texte] of Object.entries(verif.fichiers)) writeFileSync(new URL(`verification/${nom}`, SORTIE), texte);
 for (const [nom, html] of [['index.html', accueil], ['comparer.html', pageComparer], ['candidats.html', pageCandidats], ['programmes.html', pageProgrammes], ['votes.html', pageVotes], ['methode.html', pageMethode]]) writeFileSync(new URL(nom, SORTIE), versionner(html).replaceAll('« ', '«\u00a0').replaceAll(' »', '\u00a0»')); // guillemets jamais seuls en bout de ligne
 for (const f of STATIQUES) writeFileSync(new URL(f, SORTIE), versionner(readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')));
-for (const f of ['photos', 'icone.svg']) cpSync(new URL(`../src/${f}`, import.meta.url), new URL(f, SORTIE), { recursive: true });
+for (const f of ['photos', 'icone.svg', 'partage.png']) cpSync(new URL(`../src/${f}`, import.meta.url), new URL(f, SORTIE), { recursive: true });
 console.log('Site généré dans dist/');
