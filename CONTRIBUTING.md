@@ -7,7 +7,7 @@
 3. **Donner l'état exact de la procédure.** Une enquête n'est pas une condamnation, et une condamnation avec recours en cours n'est pas définitive.
 4. **Dire quand on ne sait pas**, plutôt que de déduire une position.
 5. **Appliquer la même règle à tous les candidats.** Une simple plainte, sans enquête connue, n'est pas citée. Une relaxe ou un classement sans suite l'est.
-6. **Ne pas choisir soi-même la famille politique d'un candidat.** Elle vient de la circulaire du ministère de l'Intérieur, telle que franceinfo l'applique.
+6. **Ne pas choisir soi-même la famille politique d'un candidat.** Si la circulaire du ministère de l'Intérieur cite son parti, remplir `bloc.nuance`. Sinon, indiquer dans `bloc.source` le média qui applique cette grille. Dans tous les cas, `soi` cite la façon dont le candidat ou son parti se définit.
 
 ## Ajouter une question
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vérifie que chaque citation de data/programmes.json figure toujours à l'adresse indiquée.
+"""Vérifie que chaque citation figure toujours à l'adresse indiquée : programmes et auto-définitions.
 
 Usage : python3 scripts/verifier_citations.py
 Citation absente : échec. Page inaccessible : simple avertissement, car certains sites refusent les robots.
@@ -44,6 +44,8 @@ def main():
     for question, positions in json.loads((RACINE / "data/programmes.json").read_text("utf-8")).items():
         for candidat, p in positions.items():
             par_url[p["url"]].append((question, candidat, p["citation"]))
+    for c in json.loads((RACINE / "data/candidats.json").read_text("utf-8")):
+        par_url[c["soi"]["url"]].append(("se définit", c["id"], c["soi"]["citation"]))
     with ThreadPoolExecutor(8) as ex:
         resultats = list(ex.map(verifier, par_url.items()))
     absentes = [c for _, _, a in resultats for c in a]

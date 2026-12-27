@@ -48,7 +48,9 @@ test('candidats : statut, formation et programme valides', () => {
   for (const c of candidats) {
     assert.ok(['declare', 'annonce', 'possible'].includes(c.statut), c.id);
     if (c.formation) assert.ok(f.has(c.formation), c.id);
-    assert.ok(BLOCS[c.bloc?.id] && c.bloc.source.media && https(c.bloc.source.url), `${c.id} : famille politique`);
+    assert.ok(BLOCS[c.bloc?.id], `${c.id} : famille politique`);
+    assert.ok(c.bloc.nuance ? !c.bloc.source : c.bloc.source?.media && https(c.bloc.source.url), `${c.id} : origine du classement, officielle ou média`);
+    assert.ok(c.soi?.citation && c.soi.media && https(c.soi.url), `${c.id} : façon dont le candidat se définit`);
     if (c.programme) {
       assert.ok(https(c.programme.url), c.id);
       assert.ok(['complet', 'partiel', 'ancien', 'site', 'parti'].includes(c.programme.etat), c.id);

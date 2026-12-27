@@ -74,7 +74,7 @@ function detail(e) {
       el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Énoncé'), el('th', { scope: 'col' }, 'Vous'), el('th', { scope: 'col' }, 'Ses votes'))), el('tbody', {}, ...lignes))));
 }
 
-const etiquette = (c) => el('span', { class: `bloc bloc-${c.bloc}` }, c.blocNom);
+const etiquette = (c) => el('a', { class: `bloc bloc-${c.bloc}`, href: `candidats.html#pos-${c.id}`, 'aria-label': `${c.blocNom} : origine du classement de ${c.nom}` }, c.blocNom);
 
 function carte(e) {
   const pct = Math.round(e.score * 100);
@@ -105,7 +105,7 @@ function programme(c) {
     c.ancien ? el('p', { class: 'doux' }, c.ancien) : null,
     el('p', {}, `Comme vous sur ${oui} sujet${s(oui)}, pas comme vous sur ${non}.`, flou ? ` En parle sans trancher sur ${flou}.` : ''),
     el('details', {}, el('summary', {}, 'Lire les citations'),
-      el('ul', { class: 'positions' }, ...lignes.map(({ q, p, constat }) => el('li', {}, q.enonce, el('br'), el('strong', {}, `${constat} : `), `« ${p.citation} » `, el('a', { href: p.url }, 'Lire dans le texte'), p.note ? el('span', { class: 'doux' }, ` ${p.note}`) : null)))));
+      el('ul', { class: 'positions' }, ...lignes.map(({ q, p, constat }) => el('li', {}, q.enonce, el('br'), el('strong', {}, `${constat} : `), `«\u00a0${p.citation}\u00a0» `, el('a', { href: p.url }, 'Lire dans le texte'), p.note ? el('span', { class: 'doux' }, ` ${p.note}`) : null)))));
 }
 
 function montrerResultats() {

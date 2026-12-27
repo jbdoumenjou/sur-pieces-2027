@@ -89,7 +89,21 @@ const ETATS = {
 };
 const PROGRAMMES = { parti: 'programme du parti, pas propre à 2027', complet: 'programme publié', partiel: 'programme partiel', ancien: 'ancien programme, celui de 2027 n’a pas été trouvé', site: 'site du parti, pas de programme 2027 trouvé' };
 
+const FRANCEINFO = candidats.find((c) => c.id === 'becht').bloc.source.url;
+/** Documents officiels sur le classement des partis. Les deux premiers portent sur la même circulaire. */
+const CIRCULAIRE = 'https://www.interieur.gouv.fr/documentation/circulaires/documents-opposables.html';
+const CIRCULAIRE_PDF = 'https://www.gossement-avocats.com/wp-content/uploads/2026/08/circulaire-Attribution-des-nuances-aux-candidats-des-elections-senatoriales-de-2026.pdf';
+const CE = 'https://www.conseil-etat.fr/fr/arianeweb/CE/decision/';
 const badge = (id) => `<span class="bloc bloc-${id}">${BLOCS[id]}</span>`;
+const badgeLie = (c) => `<a class="bloc bloc-${c.bloc.id}" href="candidats.html#pos-${c.id}" aria-label="${BLOCS[c.bloc.id]} : origine du classement de ${e(nomComplet(c))}">${BLOCS[c.bloc.id]}</a>`;
+const soi = (c) => `${c.soi.precision ? `${e(c.soi.precision)} ` : ''}« ${e(c.soi.citation)} »`;
+const origine = (c) => (c.bloc.nuance ? `ministère de l’Intérieur, nuance « ${e(c.bloc.nuance)} »` : `parti ou candidat non cité par le ministère, placé par ${e(c.bloc.source.media)}`);
+const positionnement = (c) => `<h3 id="pos-${c.id}">Positionnement politique</h3>
+<p>${badge(c.bloc.id)} ${c.bloc.nuance
+    ? `Classement officiel, nuance « ${e(c.bloc.nuance)} ». Source : ${lien(CIRCULAIRE_PDF, 'circulaire du ministère de l’Intérieur, août 2026')}`
+    : `Non cité par la grille officielle. Placement de ${lien(c.bloc.source.url, c.bloc.source.media)}`}.</p>
+${c.bloc.note ? `<p>${e(c.bloc.note)}</p>` : ''}
+<p><strong>Se définit ainsi :</strong> ${soi(c)} <span class="doux">Source : ${lien(c.soi.url, c.soi.media)}.</span></p>`;
 const affaire = (a) => `<div class="affaire"><h4>${e(a.titre)}</h4>
 <p><span class="etat">${ETATS[a.etat]}.</span> ${e(a.resume)}${a.position ? ` ${e(a.position)}` : ''}</p>
 <p class="doux">Source${a.sources.length > 1 ? 's' : ''} : ${a.sources.map((s) => lien(s.url, s.media)).join(', ')}</p></div>`;
@@ -110,10 +124,10 @@ function positionsDe(c) {
 }
 const fiches = alpha.map((c) => `<article class="carte" id="${c.id}">
 <h2>${e(nomComplet(c))}</h2>
-<p>${badge(c.bloc.id)}</p>
 <p>${e(c.parti)} · ${STATUTS[c.statut]}</p>
-${c.bloc.note ? `<p class="doux">${e(c.bloc.note)}</p>` : ''}
+${positionnement(c)}
 ${c.precision ? `<p>${e(c.precision)}</p>` : ''}
+<h3>Votes et programme</h3>
 <p><strong>Votes utilisés :</strong> ${votesUtilises(c)}</p>
 <p><strong>Programme :</strong> ${c.programme ? `${lien(c.programme.url, c.programme.titre)} (${PROGRAMMES[c.programme.etat]})` : `aucun trouvé au ${MAJ}.`}</p>
 ${positionsDe(c)}
@@ -129,7 +143,11 @@ const pageCandidats = page('candidats.html', 'Candidats à la présidentielle 20
 <nav class="familles" aria-label="Candidats par famille politique">
 ${Object.keys(BLOCS).map((b) => `<div><p>${badge(b)}</p><ul>${alpha.filter((c) => c.bloc.id === b).map((c) => `<li><a href="#${c.id}">${e(nomComplet(c))}</a></li>`).join('')}</ul></div>`).join('\n')}
 </nav>
-<p class="doux">Familles politiques : classement officiel du ministère de l’Intérieur du 23 août 2026, appliqué aux candidats par ${lien(candidats.find((c) => c.id === 'attal').bloc.source.url, 'franceinfo')}. Xavier Bertrand, absent de cette liste, est placé à droite par ${lien(candidats.find((c) => c.id === 'bertrand').bloc.source.url, 'ici')}. « Divers » regroupe les candidatures citoyennes, transpartisanes ou difficiles à classer.</p>
+<p class="doux">Familles politiques : grille du ${lien(CIRCULAIRE, 'ministère de l’Intérieur')} d’août 2026 (${lien(CIRCULAIRE_PDF, 'copie du texte')}). Elle cite les partis de ${candidats.filter((c) => c.bloc.nuance).length} candidats. Les autres sont placés par ${lien(FRANCEINFO, 'franceinfo')}, ou par ${lien(candidats.find((c) => c.id === 'bertrand').bloc.source.url, 'ici')} pour Xavier Bertrand. ${'<a href="methode.html#familles">En savoir plus</a>'}.</p>
+<details class="ecarts"><summary>Comparer le classement et la façon dont chacun se définit</summary>
+<section class="defile" tabindex="0" aria-label="Classement et auto-définition des candidats"><table>
+<thead><tr><th scope="col">Candidat</th><th scope="col">Classement</th><th scope="col">Se définit ainsi</th></tr></thead>
+<tbody>${alpha.map((c) => `<tr><th scope="row"><a href="#${c.id}">${e(nomComplet(c))}</a></th><td>${badge(c.bloc.id)}<br><span class="doux">${origine(c)}</span></td><td>${soi(c)} <span class="doux">${lien(c.soi.url, c.soi.media)}</span></td></tr>`).join('\n')}</tbody></table></section></details>
 ${fiches}`);
 
 const filtre = (singulier, pluriel) => `<div id="filtre" data-singulier="${singulier}" data-pluriel="${pluriel}"><p id="filtre-titre">Afficher un seul sujet :</p><div class="choix" role="group" aria-labelledby="filtre-titre">${['Tous', ...[...new Set(questions.flatMap((q) => q.sujets))].sort((a, b) => a.localeCompare(b, 'fr'))].map((s) => `<button type="button" class="discret petit" disabled>${e(s)}</button>`).join('')}</div><p role="status" class="doux">${questions.length} ${pluriel}.</p><noscript><p>Le filtre a besoin de JavaScript.</p></noscript></div>`;
@@ -181,7 +199,7 @@ const blocProgrammes = (q) => {
 <ul class="tags" aria-label="Sujets">${q.sujets.map((s) => `<li>${e(s)}</li>`).join('')}</ul>
 ${Object.entries(AVIS).map(([id, nom]) => {
     const l = lus.filter((c) => p[c.id]?.avis === id);
-    return l.length ? `<h4>${nom} (${l.length})</h4><ul class="positions">${l.map((c) => `<li><a href="candidats.html#${c.id}">${e(nomComplet(c))}</a> ${badge(c.bloc.id)}${anciennete(c) ? ` <span class="doux">${anciennete(c)}</span>` : ''}<br>${citation(p[c.id])}</li>`).join('')}</ul>` : '';
+    return l.length ? `<h4>${nom} (${l.length})</h4><ul class="positions">${l.map((c) => `<li><a href="candidats.html#${c.id}">${e(nomComplet(c))}</a> ${badgeLie(c)}${anciennete(c) ? ` <span class="doux">${anciennete(c)}</span>` : ''}<br>${citation(p[c.id])}</li>`).join('')}</ul>` : '';
   }).join('\n')}
 <details><summary>Rien trouvé dans ${muets.length} programmes sur ${lus.length}</summary><p>${muets.map((c) => e(nomComplet(c))).join(', ')}.</p></details>
 <p class="doux"><a href="votes.html#${q.id}">Voir le contexte et le vote des partis</a></p>
@@ -233,9 +251,22 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <li>Les programmes n’entrent pas dans le score. Ils sont trop inégaux : certains comptent des centaines de pages, d’autres un tract.</li>
 <li>Nous ne citons que les programmes, pas les déclarations dans la presse.</li>
 </ul>
-<h2>Les familles politiques</h2>
-<p>Nous ne classons personne nous-mêmes. Nous reprenons la circulaire du ministère de l’Intérieur du 23 août 2026 sur les nuances politiques, telle que ${lien(candidats.find((c) => c.id === 'attal').bloc.source.url, 'franceinfo l’applique aux candidats')}. Elle sert à présenter les résultats électoraux.</p>
-<p>Ce classement est discuté. Le ministère plaçait La France insoumise à gauche, puis à l’extrême gauche depuis février 2026. Le ${lien('https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-02-27/512694', 'Conseil d’État a rejeté son recours')} : il a jugé que ce choix n’était pas manifestement erroné, sans choisir lui-même une étiquette. Ce mouvement est aussi décrit comme appartenant à la « gauche radicale », un terme qui n’existe pas dans la grille du ministère.</p>
+<h2 id="familles">Les familles politiques</h2>
+<p>Nous ne classons personne nous-mêmes. À notre connaissance, aucun document officiel ne classe les candidats à la présidentielle. Nous partons donc de la grille que le ministère de l’Intérieur utilise pour présenter les résultats des autres élections.</p>
+<ul>
+<li>Si la grille cite le parti, nous reprenons son bloc. C’est le cas pour ${candidats.filter((c) => c.bloc.nuance).length} candidats.</li>
+<li>Sinon, nous reprenons le placement de ${lien(FRANCEINFO, 'franceinfo')}, qui applique la même grille, ou d’${lien(candidats.find((c) => c.id === 'bertrand').bloc.source.url, 'ici')} pour Xavier Bertrand. La fiche le précise.</li>
+<li>À côté, nous citons la façon dont le candidat ou son parti se définit. Les deux peuvent être très différents.</li>
+</ul>
+<p>Les documents officiels :</p>
+<ul>
+<li>${lien(CIRCULAIRE, 'Ministère de l’Intérieur, circulaire du 23 août 2026')} pour les élections sénatoriales, celle que nous utilisons. Le site du ministère bloque certaines lectures automatiques : ${lien(CIRCULAIRE_PDF, 'copie du texte complet')} chez un cabinet d’avocats.</li>
+<li>${lien('https://www.resultats-elections.interieur.gouv.fr/Senatoriales2026/referentiel.html', 'Liste des nuances')} publiée avec les résultats, sans les blocs.</li>
+<li>${lien('https://www.legifrance.gouv.fr/download/file/pdf/cir_45645/CIRC', 'Circulaire du 2 février 2026')} pour les municipales, la première à placer La France insoumise à l’extrême gauche.</li>
+<li>${lien(`${CE}2026-02-27/512694`, 'Conseil d’État, 27 février 2026')} : il rejette les recours de La France insoumise et de l’Union des droites pour la République.</li>
+<li>${lien(`${CE}2024-03-11/488378`, 'Conseil d’État, 11 mars 2024')} : il rejette le recours du Rassemblement national contre son classement à l’extrême droite. La France insoumise était alors classée à gauche.</li>
+</ul>
+<p>Le Conseil d’État vérifie seulement que le ministère n’a pas commis d’erreur manifeste. Il ne choisit pas lui-même les étiquettes. Un terme comme « gauche radicale » est courant dans les médias, mais n’existe pas dans la grille.</p>
 <h2>Les affaires judiciaires</h2>
 <p>La même règle s’applique à tous. Nous citons les enquêtes ouvertes, les procès et les décisions qui concernent la personne, y compris quand elle a été relaxée ou que le dossier a été classé. Une simple plainte, sans enquête connue, n’est pas citée. L’état de la procédure est toujours indiqué.</p>
 <h2>Fabrication</h2>
@@ -247,6 +278,6 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 
 rmSync(SORTIE, { recursive: true, force: true });
 mkdirSync(SORTIE);
-for (const [nom, html] of [['index.html', accueil], ['candidats.html', pageCandidats], ['programmes.html', pageProgrammes], ['votes.html', pageVotes], ['methode.html', pageMethode]]) writeFileSync(new URL(nom, SORTIE), html);
+for (const [nom, html] of [['index.html', accueil], ['candidats.html', pageCandidats], ['programmes.html', pageProgrammes], ['votes.html', pageVotes], ['methode.html', pageMethode]]) writeFileSync(new URL(nom, SORTIE), html.replaceAll('« ', '«\u00a0').replaceAll(' »', '\u00a0»')); // guillemets jamais seuls en bout de ligne
 for (const f of ['score.mjs', 'quiz.mjs', 'filtre.mjs', 'style.css', 'icone.svg']) cpSync(new URL(`../src/${f}`, import.meta.url), new URL(f, SORTIE));
 console.log('Site généré dans dist/');
