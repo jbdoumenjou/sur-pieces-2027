@@ -22,6 +22,8 @@ Le résultat est une proximité avec des votes passés, pas une consigne de vote
 | `data/programmes.json` | Positions relevées dans les programmes, avec citation et lien |
 | `data/axes.json` | Les quatre grands axes et leurs questions |
 | `data/revirements.json` | Changements de position, avec dates, citations et liens |
+| `data/entourage.json` | Équipes de campagne et proches, avec leurs sources |
+| `data/photos.json` | Auteur, licence et page d'origine des photos de `src/photos/` |
 | `data/votes.json` | **Généré** depuis les données officielles, ne pas modifier à la main |
 | `src/` | Calcul du score, questionnaire et styles |
 | `scripts/` | Import des votes et génération du site |

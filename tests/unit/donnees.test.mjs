@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { axes, BLOCS, candidats, formations, programmes, questions, revirements, votes } from '../../scripts/donnees.mjs';
+import { axes, BLOCS, candidats, entourage, formations, photos, programmes, questions, revirements, votes } from '../../scripts/donnees.mjs';
 
 const unique = (l) => new Set(l).size === l.length;
 const https = (u) => new URL(u).protocol === 'https:';
@@ -101,4 +102,22 @@ test('axes : quatre questions connues, chacune dans un seul axe', () => {
   for (const a of axes) assert.equal(Object.keys(a.questions).length, 4, a.id);
   for (const id of l) assert.ok(questions.some((q) => q.id === id), id);
   for (const q of questions) assert.ok(q.court && q.court.length <= 48, `${q.id} : libellé court`);
+});
+
+test('photos : auteur, licence libre, page d’origine et fichier présents', () => {
+  for (const [id, p] of Object.entries(photos)) {
+    assert.ok(candidats.some((c) => c.id === id), id);
+    assert.ok(p.auteur && p.annee >= 2009 && https(p.url_licence) && new URL(p.url).hostname === 'commons.wikimedia.org', id);
+    assert.match(p.licence, /^CC|^Licence Art Libre|^Parlement européen/, id);
+    assert.ok(existsSync(new URL(`../../src/photos/${id}.webp`, import.meta.url)), `${id} : image`);
+  }
+});
+
+test('entourage : noms, rôles et sources', () => {
+  for (const [id, x] of Object.entries(entourage)) {
+    assert.ok(candidats.some((c) => c.id === id), id);
+    assert.ok(x.membres.length > 0 && x.membres.length <= 5 && x.membres.every((m) => m.nom && m.role), id);
+    assert.ok(x.sources.length > 0 && [...x.sources, ...(x.sources_matignon ?? [])].every((s) => s.media && https(s.url)), id);
+    assert.equal(Boolean(x.matignon), Boolean(x.sources_matignon?.length), `${id} : Matignon sans source`);
+  }
 });

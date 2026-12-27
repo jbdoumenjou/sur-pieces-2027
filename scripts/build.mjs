@@ -1,5 +1,6 @@
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { axes, BLOCS, candidats, entites, formations, nomComplet, positionsCandidat, programmes, programmesEtVotes, questions, revirements, sansVotes, votes } from './donnees.mjs';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { axes, BLOCS, candidats, entites, entourage, formations, nomComplet, photos, positionsCandidat, programmes, programmesEtVotes, questions, revirements, sansVotes, votes } from './donnees.mjs';
 import { MIN_POSITIONS, placer, ZONES } from '../src/axes.mjs';
 import { COUVERTURE_COMPLETE, COUVERTURE_PARTIELLE, MIN_REPONSES, MIN_VOTANTS_AN } from '../src/score.mjs';
 
@@ -13,6 +14,11 @@ const lien = (url, texte) => `<a href="${e(url)}">${e(texte)}</a>`;
 
 const PAGES = [['index.html', 'Questionnaire'], ['comparer.html', 'Comparer'], ['candidats.html', 'Candidats'], ['programmes.html', 'Programmes'], ['votes.html', 'Votes'], ['methode.html', 'Méthode et sources']];
 
+/** Empreinte des fichiers statiques, ajoutée à leurs adresses : une page n'est jamais affichée avec un ancien style. */
+const STATIQUES = ['axes.mjs', 'fiches.mjs', 'filtre.mjs', 'quiz.mjs', 'score.mjs', 'style.css'];
+const VERSION = createHash('sha256').update(STATIQUES.map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')).join('')).digest('hex').slice(0, 10);
+const versionner = (s) => s.replace(/((?:href|src)="|from '\.\/)([a-z]+\.(?:mjs|css))(?=["'])/g, `$1$2?v=${VERSION}`);
+const LARGES = new Set(['comparer.html', 'candidats.html', 'programmes.html', 'votes.html']);
 function page(fichier, titre, description, contenu, script = '') {
   const nav = PAGES.map(([f, t]) => `<li><a href="${f}"${f === fichier ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
   return `<!DOCTYPE html>
@@ -30,10 +36,10 @@ function page(fichier, titre, description, contenu, script = '') {
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="site"><div class="cadre"><a class="marque" href="index.html">Sur pièces 2027</a><nav aria-label="Principale"><ul>${nav}</ul></nav></div></header>
-<main id="contenu" class="cadre">
+<main id="contenu" class="cadre${LARGES.has(fichier) ? ' large' : ' lecture'}">
 ${contenu}
 </main>
-<footer><div class="cadre"><p>Site personnel et bénévole, sans lien avec un parti ou une institution. Données vérifiées le ${MAJ}.</p><p>${lien(DEPOT, 'Code et données sur GitHub')} · ${lien(`${DEPOT}/issues/new/choose`, 'Signaler une erreur')}</p><p>Code et textes sous ${lien(`${DEPOT}/blob/main/LICENSE`, 'licence MIT')}. Votes : Assemblée nationale (Licence Ouverte) et HowTheyVote.eu (ODbL), voir ${lien(`${DEPOT}/blob/main/LICENSE-DATA.md`, 'la licence des données')}.</p></div></footer>
+<footer><div class="cadre"><p>Site personnel et bénévole, sans lien avec un parti ou une institution. Données vérifiées le ${MAJ}.</p><p>${lien(DEPOT, 'Code et données sur GitHub')} · ${lien(`${DEPOT}/issues/new/choose`, 'Signaler une erreur')}</p><p>Photos : Wikimedia Commons, auteur et licence indiqués sur chaque fiche.</p><p>Code et textes sous ${lien(`${DEPOT}/blob/main/LICENSE`, 'licence MIT')}. Votes : Assemblée nationale (Licence Ouverte) et HowTheyVote.eu (ODbL), voir ${lien(`${DEPOT}/blob/main/LICENSE-DATA.md`, 'la licence des données')}.</p></div></footer>
 ${script}
 </body>
 </html>
@@ -49,7 +55,7 @@ const axesPlaces = axes.map((a) => {
   for (const c of alpha) {
     const z = placer(a, positions[c.id].valeurs);
     if (z === null) absents.push(nomComplet(c));
-    else zones[z].push({ id: c.id, nom: c.nom, bloc: c.bloc.id, prog: Object.keys(a.questions).some((q) => positions[c.id].origine[q] === 'programme') });
+    else zones[z].push({ id: c.id, nom: c.nom, bloc: c.bloc.id, photo: Boolean(photos[c.id]), prog: Object.keys(a.questions).some((q) => positions[c.id].origine[q] === 'programme') });
   }
   return { ...a, zones, absents };
 });
@@ -139,11 +145,11 @@ function positionsDe(c) {
 }
 /** Les axes d'un candidat en cinq points, lisibles d'un coup d'œil. */
 function profil(c) {
-  const l = axes.map((a) => [a, placer(a, positions[c.id].valeurs)]).filter(([, z]) => z !== null);
-  if (!l.length) return '';
-  return `<h3>En bref</h3>
-<ul class="profil">${l.map(([a, z]) => `<li><strong>${e(a.nom)}</strong><span class="pole">${e(a.moins)}</span><span class="piste">${ZONES.map((_, i) => `<span${i === z ? ' class="ici"' : ''}></span>`).join('')}</span><span class="pole fin">${e(a.plus)}</span><span class="cache">Position : ${z === 2 ? 'partagée' : `${ZONES[z].toLowerCase()} « ${e(z < 2 ? a.moins : a.plus)} »`}.</span></li>`).join('')}</ul>
-<p class="doux"><a href="comparer.html">Comparer avec les autres candidats</a></p>`;
+  return `<ul class="profil">${axes.map((a) => {
+    const z = placer(a, positions[c.id].valeurs);
+    const texte = z === null ? 'Position inconnue ou trop partielle' : z === 2 ? 'Partagé' : `${ZONES[z]} : ${(z < 2 ? a.moins : a.plus).replace(/^./, (l) => l.toLowerCase())}`;
+    return `<li><strong>${e(a.nom)}</strong>${z === null ? '' : `<span class="piste" aria-hidden="true">${ZONES.map((_, i) => `<span${i === z ? ' class="ici"' : ''}></span>`).join('')}</span>`}<span class="pole">${e(texte)}</span></li>`;
+  }).join('')}</ul>`;
 }
 /** Deux positions datées, chacune avec sa source, et l'explication donnée. */
 const etape = (x) => `<div><p class="date">${e(x.date)}</p><p>${e(x.texte)}${x.citation ? `${/['’]$/.test(x.texte) ? '' : ' '}« ${e(x.citation)} »` : ''}</p><p class="doux">Source : ${lien(x.url, x.media)}</p></div>`;
@@ -152,20 +158,44 @@ const revirementsDe = (c) => {
   const l = revirements.filter((r) => r.candidat === c.id);
   return l.length ? `<h3>Changements de position</h3>\n${l.map((r) => `<h4>${e(r.sujet)}</h4>\n${revirement(r)}`).join('\n')}` : '';
 };
-const fiches = alpha.map((c) => `<article class="carte" id="${c.id}">
-<h2>${e(nomComplet(c))}</h2>
-<p>${e(c.parti)} · ${STATUTS[c.statut]}</p>
-${positionnement(c)}
+const portrait = (c) => photos[c.id]
+  ? `<img class="portrait" src="photos/${c.id}.webp" alt="Portrait : ${e(nomComplet(c))}" width="320" height="400" loading="lazy">`
+  : `<span class="portrait sans-photo" aria-hidden="true">${e(c.prenom[0] + c.nom.replace(/^de /, '')[0])}</span>`;
+const creditPhoto = (c) => {
+  const p = photos[c.id];
+  return p ? `<p class="doux credit">Photo de ${p.annee}, recadrée : ${lien(p.url, p.auteur)}, ${lien(p.url_licence, p.licence)}.</p>` : '<p class="doux credit">Pas de photo libre de droits trouvée.</p>';
+};
+const sourcesDe = (l) => `<p class="doux">Source${l.length > 1 ? 's' : ''} : ${l.map((s) => lien(s.url, s.media)).join(', ')}</p>`;
+const entourageDe = (c) => {
+  const x = entourage[c.id];
+  return `<h3>Entourage</h3>
+${x ? `<ul class="equipe">${x.membres.map((m) => `<li><strong>${e(m.nom)}</strong><br>${e(m.role)}</li>`).join('')}</ul>${sourcesDe(x.sources)}` : `<p>Aucun proche ou responsable trouvé dans une source fiable au ${MAJ}.</p>`}
+<p><strong>Premier ministre en cas de victoire :</strong> ${x?.matignon ? `${e(x.matignon)}</p>${sourcesDe(x.sources_matignon)}` : 'aucun nom annoncé, à notre connaissance.</p>'}`;
+};
+const pluriel = (n, mot, s = `${mot}s`) => `${n} ${n > 1 ? s : mot}`;
+/** Ce que contient la fiche, visible sans l'ouvrir. */
+const resume = (c) => [
+  c.affaires?.length ? `Justice : ${pluriel(c.affaires.length, 'dossier')}` : 'Justice : rien trouvé',
+  `Programme : ${pluriel(questions.filter((q) => programmes[q.id]?.[c.id]).length, 'position')}`,
+  ...(revirements.some((r) => r.candidat === c.id) ? [pluriel(revirements.filter((r) => r.candidat === c.id).length, 'changement de position', 'changements de position')] : []),
+];
+const partie = (html) => `<section>${html}</section>`;
+const fiches = `<div class="tuiles">${alpha.map((c) => `<article class="carte tuile" id="${c.id}">
+<header class="identite">${portrait(c)}<div><h2>${e(nomComplet(c))}</h2><p>${e(c.parti)}</p><p>${badgeLie(c)}</p><p class="doux">${STATUTS[c.statut]}</p></div></header>
 ${profil(c)}
-${c.precision ? `<p>${e(c.precision)}</p>` : ''}
-<h3>Votes et programme</h3>
+<ul class="resume">${resume(c).map((x) => `<li>${e(x)}</li>`).join('')}</ul>
+<details class="fiche"><summary>Voir la fiche<span class="cache"> de ${e(nomComplet(c))}</span></summary><div class="colonnes">
+${partie(positionnement(c) + (c.precision ? `<p>${e(c.precision)}</p>` : ''))}
+${partie(entourageDe(c))}
+${partie(`<h3>Votes et programme</h3>
 <p><strong>Votes utilisés :</strong> ${votesUtilises(c)}</p>
 <p><strong>Programme :</strong> ${c.programme ? `${lien(c.programme.url, c.programme.titre)} (${PROGRAMMES[c.programme.etat]})` : `aucun trouvé au ${MAJ}.`}</p>
-${positionsDe(c)}
-${revirementsDe(c)}
-<h3>Justice</h3>
-${c.affaires ? `${c.affaires_note ? `<p class="note">${e(c.affaires_note)}</p>` : ''}${c.affaires.map(affaire).join('\n')}` : `<p>Aucune procédure trouvée dans la presse consultée au ${MAJ}. Cela ne prouve pas qu’il n’en existe pas.</p>`}
-</article>`).join('\n');
+${positionsDe(c)}`)}
+${revirementsDe(c) ? partie(revirementsDe(c)) : ''}
+${partie(`<h3>Justice</h3>
+${c.affaires ? `${c.affaires_note ? `<p class="note">${e(c.affaires_note)}</p>` : ''}${c.affaires.map(affaire).join('\n')}` : `<p>Aucune procédure trouvée dans la presse consultée au ${MAJ}. Cela ne prouve pas qu’il n’en existe pas.</p>`}`)}
+</div>${creditPhoto(c)}</details>
+</article>`).join('\n')}</div>`;
 
 const pageCandidats = page('candidats.html', 'Candidats à la présidentielle 2027', 'Parti, programme, parrainages et affaires judiciaires sourcées des candidats à la présidentielle 2027.', `
 <h1>Les candidats</h1>
@@ -180,7 +210,7 @@ ${Object.keys(BLOCS).map((b) => `<div><p>${badge(b)}</p><ul>${alpha.filter((c) =
 <section class="defile" tabindex="0" aria-label="Classement et auto-définition des candidats"><table>
 <thead><tr><th scope="col">Candidat</th><th scope="col">Classement</th><th scope="col">Se définit ainsi</th></tr></thead>
 <tbody>${alpha.map((c) => `<tr><th scope="row"><a href="#${c.id}">${e(nomComplet(c))}</a></th><td>${badge(c.bloc.id)}<br><span class="doux">${origine(c)}</span></td><td>${soi(c)} <span class="doux">${lien(c.soi.url, c.soi.media)}</span></td></tr>`).join('\n')}</tbody></table></section></details>
-${fiches}`);
+${fiches}`, '<script type="module" src="fiches.mjs"></script>');
 
 const filtre = (singulier, pluriel) => `<div id="filtre" data-singulier="${singulier}" data-pluriel="${pluriel}"><p id="filtre-titre">Afficher un seul sujet :</p><div class="choix" role="group" aria-labelledby="filtre-titre">${['Tous', ...[...new Set(questions.flatMap((q) => q.sujets))].sort((a, b) => a.localeCompare(b, 'fr'))].map((s) => `<button type="button" class="discret petit" disabled>${e(s)}</button>`).join('')}</div><p role="status" class="doux">${questions.length} ${pluriel}.</p><noscript><p>Le filtre a besoin de JavaScript.</p></noscript></div>`;
 
@@ -219,7 +249,7 @@ const pageVotes = page('votes.html', 'Les votes utilisés, parti par parti', 'Le
 <h1>Les votes, parti par parti</h1>
 <p>Voici les ${questions.length} votes utilisés dans le questionnaire. Au Parlement européen, seuls les eurodéputés français sont comptés. Les absents n’apparaissent pas.</p>
 ${filtre('vote affiché', 'votes affichés')}
-${themes.map((t) => `<section class="groupe"><h2>${e(t)}</h2>\n${questions.filter((q) => q.theme === t).map(blocVote).join('\n')}</section>`).join('\n')}`, '<script type="module" src="filtre.mjs"></script>');
+${themes.map((t) => `<section class="groupe"><h2>${e(t)}</h2>\n<div class="grille">${questions.filter((q) => q.theme === t).map(blocVote).join('\n')}</div></section>`).join('\n')}`, '<script type="module" src="filtre.mjs"></script>');
 
 // Programmes
 const lus = alpha.filter((c) => c.programme);
@@ -242,12 +272,12 @@ const pageProgrammes = page('programmes.html', 'Ce que disent les programmes, su
 <p>Pour chaque question, voici les candidats dont le programme prend position, avec la phrase exacte et son lien. Nous avons lu ${lus.length} textes, à jour au ${MAJ}.</p>
 <p class="note"><strong>À savoir :</strong> beaucoup de programmes sont encore partiels. « Rien trouvé » ne veut pas dire que le candidat n’a pas d’avis. Les textes de Marine Le Pen (2024), François Asselineau (2022) et Jean Lassalle (2022) sont anciens, faute de programme 2027 trouvé.</p>
 ${filtre('question affichée', 'questions affichées')}
-${themes.map((t) => `<section class="groupe"><h2>${e(t)}</h2>\n${questions.filter((q) => q.theme === t).map(blocProgrammes).join('\n')}</section>`).join('\n')}`, '<script type="module" src="filtre.mjs"></script>');
+${themes.map((t) => `<section class="groupe"><h2>${e(t)}</h2>\n<div class="grille">${questions.filter((q) => q.theme === t).map(blocProgrammes).join('\n')}</div></section>`).join('\n')}`, '<script type="module" src="filtre.mjs"></script>');
 
 // Comparer
-const puce = (x) => `<li><a class="bloc bloc-${x.bloc}" href="candidats.html#${x.id}">${e(x.nom)}${x.prog ? '<span aria-hidden="true">*</span><span class="cache"> (d’après son programme)</span>' : ''}</a></li>`;
+const puce = (x) => `<li><a class="qui bloc-${x.bloc}" href="candidats.html#${x.id}">${x.photo ? `<img src="photos/${x.id}.webp" alt="" width="32" height="40" loading="lazy">` : '<span class="rond"></span>'}<span>${e(x.nom)}${x.prog ? '<span aria-hidden="true">*</span><span class="cache"> (d’après son programme)</span>' : ''}</span></a></li>`;
 const blocAxe = (a) => `<section class="carte" id="axe-${a.id}"><h3>${e(a.nom)}</h3>
-<p class="poles"><span>← ${e(a.moins)}</span><span>${e(a.plus)} →</span></p>
+<p class="poles"><span>← ${e(a.moins)}</span><span class="cache"> / </span><span>${e(a.plus)} →</span></p>
 <ol class="axe">${ZONES.map((z, i) => `<li><span class="zone">${z}<span class="cote"> : ${i === 2 ? 'votes dans les deux sens ou abstention' : e(i < 2 ? a.moins : a.plus)}</span></span><ul>${a.zones[i].map(puce).join('')}</ul></li>`).join('')}</ol>
 <details><summary>Sur quoi repose cet axe</summary><ul>${Object.keys(a.questions).map((id) => `<li><a href="votes.html#${id}">${e(questions.find((q) => q.id === id).enonce)}</a></li>`).join('')}</ul>
 <p>Pas assez de positions connues : ${a.absents.map(e).join(', ')}.</p></details></section>`;
@@ -264,7 +294,7 @@ const pageComparer = page('comparer.html', 'Comparer les candidats en un coup d�
 <h1>Les candidats en un coup d’œil</h1>
 <p>Chaque candidat est placé d’après les votes de son parti, ou les siens. À défaut, nous utilisons son programme : son nom porte alors un astérisque (*). La couleur indique ${'<a href="methode.html#familles">sa famille politique</a>'}.</p>
 <h2>Quatre grands axes</h2>
-${axesPlaces.map(blocAxe).join('\n')}
+<div class="duo">${axesPlaces.map(blocAxe).join('\n')}</div>
 <p class="note"><strong>À savoir :</strong> chaque axe résume seulement quatre votes. Il aide à se repérer, il ne remplace pas le détail. Il faut au moins ${MIN_POSITIONS} positions connues pour y figurer.</p>
 <h2 id="damier">Sujet par sujet</h2>
 <p>Une colonne par candidat, une ligne par sujet. Deux colonnes qui se ressemblent signalent des positions proches. Seuls figurent les candidats dont au moins ${MIN_REPONSES} positions sont connues.</p>
@@ -275,7 +305,7 @@ ${themes.map((t) => `<tbody><tr class="theme"><th scope="rowgroup" colspan="${co
 </table></section>
 <h2 id="revirements">Changements de position</h2>
 <p>Ils ont dit une chose, puis l’inverse, ou ont agi autrement. Changer d’avis n’est pas une faute en soi : les dates, les mots exacts et l’explication connue sont là pour vous laisser juger.</p>
-${alpha.filter((c) => revirements.some((r) => r.candidat === c.id)).map((c) => `<section class="carte"><h3>${e(nomComplet(c))} ${badgeLie(c)}</h3>${revirements.filter((r) => r.candidat === c.id).map((r) => `<details><summary>${e(r.sujet)}</summary>${revirement(r)}</details>`).join('\n')}</section>`).join('\n')}
+<div class="grille">${alpha.filter((c) => revirements.some((r) => r.candidat === c.id)).map((c) => `<section class="carte"><h3>${e(nomComplet(c))} ${badgeLie(c)}</h3>${revirements.filter((r) => r.candidat === c.id).map((r) => `<details><summary>${e(r.sujet)}</summary>${revirement(r)}</details>`).join('\n')}</section>`).join('\n')}</div>
 <p class="note"><strong>Cette liste n’est pas complète.</strong> Un candidat absent n’est pas forcément plus constant. Les plus connus et les plus anciens en politique sont davantage suivis par la presse. ${'<a href="methode.html#revirements">Comment nous les choisissons</a>'}.</p>
 <h3>Programmes et votes se contredisent-ils ?</h3>
 <p>Nous avons comparé les deux quand c’était possible, soit ${ecarts.total} cas. Résultat : ${ecarts.opposes.length ? `${ecarts.opposes.length} opposition${ecarts.opposes.length > 1 ? 's' : ''} directe${ecarts.opposes.length > 1 ? 's' : ''} (${ecarts.opposes.map(([c, q]) => `${e(nomComplet(c))}, ${e(q.court)}`).join(' ; ')})` : 'aucune opposition directe'}. ${ecarts.partages.length ? `Vote partagé ou abstention malgré un programme clair : ${ecarts.partages.map(([c, q]) => `${e(nomComplet(c))}, <a href="votes.html#${q.id}">${e(q.court)}</a>`).join(' ; ')}.` : ''}</p>`);
@@ -299,6 +329,11 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <h2 id="revirements">Les changements de position</h2>
 <p>Nous gardons un cas si deux positions du même candidat, sur le même sujet, sont datées et rapportées par un média. La citation exacte est vérifiée dans l’article. Nous ajoutons l’explication du candidat quand nous l’avons trouvée.</p>
 <p>Nous ne déduisons pas une contradiction nous-mêmes. Exemple : voter pour un pesticide et se dire défenseur des animaux peut sembler incohérent, mais ce lien est une opinion. Pour trouver des pistes, nous avons utilisé ${lien('https://verif2027.github.io/', 'Vérif 2027')} et ${lien('https://www.data.gouv.fr/datasets/presidentielle-2027-positions-sourcees-silences-et-revirements-des-candidats-boussole-electorale-swipe-your-president', 'les données de Swipe Your President')}, puis lu les articles d’origine.</p>
+<h2 id="entourage">L’entourage des candidats</h2>
+<p>Nous citons cinq personnes au plus par candidat : direction de campagne, direction du parti ou proches nommés par un média ou par le site du parti. Ces équipes changent souvent, la date de la source est indiquée quand elle est connue.</p>
+<p>Nous ne faisons aucun pronostic sur le futur Premier ministre. Un nom n’est donné que si le candidat l’a annoncé.</p>
+<h2>Les photos</h2>
+<p>Elles viennent de Wikimedia Commons, sous licence libre ou réutilisable, et sont recadrées au même format. L’auteur et la licence figurent en bas de chaque fiche. ${candidats.length - Object.keys(photos).length} candidats n’ont pas de photo libre trouvée.</p>
 <h2>Les limites à connaître</h2>
 <ul>
 <li><strong>Le choix des votes est un choix humain.</strong> Prendre d’autres votes changerait les résultats. La liste est publique et chacun peut en proposer d’autres.</li>
@@ -353,6 +388,7 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 
 rmSync(SORTIE, { recursive: true, force: true });
 mkdirSync(SORTIE);
-for (const [nom, html] of [['index.html', accueil], ['comparer.html', pageComparer], ['candidats.html', pageCandidats], ['programmes.html', pageProgrammes], ['votes.html', pageVotes], ['methode.html', pageMethode]]) writeFileSync(new URL(nom, SORTIE), html.replaceAll('« ', '«\u00a0').replaceAll(' »', '\u00a0»')); // guillemets jamais seuls en bout de ligne
-for (const f of ['score.mjs', 'axes.mjs', 'quiz.mjs', 'filtre.mjs', 'style.css', 'icone.svg']) cpSync(new URL(`../src/${f}`, import.meta.url), new URL(f, SORTIE));
+for (const [nom, html] of [['index.html', accueil], ['comparer.html', pageComparer], ['candidats.html', pageCandidats], ['programmes.html', pageProgrammes], ['votes.html', pageVotes], ['methode.html', pageMethode]]) writeFileSync(new URL(nom, SORTIE), versionner(html).replaceAll('« ', '«\u00a0').replaceAll(' »', '\u00a0»')); // guillemets jamais seuls en bout de ligne
+for (const f of STATIQUES) writeFileSync(new URL(f, SORTIE), versionner(readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')));
+for (const f of ['photos', 'icone.svg']) cpSync(new URL(`../src/${f}`, import.meta.url), new URL(f, SORTIE), { recursive: true });
 console.log('Site généré dans dist/');

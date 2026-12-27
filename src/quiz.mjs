@@ -114,11 +114,12 @@ function axe(a) {
   const z = placer(a, Object.fromEntries(Object.entries(reponses).map(([q, r]) => [q, r.valeur])));
   if (z === null) return null;
   return el('div', { class: 'carte' }, el('h4', {}, a.nom),
-    el('p', { class: 'poles' }, el('span', {}, `← ${a.moins}`), el('span', {}, `${a.plus} →`)),
+    el('p', { class: 'poles' }, el('span', {}, `← ${a.moins}`), el('span', { class: 'cache' }, ' / '), el('span', {}, `${a.plus} →`)),
     el('ol', { class: 'axe' }, ...ZONES.map((nom, i) => el('li', { class: i === z ? 'vous' : null },
       el('span', { class: 'zone' }, nom, el('span', { class: 'cote' }, ` : ${i === 2 ? 'votes dans les deux sens ou abstention' : i < 2 ? a.moins : a.plus}`)),
       el('ul', {}, i === z ? el('li', {}, el('strong', { class: 'moi' }, 'Vous')) : null,
-        ...a.zones[i].map((c) => el('li', {}, el('a', { class: `bloc bloc-${c.bloc}`, href: `candidats.html#${c.id}` }, c.nom, c.prog ? '*' : ''))))))));
+        ...a.zones[i].map((c) => el('li', {}, el('a', { class: `qui bloc-${c.bloc}`, href: `candidats.html#${c.id}` },
+          c.photo ? el('img', { src: `photos/${c.id}.webp`, alt: '', width: 32, height: 40 }) : el('span', { class: 'rond' }), el('span', {}, c.nom, c.prog ? '*' : '')))))))));
 }
 
 function montrerResultats() {

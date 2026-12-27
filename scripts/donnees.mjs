@@ -61,3 +61,6 @@ export function programmesEtVotes() {
   }
   return bilan;
 }
+
+export const photos = lire('photos');
+export const entourage = lire('entourage');

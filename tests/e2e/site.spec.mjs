@@ -126,3 +126,10 @@ test('liens internes valides, ancres comprises', async ({ page, request }) => {
     else expect((await request.get(h)).ok(), h).toBe(true);
   }
 });
+
+test('un lien vers un candidat ouvre sa fiche', async ({ page }) => {
+  await page.goto('candidats.html#pos-attal');
+  await expect(page.locator('#attal .fiche')).toHaveAttribute('open', '');
+  await expect(page.locator('#attal').getByRole('heading', { name: 'Entourage' })).toBeVisible();
+  await expect(page.locator('#arthaud .fiche')).not.toHaveAttribute('open', '');
+});
