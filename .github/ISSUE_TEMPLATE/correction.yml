@@ -1,0 +1,16 @@
+name: Signaler une erreur
+description: Une information est fausse, dépassée ou mal formulée.
+labels: [correction]
+body:
+  - type: input
+    id: ou
+    attributes: { label: Où se trouve l'erreur ?, placeholder: Fiche d'un candidat, question, vote… }
+    validations: { required: true }
+  - type: textarea
+    id: quoi
+    attributes: { label: Qu'est-ce qui est faux, et que faudrait-il écrire ? }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: Lien vers une source fiable, description: "Document officiel, décision de justice, agence ou média établi." }
+    validations: { required: true }

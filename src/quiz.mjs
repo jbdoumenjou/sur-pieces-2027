@@ -1,0 +1,107 @@
+import { classer, MIN_REPONSES } from './score.mjs';
+
+const donnees = JSON.parse(document.getElementById('donnees').textContent);
+const zone = document.getElementById('quiz');
+const reponses = {};
+let index = 0;
+
+// Ordre tiré au sort à chaque visite, pour qu'aucun thème ne soit toujours en tête.
+const questions = [...donnees.questions];
+for (let i = questions.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [questions[i], questions[j]] = [questions[j], questions[i]];
+}
+
+function el(nom, attrs = {}, ...enfants) {
+  const n = document.createElement(nom);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'onclick') n.addEventListener('click', v);
+    else if (v === true) n.setAttribute(k, '');
+    else if (v !== false && v !== null) n.setAttribute(k, v);
+  }
+  n.append(...enfants.filter((e) => e !== null));
+  return n;
+}
+
+function afficher(...noeuds) {
+  zone.replaceChildren(...noeuds);
+  const titre = zone.querySelector('h2');
+  titre.tabIndex = -1;
+  titre.focus();
+}
+
+function montrerQuestion() {
+  const q = questions[index];
+  const r = reponses[q.id];
+  const repondre = (valeur) => {
+    if (valeur === null) delete reponses[q.id];
+    else reponses[q.id] = { valeur, important: zone.querySelector('#important').checked };
+    index += 1;
+    if (index < questions.length) montrerQuestion();
+    else montrerResultats();
+  };
+  const bouton = (texte, valeur) =>
+    el('button', { type: 'button', class: 'reponse', 'aria-pressed': String(r?.valeur === valeur && valeur !== null), onclick: () => repondre(valeur) }, texte);
+  const nb = Object.keys(reponses).length;
+  afficher(
+    el('p', { class: 'etape' }, `Question ${index + 1} sur ${questions.length} · ${q.theme}`),
+    el('progress', { max: questions.length, value: index, 'aria-label': 'Avancement du questionnaire' }),
+    el('h2', { class: 'enonce' }, q.enonce),
+    el('div', { class: 'choix' }, bouton('D’accord', 1), bouton('Pas d’accord', -1), bouton('Passer', null)),
+    el('p', {}, el('label', {}, el('input', { type: 'checkbox', id: 'important', checked: Boolean(r?.important) }), ' Ce sujet compte double pour moi')),
+    el('details', {}, el('summary', {}, 'Contexte et vote utilisé'), el('p', {}, q.contexte), el('p', {}, el('a', { href: q.url }, `${q.chambre}, vote du ${q.date}`))),
+    el('p', { class: 'nav' },
+      index > 0 ? el('button', { type: 'button', class: 'discret', onclick: () => { index -= 1; montrerQuestion(); } }, 'Question précédente') : null,
+      nb >= MIN_REPONSES ? el('button', { type: 'button', class: 'discret', onclick: montrerResultats }, 'Voir mes résultats maintenant') : null),
+  );
+}
+
+const libelle = (p) => (p === null || p === undefined ? 'Pas de vote exploitable' : p > 0.5 ? 'D’accord' : p < -0.5 ? 'Pas d’accord' : 'Partagé ou abstention');
+
+function detail(e) {
+  const lignes = questions.filter((q) => reponses[q.id]).map((q) =>
+    el('tr', {}, el('th', { scope: 'row' }, el('a', { href: `votes.html#${q.id}` }, q.enonce)),
+      el('td', {}, reponses[q.id].valeur === 1 ? 'D’accord' : 'Pas d’accord'), el('td', {}, libelle(e.positions[q.id]))));
+  return el('details', {}, el('summary', {}, 'Comparer question par question'),
+    el('div', { class: 'defile', tabindex: '0', role: 'region', 'aria-label': `Comparaison avec ${e.nom}` },
+      el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Énoncé'), el('th', { scope: 'col' }, 'Vous'), el('th', { scope: 'col' }, 'Ses votes'))), el('tbody', {}, ...lignes))));
+}
+
+function carte(e) {
+  const pct = Math.round(e.score * 100);
+  const candidats = e.candidats.length
+    ? el('p', {}, 'Candidature : ', ...e.candidats.flatMap((c, i) => [i ? ', ' : '', el('a', { href: `candidats.html#${c.id}` }, c.nom)]))
+    : e.soutien
+      ? el('p', {}, 'Pas de candidature propre, soutien à ', el('a', { href: `candidats.html#${e.soutien.id}` }, e.soutien.nom))
+      : el('p', {}, 'Aucune candidature propre recensée.');
+  return el('li', { class: 'carte' }, el('h4', {}, e.nom), candidats,
+    el('p', { class: 'score' }, el('strong', {}, `${pct} %`), ` de proximité, sur ${e.communes} vote${e.communes > 1 ? 's' : ''} comparable${e.communes > 1 ? 's' : ''}`),
+    el('meter', { min: 0, max: 100, value: pct, 'aria-label': `Proximité avec ${e.nom}` }), detail(e));
+}
+
+function montrerResultats() {
+  const nb = Object.keys(reponses).length;
+  const recommencer = el('p', { class: 'nav' },
+    el('button', { type: 'button', class: 'discret', onclick: () => { index = 0; montrerQuestion(); } }, 'Revoir mes réponses'));
+  if (nb < MIN_REPONSES) {
+    afficher(el('h2', {}, 'Pas assez de réponses'), el('p', {}, `Il faut au moins ${MIN_REPONSES} réponses pour une comparaison utile. Vous en avez donné ${nb}.`), recommencer);
+    return;
+  }
+  const { classees, partielles, insuffisantes } = classer(donnees.entites, reponses);
+  afficher(
+    el('h2', {}, 'Vos proximités de vote'),
+    el('p', {}, `Calcul fait sur vos ${nb} réponses. Il compare vos avis à des votes passés, pas aux programmes. Un écart de quelques points n’est pas significatif.`),
+    el('h3', {}, 'Formations présentes sur la plupart des votes'),
+    el('ol', { class: 'resultats' }, ...classees.map(carte)),
+    partielles.length ? el('div', {}, el('h3', {}, 'Comparaison partielle'),
+      el('p', {}, 'Ces formations ou personnes étaient absentes d’une partie des votes. Leur score est moins solide : ne le comparez pas directement à ceux du dessus. Elles sont listées par ordre alphabétique.'),
+      el('ul', { class: 'resultats' }, ...partielles.map(carte))) : null,
+    insuffisantes.length ? el('div', {}, el('h3', {}, 'Trop peu de votes pour comparer'),
+      el('ul', {}, ...insuffisantes.map((e) => el('li', {}, `${e.nom} : ${e.communes} vote${e.communes > 1 ? 's' : ''} comparable${e.communes > 1 ? 's' : ''} sur ${nb}`)))) : null,
+    el('h3', {}, 'Les autres candidats'),
+    el('p', {}, `${donnees.sansVotes.join(', ')} : pas de votes nationaux ou européens que l’on puisse leur attribuer. `, el('a', { href: 'candidats.html' }, 'Consultez leurs fiches et leurs programmes.')),
+    recommencer,
+  );
+}
+
+document.getElementById('commencer').addEventListener('click', montrerQuestion);

@@ -1,0 +1,1596 @@
+{
+ "an-16-1533": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2023-05-16",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 40
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 23,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 159
+   },
+   "GDR": {
+    "abstention": 4,
+    "contre": 4,
+    "pour": 10
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 29
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 72,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 59
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 84
+   },
+   "SOC": {
+    "abstention": 30,
+    "contre": 0,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "batho": "contre",
+   "dupont-aignan": "pour",
+   "le-pen": "pour",
+   "roussel": "pour"
+  },
+  "titre": "l'ensemble du projet de loi relatif à l'accélération des procédures liées à la construction de nouvelles installations nucléaires à proximité de sites nucléaires existants et au fonctionnement des installations existantes (texte de la commission mixte paritaire).",
+  "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1533"
+ },
+ "an-16-3213": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2023-12-19",
+  "formations": {
+   "DEM": {
+    "abstention": 15,
+    "contre": 5,
+    "pour": 30
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 23,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 17,
+    "contre": 20,
+    "pour": 131
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 21,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 2,
+    "pour": 28
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 75,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 62
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 88
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 31,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "batho": "contre",
+   "dupont-aignan": "abstention",
+   "le-pen": "pour",
+   "roussel": "contre"
+  },
+  "titre": "l'ensemble du projet de loi pour contrôler l'immigration, améliorer l'intégration (texte de la commission mixte paritaire).",
+  "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3213"
+ },
+ "an-17-1607": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2025-05-07",
+  "formations": {
+   "DEM": {
+    "abstention": 1,
+    "contre": 1,
+    "pour": 8
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 17
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 4,
+    "pour": 4
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 7
+   },
+   "HOR": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 5
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 23
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 2,
+    "pour": 4
+   },
+   "RN": {
+    "abstention": 8,
+    "contre": 0,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 26
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "batho": "pour"
+  },
+  "titre": "l'ensemble de la proposition de loi visant à lutter contre les déserts médicaux, d'initiative transpartisane (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/1607"
+ },
+ "an-17-1624": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2025-05-13",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 31
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 36,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 4,
+    "contre": 1,
+    "pour": 80
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 13,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 32
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 67,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 45
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 119
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 62,
+    "pour": 0
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 16
+   }
+  },
+  "personnes": {
+   "attal": "pour",
+   "batho": "contre",
+   "becht": "pour",
+   "le-pen": "pour"
+  },
+  "titre": "l'ensemble de la proposition de loi visant à renforcer l'autorité de la justice à l'égard des mineurs délinquants et de leurs parents (texte de la commission mixte paritaire).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/1624"
+ },
+ "an-17-2257": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2025-06-05",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 11,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 33
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 11,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 17
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 7,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 59
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 41
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 44
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 2,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "batho": "pour",
+   "le-pen": "pour"
+  },
+  "titre": "la proposition de résolution visant à abroger la loi n° 2023-270 du 14 avril 2023 de financement rectificative de la sécurité sociale pour 2023 dite réforme des retraites.",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2257"
+ },
+ "an-17-2957": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2025-07-08",
+  "formations": {
+   "DEM": {
+    "abstention": 1,
+    "contre": 9,
+    "pour": 26
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 38,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 10,
+    "contre": 14,
+    "pour": 64
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 17,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 4,
+    "contre": 3,
+    "pour": 26
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 71,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 47
+   },
+   "RN": {
+    "abstention": 2,
+    "contre": 0,
+    "pour": 119
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 65,
+    "pour": 0
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 16
+   }
+  },
+  "personnes": {
+   "attal": "pour",
+   "batho": "contre",
+   "becht": "pour",
+   "le-pen": "pour"
+  },
+  "titre": "l'ensemble de la proposition de loi visant à lever les contraintes à l'exercice du métier d'agriculteur (texte de la commission mixte paritaire).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2957"
+ },
+ "an-17-3260": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2025-10-30",
+  "formations": {
+   "DEM": {
+    "abstention": 2,
+    "contre": 10,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 32,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 3,
+    "contre": 30,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 6,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 17
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 52,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 26
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 122
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 53,
+    "pour": 0
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 15
+   }
+  },
+  "personnes": {
+   "le-pen": "pour"
+  },
+  "titre": "la proposition de résolution visant à dénoncer les accords franco-algériens du 27 décembre 1968 (article 34-1 de la Constitution).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3260"
+ },
+ "an-17-4438": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2025-11-27",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 4,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 18
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 19,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 13
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 10,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 68
+   },
+   "LR": {
+    "abstention": 1,
+    "contre": 5,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 40,
+    "contre": 0,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 28
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 2,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "l'ensemble de la proposition de loi visant à la nationalisation d'ArcelorMittal France afin de préserver la souveraineté industrielle de la France (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/4438"
+ },
+ "an-17-606": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2025-01-23",
+  "formations": {
+   "DEM": {
+    "abstention": 5,
+    "contre": 0,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 27
+   },
+   "EPR": {
+    "abstention": 11,
+    "contre": 2,
+    "pour": 1
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   },
+   "HOR": {
+    "abstention": 1,
+    "contre": 3,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 32
+   },
+   "LR": {
+    "abstention": 2,
+    "contre": 0,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 24
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 57
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "l'ensemble de la proposition de loi visant à rendre accessible à tous les étudiants le repas à 1 euro (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/606"
+ },
+ "an-17-7454": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2026-06-23",
+  "formations": {
+   "DEM": {
+    "abstention": 11,
+    "contre": 0,
+    "pour": 25
+   },
+   "ECO": {
+    "abstention": 4,
+    "contre": 5,
+    "pour": 27
+   },
+   "EPR": {
+    "abstention": 11,
+    "contre": 5,
+    "pour": 66
+   },
+   "GDR": {
+    "abstention": 2,
+    "contre": 6,
+    "pour": 6
+   },
+   "HOR": {
+    "abstention": 6,
+    "contre": 0,
+    "pour": 22
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 2,
+    "pour": 60
+   },
+   "LR": {
+    "abstention": 10,
+    "contre": 34,
+    "pour": 1
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 120,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 19,
+    "contre": 5,
+    "pour": 41
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 17,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "attal": "pour",
+   "batho": "pour",
+   "becht": "pour",
+   "le-pen": "contre"
+  },
+  "titre": "l'ensemble du projet de loi constitutionnelle pour une Corse autonome au sein de la République (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7454"
+ },
+ "an-17-7905": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2026-07-01",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 26
+   },
+   "ECO": {
+    "abstention": 1,
+    "contre": 36,
+    "pour": 1
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 86
+   },
+   "GDR": {
+    "abstention": 1,
+    "contre": 14,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 35
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 62,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 44
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 97
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 46
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 14
+   }
+  },
+  "personnes": {
+   "attal": "pour",
+   "batho": "pour",
+   "becht": "pour",
+   "le-pen": "pour"
+  },
+  "titre": "l'ensemble du projet de loi actualisant la programmation militaire pour les années 2024 à 2030 et portant diverses dispositions intéressant la défense (texte de la commission mixte paritaire).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7905"
+ },
+ "an-17-8280": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2026-07-15",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 16,
+    "pour": 20
+   },
+   "ECO": {
+    "abstention": 1,
+    "contre": 2,
+    "pour": 33
+   },
+   "EPR": {
+    "abstention": 9,
+    "contre": 18,
+    "pour": 64
+   },
+   "GDR": {
+    "abstention": 3,
+    "contre": 2,
+    "pour": 10
+   },
+   "HOR": {
+    "abstention": 1,
+    "contre": 18,
+    "pour": 16
+   },
+   "LFI": {
+    "abstention": 3,
+    "contre": 2,
+    "pour": 61
+   },
+   "LR": {
+    "abstention": 2,
+    "contre": 41,
+    "pour": 5
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 106,
+    "pour": 12
+   },
+   "SOC": {
+    "abstention": 6,
+    "contre": 4,
+    "pour": 57
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 17,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "attal": "pour",
+   "batho": "pour",
+   "becht": "pour",
+   "le-pen": "contre"
+  },
+  "titre": "l'ensemble de la proposition de loi relative au droit à l'aide à mourir (lecture définitive).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8280"
+ },
+ "an-17-8431": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2026-07-21",
+  "formations": {
+   "DEM": {
+    "abstention": 2,
+    "contre": 1,
+    "pour": 32
+   },
+   "ECO": {
+    "abstention": 7,
+    "contre": 7,
+    "pour": 19
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 83
+   },
+   "GDR": {
+    "abstention": 5,
+    "contre": 3,
+    "pour": 6
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 33
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 63,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 3,
+    "contre": 0,
+    "pour": 40
+   },
+   "RN": {
+    "abstention": 14,
+    "contre": 2,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 28,
+    "contre": 0,
+    "pour": 30
+   },
+   "UDR": {
+    "abstention": 4,
+    "contre": 5,
+    "pour": 8
+   }
+  },
+  "personnes": {
+   "attal": "pour",
+   "batho": "pour",
+   "becht": "pour"
+  },
+  "titre": "l'ensemble de la proposition de loi visant à protéger les mineurs des risques auxquels les expose l'utilisation des réseaux sociaux (texte de la commission mixte paritaire).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8431"
+ },
+ "an-17-8611": {
+  "adopte": false,
+  "chambre": "Assemblée nationale",
+  "date": "2026-10-08",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 11,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 27,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 41,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 10,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 5,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 57,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 5,
+    "contre": 1,
+    "pour": 9
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 118
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 37,
+    "pour": 0
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 17
+   }
+  },
+  "personnes": {
+   "attal": "contre"
+  },
+  "titre": "la proposition de résolution visant à refonder l'espace Schengen en instaurant une double frontière nationale et européenne (article 34-1 de la Constitution).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8611"
+ },
+ "an-17-8613": {
+  "adopte": false,
+  "chambre": "Assemblée nationale",
+  "date": "2026-10-08",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 10
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 12
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 32,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 6,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 111,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 20
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 13,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "l'amendement n° 7 de Mme Belluco de suppression de l'article unique de la proposition de loi visant à abroger les zones à faibles émissions-mobilités (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8613"
+ },
+ "an-17-881": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2025-02-20",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 9,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 38
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 16,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "HOR": {
+    "abstention": 3,
+    "contre": 7,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 37
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 3,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 28,
+    "contre": 0,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 36
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 4,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "attal": "contre",
+   "batho": "pour"
+  },
+  "titre": "l'ensemble de la proposition de loi instaurant un impôt plancher de 2 % sur le patrimoine des ultra riches (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/881"
+ },
+ "pe-147342": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2022-09-14",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 6
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 12
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 14
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 7
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 19,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "Adequate minimum wages in the European Union",
+  "url": "https://howtheyvote.eu/votes/147342"
+ },
+ "pe-152544": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2023-02-14",
+  "formations": {
+   "DEM": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 5
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 11
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 13
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "LFI": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 4
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 6,
+    "pour": 0
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 16,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "CO2 emission standards for cars and vans",
+  "url": "https://howtheyvote.eu/votes/152544"
+ },
+ "pe-164499": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2024-02-27",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 6
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 10
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 12
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 7,
+    "pour": 0
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 16,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "Nature restoration",
+  "url": "https://howtheyvote.eu/votes/164499"
+ },
+ "pe-168307": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2024-04-24",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 6
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 10
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 12
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   },
+   "LR": {
+    "abstention": 1,
+    "contre": 6,
+    "pour": 0
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 1,
+    "contre": 13,
+    "pour": 2
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "Corporate sustainability due diligence",
+  "url": "https://howtheyvote.eu/votes/168307"
+ },
+ "pe-182767": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2025-12-17",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 6
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 2
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 8
+   },
+   "LR": {
+    "abstention": 1,
+    "contre": 2,
+    "pour": 2
+   },
+   "REC": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 27,
+    "contre": 0,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 11
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "European Citizens’ Initiative ‘My voice, my choice: for safe and accessible abortion’",
+  "url": "https://howtheyvote.eu/votes/182767"
+ },
+ "pe-184178": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2026-02-10",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 6
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 2
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 9
+   },
+   "LR": {
+    "abstention": 1,
+    "contre": 4,
+    "pour": 0
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 23,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 11
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "Framework for achieving climate neutrality",
+  "url": "https://howtheyvote.eu/votes/184178"
+ },
+ "pe-184699": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2026-02-11",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 6
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 2
+   },
+   "LFI": {
+    "abstention": 8,
+    "contre": 0,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 5,
+    "contre": 0,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 25,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 10
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "Regulation implementing enhanced cooperation on the establishment of the Ukraine Support Loan for 2026 and 2027",
+  "url": "https://howtheyvote.eu/votes/184699"
+ },
+ "pe-189384": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2026-03-26",
+  "formations": {
+   "DEM": {
+    "abstention": 3,
+    "contre": 0,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 4,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 5,
+    "contre": 0,
+    "pour": 1
+   },
+   "HOR": {
+    "abstention": 2,
+    "contre": 0,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 8,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 28
+   },
+   "SOC": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 7
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   }
+  },
+  "personnes": {},
+  "titre": "Simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI)",
+  "url": "https://howtheyvote.eu/votes/189384"
+ },
+ "pe-194134": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2026-06-17",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 3,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 3,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 3,
+    "contre": 2,
+    "pour": 1
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 2
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 9,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 27
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 12,
+    "pour": 0
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   }
+  },
+  "personnes": {
+   "glucksmann": "contre"
+  },
+  "titre": "Common system for the return of third-country nationals staying illegally in the Union (Return Regulation)",
+  "url": "https://howtheyvote.eu/votes/194134"
+ },
+ "pe-195719": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2026-07-09",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 2
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 9
+   },
+   "LR": {
+    "abstention": 5,
+    "contre": 0,
+    "pour": 0
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 22,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 9
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "Establishment of the digital euro",
+  "url": "https://howtheyvote.eu/votes/195719"
+ }
+}

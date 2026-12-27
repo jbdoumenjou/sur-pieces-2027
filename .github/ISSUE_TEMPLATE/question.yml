@@ -1,0 +1,12 @@
+name: Proposer un vote ou une question
+description: Un sujet important manque dans le questionnaire.
+labels: [question]
+body:
+  - type: input
+    id: vote
+    attributes: { label: Lien vers le vote public, description: "Assemblée nationale ou Parlement européen." }
+    validations: { required: true }
+  - type: textarea
+    id: enonce
+    attributes: { label: Énoncé neutre proposé, description: "Une seule idée, sans nom de parti ni de candidat." }
+    validations: { required: true }

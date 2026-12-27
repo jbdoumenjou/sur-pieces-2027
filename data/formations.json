@@ -1,0 +1,13 @@
+[
+{"id":"DEM","nom":"Les Démocrates (MoDem)","an":["PO800484","PO845454"],"pe":["MoDem"]},
+{"id":"RN","nom":"Rassemblement national","an":["PO800520","PO845401"],"pe":["RN"]},
+{"id":"ECO","nom":"Les Écologistes","an":["PO800526","PO845439"],"pe":["Europe Écologie","Les Écologistes"],"soutien":"melenchon"},
+{"id":"EPR","nom":"Renaissance (Ensemble pour la République)","an":["PO800538","PO845407"],"pe":["Ren","EM","LaREM/MoDEM"],"note":"Au Parlement européen avant 2024, une partie des élus est enregistrée sous l'étiquette commune « Liste Renaissance »."},
+{"id":"GDR","nom":"Gauche démocrate et républicaine (PCF et alliés)","an":["PO800502","PO845514"],"pe":[],"note":"Ce groupe réunit des députés communistes et des élus de gauche d'outre-mer. Le PCF n'a pas d'eurodéputé."},
+{"id":"HOR","nom":"Horizons","an":["PO800514","PO845470"],"pe":["Hor"]},
+{"id":"LFI","nom":"La France insoumise","an":["PO800490","PO845413"],"pe":["LFI"]},
+{"id":"LR","nom":"Les Républicains (Droite républicaine)","an":["PO800508","PO845425"],"pe":["Les Républicains"]},
+{"id":"REC","nom":"Reconquête","an":[],"pe":["R"],"note":"Aucun groupe à l'Assemblée et un seul siège européen depuis fin 2024 : les données sont trop rares pour un classement fiable."},
+{"id":"SOC","nom":"Parti socialiste et Place publique","an":["PO800496","PO830170","PO845419"],"pe":["PS","Place publique"],"note":"À l'Assemblée, il s'agit du groupe Socialistes et apparentés."},
+{"id":"UDR","nom":"Union des droites pour la République","an":["PO847173","PO872880"],"pe":["UDR"]}
+]

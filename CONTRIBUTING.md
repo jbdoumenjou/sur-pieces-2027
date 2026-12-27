@@ -1,0 +1,20 @@
+# Contribuer
+
+## Règles pour les données
+
+1. **Une source par affirmation.** Document officiel, décision de justice, agence ou média établi. Pas d'agrégateur, de blog ni de site partisan.
+2. **Lire l'article, pas son titre ni son résumé.**
+3. **Donner l'état exact de la procédure.** Une enquête n'est pas une condamnation, et une condamnation avec recours en cours n'est pas définitive.
+4. **Dire quand on ne sait pas**, plutôt que de déduire une position.
+5. **Appliquer la même règle à tous les candidats.**
+
+## Ajouter une question
+
+- Choisir un vote public où les formations sont divisées, de préférence sur un texte entier.
+- Écrire un énoncé court, avec une seule idée, sans nom de parti ni de candidat.
+- Mettre `"sens": -1` si voter « pour » revient à être en désaccord avec l'énoncé.
+- Lancer `python3 scripts/fetch_votes.py`, puis `npm test`.
+
+## À propos de Lighthouse
+
+L'audit `robots-txt` est désactivé dans `lighthouserc.json`. La politique de sécurité du site (`default-src 'none'`) interdit toute connexion sortante, ce qui empêche Lighthouse de lire ce fichier. Cette protection garantit que les réponses ne quittent pas le navigateur : ne pas l'assouplir pour faire passer l'audit.

@@ -1,0 +1,99 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+const PAGES = ['index.html', 'candidats.html', 'votes.html', 'methode.html'];
+
+test.beforeEach(async ({ page }) => {
+  // Le site ne doit contacter aucun autre serveur, ni produire d'erreur.
+  page.on('request', (r) => expect(new URL(r.url()).hostname, r.url()).toBe('127.0.0.1'));
+  page.on('pageerror', (e) => { throw e; });
+  page.on('console', (m) => { if (m.type() === 'error') throw new Error(m.text()); });
+});
+
+const axe = async (page) => {
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+  expect(violations.map((v) => `${v.id} : ${v.nodes[0].html}`)).toEqual([]);
+};
+
+const sansDebordement = async (page) =>
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+
+for (const p of PAGES) {
+  for (const theme of ['light', 'dark']) {
+    test(`${p} : accessible, sans débordement (${theme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto(p);
+      await expect(page.locator('h1')).toHaveCount(1);
+      await sansDebordement(page);
+      await axe(page);
+    });
+  }
+}
+
+test('questionnaire complet jusqu’aux résultats', async ({ page }) => {
+  await page.goto('index.html');
+  await page.getByRole('button', { name: 'Commencer' }).click();
+  const total = Number((await page.locator('.etape').textContent()).match(/sur (\d+)/)[1]);
+  await axe(page);
+  for (let i = 1; i <= total; i++) {
+    await expect(page.locator('.etape')).toContainText(`Question ${i} sur ${total}`);
+    if (i === 1) await page.getByLabel('Ce sujet compte double pour moi').check();
+    await page.getByRole('button', { name: i % 2 ? 'D’accord' : 'Pas d’accord', exact: true }).click();
+  }
+  await expect(page.getByRole('heading', { name: 'Vos proximités de vote' })).toBeFocused();
+  const scores = (await page.locator('ol.resultats .score strong').allTextContents()).map((t) => parseInt(t, 10));
+  expect(scores.length).toBeGreaterThan(5);
+  expect(scores).toEqual([...scores].sort((a, b) => b - a));
+  await page.getByText('Comparer question par question').first().click();
+  await expect(page.locator('.resultats table').first()).toBeVisible();
+  await sansDebordement(page);
+  await axe(page);
+});
+
+test('trop peu de réponses : aucun classement', async ({ page }) => {
+  await page.goto('index.html');
+  await page.getByRole('button', { name: 'Commencer' }).click();
+  await page.getByRole('button', { name: 'D’accord', exact: true }).click();
+  while (await page.locator('.etape').count()) await page.getByRole('button', { name: 'Passer' }).click();
+  await expect(page.getByRole('heading', { name: 'Pas assez de réponses' })).toBeVisible();
+  await expect(page.locator('.resultats')).toHaveCount(0);
+});
+
+test('revenir en arrière garde la réponse, utilisable au clavier', async ({ page }) => {
+  await page.goto('index.html');
+  await page.getByRole('button', { name: 'Commencer' }).focus();
+  await page.keyboard.press('Enter');
+  const enonce = await page.locator('h2.enonce').textContent();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Question précédente' }).click();
+  await expect(page.locator('h2.enonce')).toHaveText(enonce);
+  await expect(page.getByRole('button', { name: 'D’accord', exact: true })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('rien n’est stocké dans le navigateur', async ({ page, context }) => {
+  await page.goto('index.html');
+  await page.getByRole('button', { name: 'Commencer' }).click();
+  await page.getByRole('button', { name: 'D’accord', exact: true }).click();
+  expect(await context.cookies()).toEqual([]);
+  expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+});
+
+test('liens internes valides, ancres comprises', async ({ page, request }) => {
+  test.setTimeout(60_000);
+  const ids = {};
+  const liens = new Set();
+  for (const p of PAGES) {
+    await page.goto(p);
+    ids[p] = new Set(await page.locator('[id]').evaluateAll((l) => l.map((x) => x.id)));
+    for (const h of await page.locator('a[href], link[href], script[src]').evaluateAll((l) => l.map((x) => x.href || x.src))) {
+      if (h.startsWith('http://127.0.0.1')) liens.add(h);
+    }
+  }
+  for (const h of liens) {
+    const u = new URL(h);
+    const f = u.pathname.slice(1);
+    if (u.hash) expect(ids[f].has(u.hash.slice(1)), h).toBe(true);
+    else expect((await request.get(h)).ok(), h).toBe(true);
+  }
+});

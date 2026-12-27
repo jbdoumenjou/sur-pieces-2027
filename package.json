@@ -1,0 +1,22 @@
+{
+  "name": "sur-pieces-2027",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "html": "html-validate \"dist/*.html\"",
+    "e2e": "playwright test",
+    "lighthouse": "lhci autorun",
+    "serve": "python3 -m http.server 4173 --directory dist"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.18.0",
+    "@playwright/test": "1.66.1",
+    "html-validate": "11.30.0"
+  }
+}
