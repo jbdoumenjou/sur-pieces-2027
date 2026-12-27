@@ -71,6 +71,30 @@ test('revenir en arrière garde la réponse, utilisable au clavier', async ({ pa
   await expect(page.getByRole('button', { name: 'D’accord', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('le contexte d’une question s’ouvre et reste accessible', async ({ page }) => {
+  await page.goto('index.html');
+  await page.getByRole('button', { name: 'Commencer' }).click();
+  await page.getByText('Mieux comprendre').click();
+  await expect(page.getByRole('heading', { name: 'Les arguments pour' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Les arguments contre' })).toBeVisible();
+  await sansDebordement(page);
+  await axe(page);
+});
+
+test('les votes se filtrent par sujet', async ({ page }) => {
+  await page.goto('votes.html');
+  const visibles = page.locator('[data-sujets]:visible');
+  const total = await visibles.count();
+  await page.getByRole('button', { name: 'Défense' }).click();
+  const filtres = await visibles.count();
+  expect(filtres).toBeGreaterThan(0);
+  expect(filtres).toBeLessThan(total);
+  await expect(page.getByRole('status')).toHaveText(`${filtres} votes affichés.`);
+  await axe(page);
+  await page.getByRole('button', { name: 'Tous' }).click();
+  await expect(visibles).toHaveCount(total);
+});
+
 test('rien n’est stocké dans le navigateur', async ({ page, context }) => {
   await page.goto('index.html');
   await page.getByRole('button', { name: 'Commencer' }).click();

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { candidats, formations, questions, votes } from '../../scripts/donnees.mjs';
+import { BLOCS, candidats, formations, questions, votes } from '../../scripts/donnees.mjs';
 
 const unique = (l) => new Set(l).size === l.length;
 const https = (u) => new URL(u).protocol === 'https:';
@@ -17,6 +17,16 @@ test('chaque question est complète et liée à un scrutin', () => {
     assert.ok(votes[q.scrutin], `${q.id} : scrutin absent`);
   }
   assert.deepEqual(Object.keys(votes).sort(), questions.map((q) => q.scrutin).sort());
+});
+
+test('chaque question explique la situation, les deux réponses et les deux camps', () => {
+  for (const q of questions) {
+    for (const k of ['aujourdhui', 'accord', 'desaccord', 'pour', 'contre']) assert.ok(q[k]?.endsWith('.'), `${q.id} : ${k}`);
+    assert.ok(q.sources?.length > 0 && q.sources.every((s) => s.media && https(s.url)), `${q.id} : source manquante`);
+    assert.ok(q.sujets?.length > 0 && q.sujets.length <= 3 && unique(q.sujets), `${q.id} : sujets`);
+    const ecart = q.pour.length / q.contre.length;
+    assert.ok(ecart > 0.7 && ecart < 1.43, `${q.id} : un camp est plus développé que l’autre (${ecart.toFixed(2)})`);
+  }
 });
 
 test('les énoncés ne nomment ni parti ni candidat', () => {
@@ -38,15 +48,17 @@ test('candidats : statut, formation et programme valides', () => {
   for (const c of candidats) {
     assert.ok(['declare', 'annonce', 'possible'].includes(c.statut), c.id);
     if (c.formation) assert.ok(f.has(c.formation), c.id);
+    assert.ok(BLOCS[c.bloc?.id] && c.bloc.source.media && https(c.bloc.source.url), `${c.id} : famille politique`);
     if (c.programme) {
       assert.ok(https(c.programme.url), c.id);
-      assert.ok(['complet', 'partiel', 'ancien', 'site'].includes(c.programme.etat), c.id);
+      assert.ok(['complet', 'partiel', 'ancien', 'site', 'parti'].includes(c.programme.etat), c.id);
     }
   }
 });
 
 test('aucune affaire judiciaire sans source ni état de procédure', () => {
-  const etats = ['condamnation-definitive', 'condamnation-non-definitive', 'proces-a-venir', 'enquete', 'enquete-suite-inconnue', 'relaxe', 'sans-poursuite'];
+  const etats = ['condamnation-definitive', 'condamnation-non-definitive', 'proces-a-venir', 'enquete', 'enquete-suite-inconnue', 'relaxe', 'sans-poursuite',
+    'condamnation-sans-recours-connu', 'non-lieu-appel', 'sanction-disciplinaire', 'decision-administrative'];
   for (const c of candidats) for (const a of c.affaires ?? []) {
     assert.ok(etats.includes(a.etat), `${c.id} : ${a.titre}`);
     assert.ok(a.titre && a.resume, c.id);

@@ -6,12 +6,15 @@
 2. **Lire l'article, pas son titre ni son résumé.**
 3. **Donner l'état exact de la procédure.** Une enquête n'est pas une condamnation, et une condamnation avec recours en cours n'est pas définitive.
 4. **Dire quand on ne sait pas**, plutôt que de déduire une position.
-5. **Appliquer la même règle à tous les candidats.**
+5. **Appliquer la même règle à tous les candidats.** Une simple plainte, sans enquête connue, n'est pas citée. Une relaxe ou un classement sans suite l'est.
+6. **Ne pas choisir soi-même la famille politique d'un candidat.** Elle vient de la circulaire du ministère de l'Intérieur, telle que franceinfo l'applique.
 
 ## Ajouter une question
 
 - Choisir un vote public où les formations sont divisées, de préférence sur un texte entier.
-- Écrire un énoncé court, avec une seule idée, sans nom de parti ni de candidat.
+- Écrire un énoncé court, avec une seule idée, sans nom de parti ni de candidat. On doit pouvoir y répondre sans connaître la loi.
+- Remplir `aujourdhui` (la situation), `accord` et `desaccord` (ce que change chaque réponse), `pour` et `contre` (l'argument principal de chaque camp, de longueur comparable), et `sources`.
+- Choisir un à trois `sujets`, en reprenant si possible ceux qui existent.
 - Mettre `"sens": -1` si voter « pour » revient à être en désaccord avec l'énoncé.
 - Lancer `python3 scripts/fetch_votes.py`, puis `npm test`.
 

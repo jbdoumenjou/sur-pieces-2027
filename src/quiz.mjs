@@ -44,12 +44,19 @@ function montrerQuestion() {
     el('button', { type: 'button', class: 'reponse', 'aria-pressed': String(r?.valeur === valeur && valeur !== null), onclick: () => repondre(valeur) }, texte);
   const nb = Object.keys(reponses).length;
   afficher(
-    el('p', { class: 'etape' }, `Question ${index + 1} sur ${questions.length} · ${q.theme}`),
+    el('p', { class: 'etape' }, `Question ${index + 1} sur ${questions.length}`),
+    el('ul', { class: 'tags', 'aria-label': 'Sujets' }, ...q.sujets.map((s) => el('li', {}, s))),
     el('progress', { max: questions.length, value: index, 'aria-label': 'Avancement du questionnaire' }),
     el('h2', { class: 'enonce' }, q.enonce),
+    el('ul', { class: 'sens' }, el('li', {}, el('strong', {}, 'D’accord : '), q.accord), el('li', {}, el('strong', {}, 'Pas d’accord : '), q.desaccord)),
     el('div', { class: 'choix' }, bouton('D’accord', 1), bouton('Pas d’accord', -1), bouton('Passer', null)),
     el('p', {}, el('label', {}, el('input', { type: 'checkbox', id: 'important', checked: Boolean(r?.important) }), ' Ce sujet compte double pour moi')),
-    el('details', {}, el('summary', {}, 'Contexte et vote utilisé'), el('p', {}, q.contexte), el('p', {}, el('a', { href: q.url }, `${q.chambre}, vote du ${q.date}`))),
+    el('details', { class: 'contexte' }, el('summary', {}, 'Mieux comprendre : situation et arguments'),
+      el('h3', {}, 'Aujourd’hui'), el('p', {}, q.aujourdhui),
+      el('h3', {}, 'Les arguments pour'), el('p', {}, q.pour),
+      el('h3', {}, 'Les arguments contre'), el('p', {}, q.contre),
+      el('h3', {}, 'Le vote utilisé'), el('p', {}, q.contexte, ' ', el('a', { href: q.url }, `${q.chambre}, vote du ${q.date}`)),
+      el('p', { class: 'doux' }, 'Sources : ', ...q.sources.flatMap((s, i) => [i ? ', ' : '', el('a', { href: s.url }, s.media)]))),
     el('p', { class: 'nav' },
       index > 0 ? el('button', { type: 'button', class: 'discret', onclick: () => { index -= 1; montrerQuestion(); } }, 'Question précédente') : null,
       nb >= MIN_REPONSES ? el('button', { type: 'button', class: 'discret', onclick: montrerResultats }, 'Voir mes résultats maintenant') : null),
@@ -67,12 +74,14 @@ function detail(e) {
       el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Énoncé'), el('th', { scope: 'col' }, 'Vous'), el('th', { scope: 'col' }, 'Ses votes'))), el('tbody', {}, ...lignes))));
 }
 
+const etiquette = (c) => el('span', { class: `bloc bloc-${c.bloc}` }, c.blocNom);
+
 function carte(e) {
   const pct = Math.round(e.score * 100);
   const candidats = e.candidats.length
-    ? el('p', {}, 'Candidature : ', ...e.candidats.flatMap((c, i) => [i ? ', ' : '', el('a', { href: `candidats.html#${c.id}` }, c.nom)]))
+    ? el('p', {}, 'Candidature : ', ...e.candidats.flatMap((c, i) => [i ? ', ' : '', el('a', { href: `candidats.html#${c.id}` }, c.nom), ' ', etiquette(c)]))
     : e.soutien
-      ? el('p', {}, 'Pas de candidature propre, soutien à ', el('a', { href: `candidats.html#${e.soutien.id}` }, e.soutien.nom))
+      ? el('p', {}, 'Pas de candidature propre, soutien à ', el('a', { href: `candidats.html#${e.soutien.id}` }, e.soutien.nom), ' ', etiquette(e.soutien))
       : el('p', {}, 'Aucune candidature propre recensée.');
   return el('li', { class: 'carte' }, el('h4', {}, e.nom), candidats,
     el('p', { class: 'score' }, el('strong', {}, `${pct} %`), ` de proximité, sur ${e.communes} vote${e.communes > 1 ? 's' : ''} comparable${e.communes > 1 ? 's' : ''}`),

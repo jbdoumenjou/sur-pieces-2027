@@ -8,7 +8,9 @@ export const candidats = lire('candidats');
 export const votes = lire('votes');
 
 export const nomComplet = (c) => `${c.prenom} ${c.nom}`;
-const ref = (c) => ({ id: c.id, nom: nomComplet(c) });
+/** Blocs du ministère de l'Intérieur (circulaire du 23 août 2026), dans l'ordre d'affichage. */
+export const BLOCS = { 'extreme-gauche': 'Extrême gauche', gauche: 'Gauche', centre: 'Centre', droite: 'Droite', 'extreme-droite': 'Extrême droite', divers: 'Divers' };
+const ref = (c) => ({ id: c.id, nom: nomComplet(c), bloc: c.bloc.id, blocNom: BLOCS[c.bloc.id] });
 
 /** Formations, plus les candidats sans groupe dont on connaît les votes personnels. */
 export const entites = [
