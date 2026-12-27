@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['index.html', 'candidats.html', 'votes.html', 'methode.html'];
+const PAGES = ['index.html', 'candidats.html', 'programmes.html', 'votes.html', 'methode.html'];
 
 test.beforeEach(async ({ page }) => {
   // Le site ne doit contacter aucun autre serveur, ni produire d'erreur.
@@ -44,6 +44,11 @@ test('questionnaire complet jusqu’aux résultats', async ({ page }) => {
   const scores = (await page.locator('ol.resultats .score strong').allTextContents()).map((t) => parseInt(t, 10));
   expect(scores.length).toBeGreaterThan(5);
   expect(scores).toEqual([...scores].sort((a, b) => b - a));
+  // Les programmes sont montrés à part, sans score, par ordre alphabétique.
+  await expect(page.getByRole('heading', { name: 'Et les programmes ?' })).toBeVisible();
+  await expect(page.getByText(/Comme vous sur \d+ sujet/).first()).toBeVisible();
+  await page.getByText('Lire les citations').first().click();
+  await expect(page.locator('.positions li').first()).toBeVisible();
   await page.getByText('Comparer question par question').first().click();
   await expect(page.locator('.resultats table').first()).toBeVisible();
   await sansDebordement(page);
@@ -81,15 +86,15 @@ test('le contexte d’une question s’ouvre et reste accessible', async ({ page
   await axe(page);
 });
 
-test('les votes se filtrent par sujet', async ({ page }) => {
-  await page.goto('votes.html');
+for (const [p, nom] of [['votes.html', 'votes affichés'], ['programmes.html', 'questions affichées']]) test(`${p} se filtre par sujet`, async ({ page }) => {
+  await page.goto(p);
   const visibles = page.locator('[data-sujets]:visible');
   const total = await visibles.count();
   await page.getByRole('button', { name: 'Défense' }).click();
   const filtres = await visibles.count();
   expect(filtres).toBeGreaterThan(0);
   expect(filtres).toBeLessThan(total);
-  await expect(page.getByRole('status')).toHaveText(`${filtres} votes affichés.`);
+  await expect(page.getByRole('status')).toHaveText(`${filtres} ${nom}.`);
   await axe(page);
   await page.getByRole('button', { name: 'Tous' }).click();
   await expect(visibles).toHaveCount(total);

@@ -1,5 +1,5 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { BLOCS, candidats, entites, formations, nomComplet, questions, sansVotes, votes } from './donnees.mjs';
+import { BLOCS, candidats, entites, formations, nomComplet, programmes, questions, sansVotes, votes } from './donnees.mjs';
 import { COUVERTURE_COMPLETE, COUVERTURE_PARTIELLE, MIN_REPONSES, MIN_VOTANTS_AN } from '../src/score.mjs';
 
 const SORTIE = new URL('../dist/', import.meta.url);
@@ -10,7 +10,7 @@ const e = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;
 const dateFr = (d) => new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
 const lien = (url, texte) => `<a href="${e(url)}">${e(texte)}</a>`;
 
-const PAGES = [['index.html', 'Questionnaire'], ['candidats.html', 'Candidats'], ['votes.html', 'Votes'], ['methode.html', 'Méthode et sources']];
+const PAGES = [['index.html', 'Questionnaire'], ['candidats.html', 'Candidats'], ['programmes.html', 'Programmes'], ['votes.html', 'Votes'], ['methode.html', 'Méthode et sources']];
 
 function page(fichier, titre, description, contenu, script = '') {
   const nav = PAGES.map(([f, t]) => `<li><a href="${f}"${f === fichier ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
@@ -39,11 +39,17 @@ ${script}
 `;
 }
 
+const alpha = [...candidats].sort((a, b) => a.nom.replace(/^de /, '').localeCompare(b.nom.replace(/^de /, ''), 'fr'));
+/** Précision affichée quand le texte cité n'est pas un programme pour 2027. */
+const anciennete = (c) => (c.programme?.etat === 'ancien' ? `Programme de ${c.programme.titre.match(/20\d\d/)[0]}` : null);
+
 // Accueil et questionnaire
 const donneesQuiz = {
   questions: questions.map((q) => ({ id: q.id, theme: q.theme, enonce: q.enonce, sujets: q.sujets, aujourdhui: q.aujourdhui, accord: q.accord, desaccord: q.desaccord, pour: q.pour, contre: q.contre, sources: q.sources, contexte: q.contexte, chambre: votes[q.scrutin].chambre, date: dateFr(votes[q.scrutin].date), url: votes[q.scrutin].url })),
   entites,
   sansVotes,
+  programmes,
+  lus: alpha.filter((c) => c.programme).map((c) => ({ id: c.id, nom: nomComplet(c), bloc: c.bloc.id, blocNom: BLOCS[c.bloc.id], ancien: anciennete(c) })),
 };
 const accueil = page('index.html', 'Sur pièces 2027 : comparez vos avis aux votes des partis', 'Un questionnaire sur la présidentielle 2027 fondé sur les votes réels des partis à l’Assemblée et au Parlement européen.', `
 <h1>Présidentielle 2027 : comparez vos avis aux votes réels des partis</h1>
@@ -53,7 +59,7 @@ const accueil = page('index.html', 'Sur pièces 2027 : comparez vos avis aux vot
 <p>Vos réponses restent dans votre navigateur : rien n’est envoyé ni enregistré.</p>
 <p><button type="button" id="commencer">Commencer</button></p>
 <noscript><p class="note">Le questionnaire a besoin de JavaScript. Les fiches des candidats et les votes restent consultables sans.</p></noscript>
-<p class="note">Le résultat mesure une proximité avec des votes passés. Il ne dit pas pour qui voter, et une partie des candidats n’a aucun vote comparable.</p>
+<p class="note">Le résultat mesure une proximité avec des votes passés, puis montre à part ce que disent les programmes. Il ne dit pas pour qui voter.</p>
 </div>
 <h2>Les dates à retenir</h2>
 <ul>
@@ -95,7 +101,13 @@ function votesUtilises(c) {
   return `${e(f.nom)}. ${f.note ? e(f.note) : ''}`;
 }
 
-const alpha = [...candidats].sort((a, b) => a.nom.replace(/^de /, '').localeCompare(b.nom.replace(/^de /, ''), 'fr'));
+const AVIS = { accord: 'D’accord', desaccord: 'Pas d’accord', nuance: 'En parle sans trancher' };
+const citation = (p) => `« ${e(p.citation)} » ${lien(p.url, 'Lire dans le texte')}${p.note ? ` <span class="doux">${e(p.note)}</span>` : ''}`;
+function positionsDe(c) {
+  const l = questions.filter((q) => programmes[q.id]?.[c.id]);
+  if (!l.length) return c.programme ? `<p>Aucune position trouvée dans ce texte sur nos ${questions.length} questions.</p>` : '';
+  return `<details><summary>${l.length} position${l.length > 1 ? 's' : ''} trouvée${l.length > 1 ? 's' : ''} sur nos ${questions.length} questions</summary><ul class="positions">${l.map((q) => `<li><a href="programmes.html#${q.id}">${e(q.enonce)}</a><br><strong>${AVIS[programmes[q.id][c.id].avis]} :</strong> ${citation(programmes[q.id][c.id])}</li>`).join('')}</ul></details>`;
+}
 const fiches = alpha.map((c) => `<article class="carte" id="${c.id}">
 <h2>${e(nomComplet(c))}</h2>
 <p>${badge(c.bloc.id)}</p>
@@ -104,6 +116,7 @@ ${c.bloc.note ? `<p class="doux">${e(c.bloc.note)}</p>` : ''}
 ${c.precision ? `<p>${e(c.precision)}</p>` : ''}
 <p><strong>Votes utilisés :</strong> ${votesUtilises(c)}</p>
 <p><strong>Programme :</strong> ${c.programme ? `${lien(c.programme.url, c.programme.titre)} (${PROGRAMMES[c.programme.etat]})` : `aucun trouvé au ${MAJ}.`}</p>
+${positionsDe(c)}
 <h3>Justice</h3>
 ${c.affaires ? `${c.affaires_note ? `<p class="note">${e(c.affaires_note)}</p>` : ''}${c.affaires.map(affaire).join('\n')}` : `<p>Aucune procédure trouvée dans la presse consultée au ${MAJ}. Cela ne prouve pas qu’il n’en existe pas.</p>`}
 </article>`).join('\n');
@@ -118,6 +131,8 @@ ${Object.keys(BLOCS).map((b) => `<div><p>${badge(b)}</p><ul>${alpha.filter((c) =
 </nav>
 <p class="doux">Familles politiques : classement officiel du ministère de l’Intérieur du 23 août 2026, appliqué aux candidats par ${lien(candidats.find((c) => c.id === 'attal').bloc.source.url, 'franceinfo')}. Xavier Bertrand, absent de cette liste, est placé à droite par ${lien(candidats.find((c) => c.id === 'bertrand').bloc.source.url, 'ici')}. « Divers » regroupe les candidatures citoyennes, transpartisanes ou difficiles à classer.</p>
 ${fiches}`);
+
+const filtre = (singulier, pluriel) => `<div id="filtre" data-singulier="${singulier}" data-pluriel="${pluriel}"><p id="filtre-titre">Afficher un seul sujet :</p><div class="choix" role="group" aria-labelledby="filtre-titre">${['Tous', ...[...new Set(questions.flatMap((q) => q.sujets))].sort((a, b) => a.localeCompare(b, 'fr'))].map((s) => `<button type="button" class="discret petit" disabled>${e(s)}</button>`).join('')}</div><p role="status" class="doux">${questions.length} ${pluriel}.</p><noscript><p>Le filtre a besoin de JavaScript.</p></noscript></div>`;
 
 // Votes
 const themes = [...new Set(questions.map((q) => q.theme))];
@@ -146,14 +161,38 @@ ${blocQuestion(q)}
 <section class="defile" tabindex="0" aria-label="Détail du vote : ${e(q.enonce)}"><table>
 <thead><tr><th scope="col">Formation</th><th scope="col">Pour</th><th scope="col">Contre</th><th scope="col">Abstention</th></tr></thead>
 <tbody>${fTriees.map((f) => ligneVote(f, v)).join('')}</tbody></table></section>
+<p class="doux"><a href="programmes.html#${q.id}">Voir ce que disent les programmes</a></p>
 ${perso.length ? `<p class="doux">Votes personnels de candidats : ${perso.join(', ')}.</p>` : ''}
 </article>`;
 };
 const pageVotes = page('votes.html', 'Les votes utilisés, parti par parti', 'Le détail des votes de chaque parti à l’Assemblée nationale et au Parlement européen utilisés dans le questionnaire.', `
 <h1>Les votes, parti par parti</h1>
 <p>Voici les ${questions.length} votes utilisés dans le questionnaire. Au Parlement européen, seuls les eurodéputés français sont comptés. Les absents n’apparaissent pas.</p>
-<div id="filtre"><p id="filtre-titre">Afficher un seul sujet :</p><div class="choix" role="group" aria-labelledby="filtre-titre">${['Tous', ...[...new Set(questions.flatMap((q) => q.sujets))].sort((a, b) => a.localeCompare(b, 'fr'))].map((s) => `<button type="button" class="discret petit" disabled>${e(s)}</button>`).join('')}</div><p role="status" class="doux">${questions.length} votes affichés.</p><noscript><p>Le filtre a besoin de JavaScript.</p></noscript></div>
+${filtre('vote affiché', 'votes affichés')}
 ${themes.map((t) => `<section class="groupe"><h2>${e(t)}</h2>\n${questions.filter((q) => q.theme === t).map(blocVote).join('\n')}</section>`).join('\n')}`, '<script type="module" src="filtre.mjs"></script>');
+
+// Programmes
+const lus = alpha.filter((c) => c.programme);
+const blocProgrammes = (q) => {
+  const p = programmes[q.id] ?? {};
+  const muets = lus.filter((c) => !p[c.id]);
+  return `<article class="carte" id="${q.id}" data-sujets="${e(q.sujets.join('|'))}">
+<h3>${e(q.enonce)}</h3>
+<ul class="tags" aria-label="Sujets">${q.sujets.map((s) => `<li>${e(s)}</li>`).join('')}</ul>
+${Object.entries(AVIS).map(([id, nom]) => {
+    const l = lus.filter((c) => p[c.id]?.avis === id);
+    return l.length ? `<h4>${nom} (${l.length})</h4><ul class="positions">${l.map((c) => `<li><a href="candidats.html#${c.id}">${e(nomComplet(c))}</a> ${badge(c.bloc.id)}${anciennete(c) ? ` <span class="doux">${anciennete(c)}</span>` : ''}<br>${citation(p[c.id])}</li>`).join('')}</ul>` : '';
+  }).join('\n')}
+<details><summary>Rien trouvé dans ${muets.length} programmes sur ${lus.length}</summary><p>${muets.map((c) => e(nomComplet(c))).join(', ')}.</p></details>
+<p class="doux"><a href="votes.html#${q.id}">Voir le contexte et le vote des partis</a></p>
+</article>`;
+};
+const pageProgrammes = page('programmes.html', 'Ce que disent les programmes, sujet par sujet', 'Les positions des candidats à la présidentielle 2027 dans leurs programmes, avec une citation exacte et un lien pour chacune.', `
+<h1>Ce que disent les programmes</h1>
+<p>Pour chaque question, voici les candidats dont le programme prend position, avec la phrase exacte et son lien. Nous avons lu ${lus.length} textes, à jour au ${MAJ}.</p>
+<p class="note"><strong>À savoir :</strong> beaucoup de programmes sont encore partiels. « Rien trouvé » ne veut pas dire que le candidat n’a pas d’avis. Les textes de Marine Le Pen (2024), François Asselineau (2022) et Jean Lassalle (2022) sont anciens, faute de programme 2027 trouvé.</p>
+${filtre('question affichée', 'questions affichées')}
+${themes.map((t) => `<section class="groupe"><h2>${e(t)}</h2>\n${questions.filter((q) => q.theme === t).map(blocProgrammes).join('\n')}</section>`).join('\n')}`, '<script type="module" src="filtre.mjs"></script>');
 
 // Méthode
 const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Comment la proximité est calculée, d’où viennent les données et quelles sont les limites.', `
@@ -173,7 +212,7 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <li><strong>Les formations isolées ressortent plus.</strong> Quand plusieurs partis votent de façon proche, ils se partagent la première place. Avec des réponses au hasard, le Rassemblement national arrive premier dans 21 % des cas et Renaissance dans 6 %. Regardez donc l’ensemble des scores, pas seulement le premier.</li>
 <li><strong>Un vote ne dit pas pourquoi.</strong> Un parti peut rejeter un texte qu’il juge trop faible, ou à cause d’un autre article. Nos énoncés résument parfois un texte plus large.</li>
 <li><strong>Un parti n’est pas un candidat.</strong> Le candidat peut s’écarter des votes de son groupe.</li>
-<li><strong>Un vote passé n’est pas un programme.</strong> Lisez aussi les programmes, liés depuis chaque fiche.</li>
+<li><strong>Un vote passé n’est pas un programme.</strong> Un parti peut changer d’avis. Comparez avec la page ${'<a href="programmes.html">Programmes</a>'}.</li>
 <li><strong>Le Sénat manque pour l’instant</strong>, comme certains sujets : logement, école, culture, fiscalité courante.</li>
 <li><strong>Des candidats n’ont aucun vote attribuable.</strong> Nous préférons le dire plutôt que d’inventer une position.</li>
 </ul>
@@ -183,14 +222,24 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <li>${lien('https://howtheyvote.eu/', 'HowTheyVote.eu')} : votes nominatifs du Parlement européen depuis 2019, repris des documents officiels.</li>
 <li>Affaires judiciaires : presse établie et agences, liées sous chaque affaire. Chaque article cité a été lu. Les agrégateurs, blogs et sites partisans sont exclus.</li>
 <li>Contexte et arguments des questions : articles et documents officiels liés sous chaque question.</li>
-<li>Familles politiques : circulaire du ministère de l’Intérieur du 23 août 2026 sur les nuances politiques, telle que ${lien(candidats.find((c) => c.id === 'attal').bloc.source.url, 'franceinfo l’applique aux candidats')}. Elle sert à présenter les résultats électoraux. Certains partis la contestent.</li>
 </ul>
 <h2>Les questions</h2>
 <p>Un énoncé doit pouvoir être compris sans connaître la loi. Pour chaque question, nous indiquons la situation actuelle, ce que change chaque réponse et l’argument principal de chaque camp, avec une longueur comparable. Ce sont des résumés : les sources donnent le détail.</p>
+<h2>Les programmes</h2>
+<ul>
+<li>Chaque position s’appuie sur une phrase exacte du programme, avec un lien. Un contrôle hebdomadaire vérifie que la phrase figure toujours à cette adresse.</li>
+<li>« D’accord » et « pas d’accord » se rapportent à notre énoncé. C’est notre lecture de la phrase, que vous pouvez vérifier.</li>
+<li>« En parle sans trancher » signifie que le texte aborde le sujet, mais propose autre chose ou ne répond pas à la question précise.</li>
+<li>Les programmes n’entrent pas dans le score. Ils sont trop inégaux : certains comptent des centaines de pages, d’autres un tract.</li>
+<li>Nous ne citons que les programmes, pas les déclarations dans la presse.</li>
+</ul>
+<h2>Les familles politiques</h2>
+<p>Nous ne classons personne nous-mêmes. Nous reprenons la circulaire du ministère de l’Intérieur du 23 août 2026 sur les nuances politiques, telle que ${lien(candidats.find((c) => c.id === 'attal').bloc.source.url, 'franceinfo l’applique aux candidats')}. Elle sert à présenter les résultats électoraux.</p>
+<p>Ce classement est discuté. Le ministère plaçait La France insoumise à gauche, puis à l’extrême gauche depuis février 2026. Le ${lien('https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-02-27/512694', 'Conseil d’État a rejeté son recours')} : il a jugé que ce choix n’était pas manifestement erroné, sans choisir lui-même une étiquette. Ce mouvement est aussi décrit comme appartenant à la « gauche radicale », un terme qui n’existe pas dans la grille du ministère.</p>
 <h2>Les affaires judiciaires</h2>
 <p>La même règle s’applique à tous. Nous citons les enquêtes ouvertes, les procès et les décisions qui concernent la personne, y compris quand elle a été relaxée ou que le dossier a été classé. Une simple plainte, sans enquête connue, n’est pas citée. L’état de la procédure est toujours indiqué.</p>
 <h2>Fabrication</h2>
-<p>Le code, les textes et la sélection des votes ont été préparés avec l’aide d’une intelligence artificielle (Claude), puis publiés par un particulier. Les chiffres de vote sont extraits automatiquement des fichiers officiels, et un contrôle hebdomadaire vérifie qu’ils n’ont pas changé.</p>
+<p>Le code, les textes et la sélection des votes ont été préparés avec l’aide d’une intelligence artificielle (Claude), puis publiés par un particulier. Les chiffres de vote sont extraits automatiquement des fichiers officiels, et un contrôle hebdomadaire vérifie qu’ils n’ont pas changé. Les positions des programmes ont été relevées par cette intelligence artificielle : signalez toute lecture qui vous paraît fausse.</p>
 <h2>Vie privée</h2>
 <p>Pas de compte, pas de cookie, pas de mesure d’audience. Le questionnaire fonctionne entièrement dans votre navigateur, et vos réponses disparaissent quand vous fermez la page. L’hébergeur, GitHub Pages, reçoit votre adresse IP comme tout site web.</p>
 <h2>Corriger une erreur</h2>
@@ -198,6 +247,6 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 
 rmSync(SORTIE, { recursive: true, force: true });
 mkdirSync(SORTIE);
-for (const [nom, html] of [['index.html', accueil], ['candidats.html', pageCandidats], ['votes.html', pageVotes], ['methode.html', pageMethode]]) writeFileSync(new URL(nom, SORTIE), html);
+for (const [nom, html] of [['index.html', accueil], ['candidats.html', pageCandidats], ['programmes.html', pageProgrammes], ['votes.html', pageVotes], ['methode.html', pageMethode]]) writeFileSync(new URL(nom, SORTIE), html);
 for (const f of ['score.mjs', 'quiz.mjs', 'filtre.mjs', 'style.css', 'icone.svg']) cpSync(new URL(`../src/${f}`, import.meta.url), new URL(f, SORTIE));
 console.log('Site généré dans dist/');

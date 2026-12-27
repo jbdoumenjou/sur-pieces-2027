@@ -18,6 +18,13 @@
 - Mettre `"sens": -1` si voter « pour » revient à être en désaccord avec l'énoncé.
 - Lancer `python3 scripts/fetch_votes.py`, puis `npm test`.
 
+## Ajouter une position de programme
+
+- Modifier `data/programmes.json` : question, candidat, `avis`, `citation`, `url`, et `note` si la phrase a besoin d'une précision.
+- `avis` se rapporte à notre énoncé : `accord`, `desaccord`, ou `nuance` si le texte aborde le sujet sans répondre à la question précise. Dans le doute, choisir `nuance`.
+- La citation est exacte, courte, et se trouve à l'adresse donnée. Seul un programme compte, pas une déclaration dans la presse.
+- Lancer `python3 scripts/verifier_citations.py` (il faut `pdftotext`, du paquet poppler-utils).
+
 ## À propos de Lighthouse
 
 L'audit `robots-txt` est désactivé dans `lighthouserc.json`. La politique de sécurité du site (`default-src 'none'`) interdit toute connexion sortante, ce qui empêche Lighthouse de lire ce fichier. Cette protection garantit que les réponses ne quittent pas le navigateur : ne pas l'assouplir pour faire passer l'audit.

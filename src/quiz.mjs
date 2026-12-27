@@ -88,6 +88,26 @@ function carte(e) {
     el('meter', { min: 0, max: 100, value: pct, 'aria-label': `Proximité avec ${e.nom}` }), detail(e));
 }
 
+const s = (n) => (n > 1 ? 's' : '');
+
+/** Compare les réponses au programme d'un candidat, sans score. Rend null si le programme ne tranche aucune des questions répondues. */
+function programme(c) {
+  const lignes = donnees.questions.filter((q) => reponses[q.id] && donnees.programmes[q.id]?.[c.id]).map((q) => {
+    const p = donnees.programmes[q.id][c.id];
+    const constat = p.avis === 'nuance' ? 'En parle sans trancher' : (p.avis === 'accord') === (reponses[q.id].valeur === 1) ? 'Comme vous' : 'Pas comme vous';
+    return { q, p, constat };
+  });
+  const nb = (x) => lignes.filter((l) => l.constat === x).length;
+  const [oui, non, flou] = [nb('Comme vous'), nb('Pas comme vous'), nb('En parle sans trancher')];
+  if (!oui && !non) return null;
+  return el('li', { class: 'carte' },
+    el('h4', {}, el('a', { href: `candidats.html#${c.id}` }, c.nom), ' ', etiquette(c)),
+    c.ancien ? el('p', { class: 'doux' }, c.ancien) : null,
+    el('p', {}, `Comme vous sur ${oui} sujet${s(oui)}, pas comme vous sur ${non}.`, flou ? ` En parle sans trancher sur ${flou}.` : ''),
+    el('details', {}, el('summary', {}, 'Lire les citations'),
+      el('ul', { class: 'positions' }, ...lignes.map(({ q, p, constat }) => el('li', {}, q.enonce, el('br'), el('strong', {}, `${constat} : `), `« ${p.citation} » `, el('a', { href: p.url }, 'Lire dans le texte'), p.note ? el('span', { class: 'doux' }, ` ${p.note}`) : null)))));
+}
+
 function montrerResultats() {
   const nb = Object.keys(reponses).length;
   const recommencer = el('p', { class: 'nav' },
@@ -99,7 +119,7 @@ function montrerResultats() {
   const { classees, partielles, insuffisantes } = classer(donnees.entites, reponses);
   afficher(
     el('h2', {}, 'Vos proximités de vote'),
-    el('p', {}, `Calcul fait sur vos ${nb} réponses. Il compare vos avis à des votes passés, pas aux programmes. Un écart de quelques points n’est pas significatif.`),
+    el('p', {}, `Calcul fait sur vos ${nb} réponses. Il compare vos avis à des votes passés. Les programmes sont présentés plus bas, à part. Un écart de quelques points n’est pas significatif.`),
     el('h3', {}, 'Formations présentes sur la plupart des votes'),
     el('ol', { class: 'resultats' }, ...classees.map(carte)),
     partielles.length ? el('div', {}, el('h3', {}, 'Comparaison partielle'),
@@ -107,6 +127,9 @@ function montrerResultats() {
       el('ul', { class: 'resultats' }, ...partielles.map(carte))) : null,
     insuffisantes.length ? el('div', {}, el('h3', {}, 'Trop peu de votes pour comparer'),
       el('ul', {}, ...insuffisantes.map((e) => el('li', {}, `${e.nom} : ${e.communes} vote${e.communes > 1 ? 's' : ''} comparable${e.communes > 1 ? 's' : ''} sur ${nb}`)))) : null,
+    el('h3', {}, 'Et les programmes ?'),
+    el('p', {}, 'Voici ce que disent les programmes sur les questions auxquelles vous avez répondu, par ordre alphabétique. Ce n’est pas un classement : un programme court aborde peu de sujets.'),
+    el('ul', { class: 'resultats' }, ...donnees.lus.map(programme).filter(Boolean)),
     el('h3', {}, 'Les autres candidats'),
     el('p', {}, `${donnees.sansVotes.join(', ')} : pas de votes nationaux ou européens que l’on puisse leur attribuer. `, el('a', { href: 'candidats.html' }, 'Consultez leurs fiches et leurs programmes.')),
     recommencer,

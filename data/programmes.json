@@ -1,0 +1,201 @@
+{
+ "retraites":{
+  "asselineau":{"avis":"nuance","citation":"Nous mettrons fin au processus de réforme","url":"https://www.upr.fr/notre-programme/programme-2022","note":"Le programme ne donne pas d'âge dans ce passage."},
+  "attal":{"avis":"nuance","citation":"supprimer l'âge légal de départ et de ne conserver que la durée de cotisation","url":"https://attalpresident.fr/programme/mesures/retraite-duree-cotisation"},
+  "becht":{"avis":"nuance","citation":"Chacun choisit l'âge de son départ après un certain nombre de trimestres cotisés","url":"https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-5-fcaa35990f220f19.pdf"},
+  "dupont-aignan":{"avis":"nuance","citation":"L'âge de départ à la retraite restera au niveau actuel de 62 ans et 9 mois","url":"https://www.debout-la-france.fr/projet/economie-travail/"},
+  "glucksmann":{"avis":"nuance","citation":"cesser la focalisation sur le seul âge légal qui produit l'injustice","url":"https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"},
+  "kazib":{"avis":"accord","citation":"Retraite à 60 ans et 55 ans pour les métiers pénibles, sans conditions d'annuité","url":"https://anasse2027.fr/programme"},
+  "lassalle":{"avis":"nuance","citation":"Établir l'âge de la retraite en fonction des annuités de cotisation","url":"https://resistons-france.fr/wp-content/uploads/2022/03/Programme-A4-V5-25_02_22.pdf"},
+  "le-pen":{"avis":"accord","citation":"Abroger la réforme des retraites de Macron","url":"https://rassemblementnational.fr/documents/202406-programme.pdf"},
+  "melenchon":{"avis":"accord","citation":"Abroger la réforme Macron passant l'âge de départ à la retraite à 64 ans","url":"https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"},
+  "philippe":{"avis":"desaccord","citation":"Porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans","url":"https://www.edouardphilippe.fr/programme/retraites"},
+  "philippot":{"avis":"nuance","citation":"baisser l'âge de départ si les Français le désirent","url":"https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"},
+  "roussel":{"avis":"accord","citation":"une retraite de haut niveau, dès 60 ans à taux plein","url":"https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf"},
+  "villepin":{"avis":"nuance","citation":"Chacun part à l'âge qu'il souhaite en fonction d'une formule de calcul universelle","url":"https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"}
+ },
+ "ultra-riches":{
+  "attal":{"avis":"desaccord","citation":"Aucune hausse d'impôts pendant les cinq ans du mandat","url":"https://attalpresident.fr/programme/mesures/aucune-hausse-impots","note":"Le programme ne cite pas cet impôt en particulier."},
+  "branco":{"avis":"nuance","citation":"Rétablissement de l'ISF avec un mécanisme de précompte sur les droits de succession","url":"https://ruches.org/le-projet"},
+  "glucksmann":{"avis":"nuance","citation":"Effort fiscal nouveau, ciblé sur les très hauts patrimoines et les grands groupes","url":"https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"},
+  "lassalle":{"avis":"nuance","citation":"Rétablir l'ISF (Impôt sur la fortune)","url":"https://resistons-france.fr/wp-content/uploads/2022/03/Programme-A4-V5-25_02_22.pdf"},
+  "le-pen":{"avis":"nuance","citation":"par un impôt sur la fortune financière (IFF)","url":"https://rassemblementnational.fr/documents/202406-programme.pdf","note":"Il remplacerait l'impôt sur la fortune immobilière. Le taux n'est pas donné."},
+  "melenchon":{"avis":"accord","citation":"Introduire une garantie d'impôt de 2 % sur le patrimoine des centimillionaires","url":"https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"},
+  "philippe":{"avis":"desaccord","citation":"Aucun nouvel impôt pendant cinq ans","url":"https://www.edouardphilippe.fr/programme","note":"Le programme ne cite pas cet impôt en particulier."},
+  "polony":{"avis":"nuance","citation":"une réforme de la fiscalité des très hauts patrimoines et des héritages de plusieurs millions d'euros","url":"https://www.npolony.fr/projet/mesures"},
+  "roussel":{"avis":"nuance","citation":"l'imposition des grosses fortunes","url":"https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf"},
+  "villepin":{"avis":"nuance","citation":"En rétablissant l'Impôt sur la Fortune, suivant un barème proche de celui de 2016","url":"https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"}
+ },
+ "arcelormittal":{
+  "kazib":{"avis":"nuance","citation":"Expropriation des secteurs stratégiques","url":"https://anasse2027.fr/programme"},
+  "melenchon":{"avis":"accord","citation":"nationalisant ArcelorMittal France","url":"https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre2"},
+  "roussel":{"avis":"nuance","citation":"nationalisations dans les secteurs prioritaires sont nécessaires","url":"https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf"}
+ },
+ "devoir-vigilance":{
+  "glucksmann":{"avis":"accord","citation":"devoir de vigilance des grandes entreprises","url":"https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"},
+  "melenchon":{"avis":"accord","citation":"détruisent les rares progrès permis par le droit européen et mettent en danger les travailleurs, la santé et l'environnement, tel celui adopté sur le devoir de vigilance des multinationales","url":"https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1","note":"Le passage critique l'allègement européen du devoir de vigilance."}
+ },
+ "repas-1-euro":{
+  "asselineau":{"avis":"nuance","citation":"pérennisant les repas à 1€","url":"https://www.upr.fr/notre-programme/programme-2022","note":"Le passage ne précise pas si tous les étudiants sont concernés."},
+  "melenchon":{"avis":"accord","citation":"Instaurer réellement le repas à un euro dans les centres régionaux des œuvres universitaires et scolaires (Crous) pour tous les étudiants","url":"https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"}
+ },
+ "deserts-medicaux":{
+  "asselineau":{"avis":"nuance","citation":"les médecins bénéficieront d'une majoration de 20% sur les actes qu'ils réaliseront","url":"https://www.upr.fr/notre-programme/programme-2022"},
+  "becht":{"avis":"nuance","citation":"il sera impératif qu'un médecin traitant et une pharmacie se trouvent à moins de trente minutes de chez soi","url":"https://becht2027.fr/projet-france/les-5-refondations/refondation-sante/"},
+  "branco":{"avis":"nuance","citation":"Éradication des déserts médicaux","url":"https://ruches.org/le-projet"},
+  "dupont-aignan":{"avis":"nuance","citation":"Mettre en place une véritable carte médicale indicative","url":"https://www.debout-la-france.fr/projet/sante/"},
+  "lisnard":{"avis":"desaccord","citation":"Garantir la liberté d'installation des médecins et instaurer un conventionnement différencié","url":"https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/05/Livret-Sante-Nouvelle-Energie.pdf"},
+  "melenchon":{"avis":"accord","citation":"Réguler l'installation des médecins","url":"https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4"},
+  "philippe":{"avis":"nuance","citation":"Régulation de l'installation des médecins si la concertation échoue","url":"https://www.edouardphilippe.fr/programme/sante"},
+  "polony":{"avis":"nuance","citation":"Déployer 20 000 médecins dans les déserts médicaux grâce à un service territorial obligatoire de trois ans","url":"https://www.npolony.fr/projet/mesures"}
+ },
+ "aide-a-mourir":{
+  "dupont-aignan":{"avis":"desaccord","citation":"Nous sommes opposés à la légalisation de l'euthanasie et du suicide assisté","url":"https://www.debout-la-france.fr/projet/sante/"},
+  "melenchon":{"avis":"accord","citation":"Ajouter dans la Constitution le droit de mourir dans la dignité (y compris avec assistance)","url":"https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"},
+  "philippot":{"avis":"nuance","citation":"Refuser toute politique d'incitation à l'euthanasie, assumée ou déguisée, des personnes en situation de handicap","url":"https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"},
+  "villepin":{"avis":"nuance","citation":"Généraliser la possibilité d'une prise en charge palliative de qualité pour toutes les personnes en fin de vie","url":"https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-15.html","note":"L'aide à mourir n'est pas mentionnée dans ce passage."}
+ },
+ "avortement-europe":{
+  "glucksmann":{"avis":"nuance","citation":"agir pour garantir un accès libre, gratuit et sécurisé à l'IVG et à la contraception dans tous les États membres","url":"https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf","note":"Le financement européen n'est pas mentionné."},
+  "melenchon":{"avis":"nuance","citation":"La garantie du droit à l'avortement partout dans l'UE","url":"https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1","note":"Le financement européen n'est pas mentionné."}
+ },
+ "nucleaire":{
+  "attal":{"avis":"accord","citation":"six EPR2 de plus que le programme déjà lancé","url":"https://attalpresident.fr/programme"},
+  "branco":{"avis":"accord","citation":"construire quatorze réacteurs","url":"https://ruches.org/le-projet/questions"},
+  "dupont-aignan":{"avis":"accord","citation":"Les programmes de construction des EPR2 et de déploiement des petits réacteurs modulaires français pour remplacer nos centrales en fin de vie seront accélérés","url":"https://www.debout-la-france.fr/projet/economie-travail/"},
+  "glucksmann":{"avis":"nuance","citation":"la construction à temps de nouvelles unités","url":"https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf","note":"Favorable à de nouveaux réacteurs, sans parler d'accélérer."},
+  "lassalle":{"avis":"accord","citation":"Développer les centrales nucléaires de 4ᵉ génération","url":"https://resistons-france.fr/wp-content/uploads/2022/03/Programme-A4-V5-25_02_22.pdf"},
+  "le-pen":{"avis":"accord","citation":"Lancer le plan Marie Curie de relance du nucléaire","url":"https://rassemblementnational.fr/documents/202406-programme.pdf"},
+  "lisnard":{"avis":"accord","citation":"construction d'EPR de nouvelle génération","url":"https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/"},
+  "melenchon":{"avis":"desaccord","citation":"arrêter le programme de nouveau nucléaire (EPR2)","url":"https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3"},
+  "philippe":{"avis":"accord","citation":"8 réacteurs EPR supplémentaires en plus des 6 déjà prévus","url":"https://www.edouardphilippe.fr/programme/energie"},
+  "philippot":{"avis":"accord","citation":"un plan d'investissement massif dans le nucléaire de nouvelle génération","url":"https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"},
+  "polony":{"avis":"accord","citation":"je relancerai notre programme nucléaire","url":"https://www.npolony.fr/discours"},
+  "retailleau":{"avis":"nuance","citation":"Maîtriser les coûts et les délais des nouveaux EPR2","url":"https://republicains.fr/wp-content/uploads/2026/05/LR_Electricite_vFF070626.pdf","note":"Favorable à de nouveaux réacteurs, sans parler d'accélérer."},
+  "villepin":{"avis":"nuance","citation":"Il faudra poursuivre le programme des six EPR2 mais prendre en compte l'ensemble des coûts et options avant de lancer les tranches suivantes","url":"https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"}
+ },
+ "voitures-2035":{
+  "dupont-aignan":{"avis":"desaccord","citation":"Supprimer l'interdiction des véhicules thermiques à l'horizon 2035 imposée par l'UE","url":"https://www.debout-la-france.fr/projet/transport-automobilistes/"},
+  "le-pen":{"avis":"desaccord","citation":"Renoncer à l'interdiction de la vente des voitures à moteur thermique à l'horizon 2035","url":"https://rassemblementnational.fr/documents/202406-programme.pdf"},
+  "philippot":{"avis":"desaccord","citation":"Préserver la voiture thermique au-delà de 2035","url":"https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"}
+ },
+ "pesticides":{
+  "asselineau":{"avis":"desaccord","citation":"Nous interdirons les pesticides dangereux pour la santé humaine et la biodiversité tels le glyphosate","url":"https://www.upr.fr/notre-programme/programme-2022"},
+  "becht":{"avis":"nuance","citation":"visant à se passer des pesticides d'ici 10 ans","url":"https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-8-51a3e2d478b8f0ba.pdf"},
+  "branco":{"avis":"desaccord","citation":"Interdiction à horizon quinquennal des pesticides CMR de catégorie 1 et perturbateurs endocriniens identifiés","url":"https://ruches.org/le-projet"},
+  "glucksmann":{"avis":"desaccord","citation":"interdisant les pesticides les plus néfastes","url":"https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"},
+  "lisnard":{"avis":"nuance","citation":"Supprimer les surtranspositions françaises des normes européennes","url":"https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/06/AGRICULTURE.pdf","note":"Les pesticides ne sont pas cités dans ce passage."},
+  "markovic":{"avis":"desaccord","citation":"Augmenter les lieux d'interdiction de pesticides","url":"https://parti-animaliste.fr/programme"},
+  "melenchon":{"avis":"desaccord","citation":"interdire immédiatement les plus dangereux (glyphosate, néonicotinoïdes)","url":"https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre1"},
+  "mikolajczak":{"avis":"desaccord","citation":"Les dérogations d'urgence accordées actuellement cessent grâce à un accompagnement public","url":"https://parti-equinoxe.fr/wp-content/uploads/2026/11/Equinoxe-Lessentiel-Programme-synthetique-pour-lelection-presidentielle-1.pdf"},
+  "retailleau":{"avis":"accord","citation":"des textes comme la loi Duplomb ne pourraient plus être censurés","url":"https://republicains.fr/wp-content/uploads/2026/03/LR_Agriculture.pdf"},
+  "villepin":{"avis":"nuance","citation":"Réduire de moitié l'usage des phytosanitaires d'ici 2030","url":"https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html"}
+ },
+ "zfe":{
+  "branco":{"avis":"accord","citation":"Abolition des Zones à Faibles Émissions","url":"https://ruches.org/le-projet"},
+  "dupont-aignan":{"avis":"accord","citation":"Acter la suppression définitive des zones à faibles émissions","url":"https://www.debout-la-france.fr/projet/transport-automobilistes/"},
+  "melenchon":{"avis":"nuance","citation":"Décréter un moratoire sur les zones à faibles émissions (ZFE) dans leur conception actuelle","url":"https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3"}
+ },
+ "climat-2040":{
+  "attal":{"avis":"nuance","citation":"Un plan Messmer II viserait la neutralité carbone en 2050","url":"https://attalpresident.fr/programme"},
+  "becht":{"avis":"nuance","citation":"atteindre la neutralité carbone en avance de phase par rapport aux objectifs européens","url":"https://becht2027.fr/projet-france/les-5-refondations/refondation-energie/"},
+  "glucksmann":{"avis":"accord","citation":"–90 % en 2040, pour la France comme pour l'UE","url":"https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"},
+  "melenchon":{"avis":"nuance","citation":"une baisse de 65 % des émissions de gaz à effet de serre (GES) d'ici 2033","url":"https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1","note":"Objectif pour la France."},
+  "villepin":{"avis":"nuance","citation":"En inscrivant l'objectif de la neutralité carbone en 2050","url":"https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"}
+ },
+ "restauration-nature":{
+  "markovic":{"avis":"nuance","citation":"restauration des écosystèmes marins","url":"https://parti-animaliste.fr/wp-content/uploads/2024/05/programme-europeennes-2024.pdf","note":"Programme des élections européennes de 2024."},
+  "melenchon":{"avis":"nuance","citation":"Organiser un ambitieux plan national de restauration des écosystèmes","url":"https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre1","note":"Plan national, sans mention de l'obligation européenne."},
+  "villepin":{"avis":"nuance","citation":"restaurer haies, bandes enherbées et mares","url":"https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html","note":"Mesure nationale, sans mention de l'obligation européenne."}
+ },
+ "immigration":{
+  "arthaud":{"avis":"desaccord","citation":"Régularisation de tous les sans-papiers, liberté de circulation et d'installation pour chaque être humain","url":"https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"},
+  "attal":{"avis":"accord","citation":"Durcir les règles du regroupement familial","url":"https://attalpresident.fr/programme/mesures/durcir-regroupement-familial"},
+  "becht":{"avis":"accord","citation":"Les titres de vie familiale seront encadrés, le regroupement familial limité hors Union européenne","url":"https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf"},
+  "branco":{"avis":"nuance","citation":"Conditionnalisation du regroupement familial","url":"https://ruches.org/le-projet"},
+  "dupont-aignan":{"avis":"accord","citation":"la fin des aides sociales non contributives aux étrangers","url":"https://www.debout-la-france.fr/projet/immigration-et-assimilation/"},
+  "glucksmann":{"avis":"desaccord","citation":"Abroger la loi immigration de 2024","url":"https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"},
+  "kazib":{"avis":"desaccord","citation":"Régularisation de tous les sans-papiers, liberté de circulation et d'installation","url":"https://anasse2027.fr/programme"},
+  "labib":{"avis":"desaccord","citation":"liberté de circulation et d'installation, régularisation de tous les sans-papiers","url":"https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026"},
+  "le-pen":{"avis":"accord","citation":"conditionner à 5 années de travail en France l'accès aux prestations sociales","url":"https://rassemblementnational.fr/documents/202406-programme.pdf"},
+  "lisnard":{"avis":"accord","citation":"Diviser par huit la délivrance de titres de séjour","url":"https://www.unenouvelleenergie.fr/notre-programme/immigration/"},
+  "melenchon":{"avis":"desaccord","citation":"Régulariser les travailleurs, étudiants, parents d'enfants scolarisés sans papiers","url":"https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3"},
+  "philippe":{"avis":"accord","citation":"Un moratoire sur le regroupement familial","url":"https://www.edouardphilippe.fr/programme/immigration"},
+  "philippot":{"avis":"accord","citation":"inverser les flux migratoires","url":"https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"},
+  "polony":{"avis":"accord","citation":"conditionnement du regroupement familial à cinq années de résidence et à des revenus professionnels équivalents à 2 SMIC bruts","url":"https://www.npolony.fr/projet/mesures"},
+  "roussel":{"avis":"desaccord","citation":"la régularisation des travailleuses et travailleurs sans papiers","url":"https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf"},
+  "villepin":{"avis":"nuance","citation":"des objectifs annuels glissants par catégorie (travail, regroupement familial, étudiants)","url":"https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"},
+  "zemmour":{"avis":"accord","citation":"Réserver les aides sociales non-contributives, les allocations familiales","url":"https://assets.ericzemmour.fr/ressources/tracts/avenir-est-a-nous.pdf"}
+ },
+ "centres-retour":{
+  "becht":{"avis":"nuance","citation":"Toute demande devra d'abord être déposée dans un centre à l'étranger","url":"https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf","note":"Concerne les demandes d'asile, pas les expulsions."},
+  "glucksmann":{"avis":"desaccord","citation":"refuser l'externalisation de nos politiques migratoires et d'asile","url":"https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"},
+  "philippe":{"avis":"accord","citation":"L'utilisation de « centres de retour » à l'étranger","url":"https://www.edouardphilippe.fr/programme/immigration"},
+  "polony":{"avis":"nuance","citation":"l'externalisation des demandes d'asile","url":"https://www.npolony.fr/projet/mesures","note":"Concerne les demandes d'asile, pas les expulsions."}
+ },
+ "justice-mineurs":{
+  "attal":{"avis":"accord","citation":"Mettre fin au caractère automatique de l'excuse de minorité","url":"https://attalpresident.fr/programme/mesures/excuse-de-minorite-attenuee","note":"L'excuse de minorité est la règle qui réduit la peine d'un mineur."},
+  "becht":{"avis":"nuance","citation":"écoles de la dernière chance pour les mineurs les plus difficiles","url":"https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf"},
+  "dupont-aignan":{"avis":"accord","citation":"Baisser la majorité pénale à 16 ans","url":"https://www.debout-la-france.fr/projet/justice/"},
+  "le-pen":{"avis":"accord","citation":"abaissement de la majorité pénale à 16 ans","url":"https://rassemblementnational.fr/documents/202406-programme.pdf"},
+  "lisnard":{"avis":"accord","citation":"abaisser la majorité pénale à 16 ans","url":"https://www.unenouvelleenergie.fr/notre-programme/securite/"},
+  "melenchon":{"avis":"desaccord","citation":"Revenir sur toutes les mesures qui alignent la justice des mineurs sur celle des adultes","url":"https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"},
+  "philippe":{"avis":"nuance","citation":"lever l'excuse de minorité pour les faits liés au narcotrafic","url":"https://www.edouardphilippe.fr/programme/justice"},
+  "philippot":{"avis":"accord","citation":"Il faut également en finir avec l'excuse automatique de minorité","url":"https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"}
+ },
+ "accord-algerie":{
+  "lisnard":{"avis":"accord","citation":"Revenir sur l'accord franco-algérien de 1968","url":"https://www.unenouvelleenergie.fr/notre-programme/immigration/"},
+  "philippe":{"avis":"accord","citation":"La dénonciation de l'accord franco-algérien de 1968","url":"https://www.edouardphilippe.fr/programme/immigration"}
+ },
+ "pret-ukraine":{
+  "attal":{"avis":"nuance","citation":"Mobiliser les plus de 200 milliards d'euros d'avoirs russes gelés en Europe pour financer le soutien à l'Ukraine","url":"https://attalpresident.fr/programme/mesures/saisir-avoirs-russes-geles","note":"Soutien à l'Ukraine par un autre moyen que l'emprunt."},
+  "branco":{"avis":"desaccord","citation":"Arrêt des livraisons d'armes à l'Ukraine","url":"https://ruches.org/le-projet"},
+  "dupont-aignan":{"avis":"nuance","citation":"Réussir la paix en Ukraine et relancer un partenariat avec la Russie","url":"https://www.debout-la-france.fr/projet/affaires-etrangeres/"},
+  "glucksmann":{"avis":"nuance","citation":"Augmenter drastiquement l'aide militaire à l'Ukraine","url":"https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf","note":"L'emprunt commun n'est pas mentionné."},
+  "lalanne":{"avis":"desaccord","citation":"Fin des subventions allouées à des pays en guerre pour soutenir un pays contre un autre","url":"https://dieudolalanne2027.com/programme"},
+  "philippe":{"avis":"nuance","citation":"Soutenir pleinement l'Ukraine","url":"https://www.edouardphilippe.fr/programme/defense","note":"L'emprunt commun n'est pas mentionné."},
+  "philippot":{"avis":"desaccord","citation":"Couper les financements de la guerre en Ukraine","url":"https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"},
+  "villepin":{"avis":"nuance","citation":"pérennisation de l'effort de soutien financier et de défense à l'Ukraine","url":"https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html","note":"L'emprunt commun n'est pas mentionné."}
+ },
+ "budget-defense":{
+  "asselineau":{"avis":"accord","citation":"Nous porterons le budget de la défense à 3% du PIB en fin de quinquennat","url":"https://www.upr.fr/notre-programme/programme-2022"},
+  "attal":{"avis":"accord","citation":"Porter l'effort de défense à 3 % du PIB en 2032 puis 3,5 % en 2035","url":"https://attalpresident.fr/programme"},
+  "becht":{"avis":"accord","citation":"l'armée de Terre sera portée à 150 000 hommes","url":"https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf"},
+  "dupont-aignan":{"avis":"nuance","citation":"augmenter notre budget de défense pour atteindre le chiffre raisonnable de 2,5% du PIB","url":"https://www.debout-la-france.fr/projet/defense/","note":"C'est à peu près le niveau déjà prévu pour 2030."},
+  "kazib":{"avis":"desaccord","citation":"Pas un euro pour la guerre","url":"https://anasse2027.fr/programme"},
+  "labib":{"avis":"desaccord","citation":"pas un euro pour les guerres impérialistes","url":"https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026"},
+  "le-pen":{"avis":"nuance","citation":"Sanctuariser la trajectoire budgétaire de la Loi de Programmation Militaire","url":"https://rassemblementnational.fr/documents/202406-programme.pdf"},
+  "melenchon":{"avis":"nuance","citation":"Rejeter le tribut, exigé par les États-Unis, de 5 % du PIB consacré aux dépenses de défense","url":"https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre2"},
+  "philippe":{"avis":"accord","citation":"il veut aller plus loin, avec plus de soldats, plus de réservistes, plus de drones, plus de munitions et plus de navires","url":"https://www.edouardphilippe.fr/programme/defense"},
+  "villepin":{"avis":"accord","citation":"préparer la LPM 2031-2036 visant les 3,5 % du PIB consacrés à la défense","url":"https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"}
+ },
+ "frontieres":{
+  "arthaud":{"avis":"desaccord","citation":"liberté de circulation et d'installation pour chaque être humain","url":"https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"},
+  "asselineau":{"avis":"accord","citation":"nous nous retirerons de l'Espace Schengen et établirons des contrôles à toutes les frontières","url":"https://www.upr.fr/notre-programme/programme-2022"},
+  "becht":{"avis":"nuance","citation":"10 000 policiers aux frontières supplémentaires en contrôles volants","url":"https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf"},
+  "dupont-aignan":{"avis":"accord","citation":"Rétablir nos frontières nationales en sortant de l'espace Schengen","url":"https://www.debout-la-france.fr/projet/affaires-europeennes/"},
+  "kazib":{"avis":"desaccord","citation":"liberté de circulation et d'installation","url":"https://anasse2027.fr/programme"},
+  "labib":{"avis":"desaccord","citation":"liberté de circulation et d'installation","url":"https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026"},
+  "le-pen":{"avis":"nuance","citation":"Schengen aux seuls ressortissants européens","url":"https://rassemblementnational.fr/documents/202406-programme.pdf","note":"Le programme veut négocier pour réserver la libre circulation aux Européens."},
+  "philippot":{"avis":"accord","citation":"Retrouver des frontières nationales en quittant l'espace Schengen et l'UE","url":"https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"},
+  "polony":{"avis":"nuance","citation":"une renégociation des accords de Schengen","url":"https://www.npolony.fr/projet/mesures"}
+ },
+ "report-ia":{
+  "philippe":{"avis":"nuance","citation":"simplifier les règles européennes sur l'intelligence artificielle sans renoncer à une régulation","url":"https://www.edouardphilippe.fr/programme/intelligence-artificielle"},
+  "retailleau":{"avis":"nuance","citation":"un régime expérimental de dérogation, pour une durée de trois ans, du RGPD et de l'AI Act","url":"https://republicains.fr/wp-content/uploads/2026/07/LR_IA.pdf"}
+ },
+ "reseaux-sociaux":{
+  "attal":{"avis":"accord","citation":"Les réseaux sociaux seraient interdits aux moins de 15 ans, par référendum","url":"https://attalpresident.fr/programme"},
+  "glucksmann":{"avis":"accord","citation":"Interdire les réseaux sociaux pour les moins de 15 ans","url":"https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"},
+  "philippe":{"avis":"accord","citation":"Réécrire la loi d'interdiction des réseaux sociaux aux moins de 15 ans","url":"https://www.edouardphilippe.fr/programme/protection-de-l-enfance"}
+ },
+ "euro-numerique":{
+  "dupont-aignan":{"avis":"desaccord","citation":"En finir avec le portefeuille numérique, le carnet de santé numérique, le permis de conduire numérique et l'euro numérique","url":"https://www.debout-la-france.fr/projet/affaires-europeennes/"},
+  "melenchon":{"avis":"accord","citation":"Garantir un euro numérique 100 % public","url":"https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre3"},
+  "philippot":{"avis":"desaccord","citation":"Garantir l'argent liquide et refuser l'euro numérique","url":"https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"}
+ },
+ "corse":{
+  "melenchon":{"avis":"accord","citation":"Donner à la Corse le statut garanti par un nouvel article de la Constitution","url":"https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1"},
+  "polony":{"avis":"desaccord","citation":"Tous les citoyens étant égaux, ils ont le droit d'obéir à la même loi","url":"https://www.npolony.fr/projet/corse"}
+ }
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BLOCS, candidats, formations, questions, votes } from '../../scripts/donnees.mjs';
+import { BLOCS, candidats, formations, programmes, questions, votes } from '../../scripts/donnees.mjs';
 
 const unique = (l) => new Set(l).size === l.length;
 const https = (u) => new URL(u).protocol === 'https:';
@@ -65,4 +65,22 @@ test('aucune affaire judiciaire sans source ni état de procédure', () => {
     assert.ok(a.sources?.length > 0 && a.sources.every((s) => s.media && https(s.url)), `${c.id} : source manquante`);
     if (!a.etat.startsWith('condamnation')) assert.doesNotMatch(a.titre, /^condamné/i, c.id);
   }
+});
+
+test('positions des programmes : candidat, avis, citation et lien valides', () => {
+  const ids = new Set(questions.map((q) => q.id));
+  for (const [q, positions] of Object.entries(programmes)) {
+    assert.ok(ids.has(q), `question inconnue : ${q}`);
+    for (const [id, p] of Object.entries(positions)) {
+      const c = candidats.find((x) => x.id === id);
+      assert.ok(c?.programme, `${q}, ${id} : candidat inconnu ou sans programme`);
+      assert.ok(['accord', 'desaccord', 'nuance'].includes(p.avis), `${q}, ${id} : avis`);
+      assert.ok(p.citation.length >= 20 && p.citation.length <= 260 && p.citation === p.citation.trim(), `${q}, ${id} : longueur de citation (${p.citation.length})`);
+      assert.ok(https(p.url), `${q}, ${id} : lien`);
+    }
+  }
+});
+
+test('un programme ancien indique son année', () => {
+  for (const c of candidats) if (c.programme?.etat === 'ancien') assert.match(c.programme.titre, /20\d\d/, c.id);
 });

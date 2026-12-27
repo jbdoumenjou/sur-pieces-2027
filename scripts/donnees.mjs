@@ -6,6 +6,8 @@ export const questions = lire('questions');
 export const formations = lire('formations');
 export const candidats = lire('candidats');
 export const votes = lire('votes');
+/** Positions relevées dans les programmes : { question: { candidat: { avis, citation, url, note? } } }. */
+export const programmes = lire('programmes');
 
 export const nomComplet = (c) => `${c.prenom} ${c.nom}`;
 /** Blocs du ministère de l'Intérieur (circulaire du 23 août 2026), dans l'ordre d'affichage. */
