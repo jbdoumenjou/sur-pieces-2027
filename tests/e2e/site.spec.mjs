@@ -159,6 +159,13 @@ for (const [p, nom] of [['votes.html', 'votes affichés'], ['programmes.html', '
   await expect(visibles).toHaveCount(total);
 });
 
+test('la version du site est affichée en bas de chaque page', async ({ page }) => {
+  for (const p of PAGES) {
+    await page.goto(p);
+    await expect(page.locator('footer')).toContainText(/Version [0-9a-f]{7} du \d+(er)? \S+ 20\d\d/);
+  }
+});
+
 test('rien n’est stocké dans le navigateur', async ({ page, context }) => {
   await page.goto('index.html');
   await page.getByRole('button', { name: 'Commencer' }).click();

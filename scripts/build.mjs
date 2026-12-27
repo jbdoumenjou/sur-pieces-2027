@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { axes, BLOCS, candidats, entites, entourage, formations, nomComplet, photos, positionsCandidat, programmes, programmesEtVotes, questions, revirements, sansVotes, votes } from './donnees.mjs';
@@ -12,6 +13,17 @@ const MAJ = '27 décembre 2026';
 const e = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const dateFr = (d) => new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
 const lien = (url, texte) => `<a href="${e(url)}">${e(texte)}</a>`;
+
+/** Version affichée en bas de page : le dernier commit et sa date. Vide si git est absent. */
+function versionDuSite() {
+  try {
+    const [commit, date] = execFileSync('git', ['log', '-1', '--format=%h %cs', '--abbrev=7'], { cwd: new URL('..', import.meta.url), encoding: 'utf8' }).trim().split(' ');
+    return `Version ${commit} du ${dateFr(date)} · `;
+  } catch {
+    return '';
+  }
+}
+const VERSION_SITE = versionDuSite();
 
 const PAGES = [['index.html', 'Questionnaire'], ['comparer.html', 'Comparer'], ['candidats.html', 'Candidats'], ['programmes.html', 'Programmes'], ['votes.html', 'Votes'], ['methode.html', 'Méthode et sources']];
 
@@ -40,7 +52,7 @@ function page(fichier, titre, description, contenu, script = '') {
 <main id="contenu" class="cadre${LARGES.has(fichier) ? ' large' : ' lecture'}">
 ${contenu}
 </main>
-<footer><div class="cadre"><p>Site personnel et bénévole, sans lien avec un parti ou une institution. Données vérifiées le ${MAJ}.</p><p>${lien(DEPOT, 'Code et données sur GitHub')} · ${lien(`${DEPOT}/issues/new/choose`, 'Signaler une erreur')}</p><p>Photos : Wikimedia Commons, auteur et licence indiqués sur chaque fiche.</p><p>Code et textes sous ${lien(`${DEPOT}/blob/main/LICENSE`, 'licence MIT')}. Votes : Assemblée nationale (Licence Ouverte) et HowTheyVote.eu (ODbL), voir ${lien(`${DEPOT}/blob/main/LICENSE-DATA.md`, 'la licence des données')}.</p></div></footer>
+<footer><div class="cadre"><p>Site personnel et bénévole, sans lien avec un parti ou une institution. Données vérifiées le ${MAJ}.</p><p>${lien(DEPOT, 'Code et données sur GitHub')} · ${lien(`${DEPOT}/issues/new/choose`, 'Signaler une erreur')}</p><p>${VERSION_SITE}${lien(`${DEPOT}/commits/main`, 'Liste des changements')}</p><p>Photos : Wikimedia Commons, auteur et licence indiqués sur chaque fiche.</p><p>Code et textes sous ${lien(`${DEPOT}/blob/main/LICENSE`, 'licence MIT')}. Votes : Assemblée nationale (Licence Ouverte) et HowTheyVote.eu (ODbL), voir ${lien(`${DEPOT}/blob/main/LICENSE-DATA.md`, 'la licence des données')}.</p></div></footer>
 ${script}
 </body>
 </html>
@@ -87,7 +99,7 @@ const accueil = page('index.html', 'Sur pièces 2027 : comparez vos avis aux vot
 <h2>${questions.length} questions sur ${themes.length} thèmes</h2>
 <p>Chaque question correspond à un vote public de l’Assemblée nationale ou du Parlement européen. Pour chacune, vous voyez ce que change votre réponse, et vous pouvez ouvrir le contexte et les arguments des deux camps.</p>
 <p>Vos réponses restent dans votre navigateur : rien n’est envoyé ni enregistré.</p>
-<fieldset id="formules" hidden>
+<fieldset id="formules">
 <legend>Choisissez votre version</legend>
 <ul class="formules">
 <li><label><input type="radio" name="formule" value="courte" checked> <span><strong>Courte</strong> : ${courte.length} questions, environ ${minutes(courte.length)} minutes. L’essentiel, sur tous les grands axes.</span></label></li>
@@ -103,7 +115,7 @@ const accueil = page('index.html', 'Sur pièces 2027 : comparez vos avis aux vot
 }).join('')}</ul>
 <p><button type="button" class="discret petit" id="basculer">Tout décocher</button></p>
 </fieldset>
-<p id="compte" role="status">${courte.length} questions</p>
+<p id="compte" role="status">${courte.length} questions, environ ${minutes(courte.length)} minutes</p>
 <p><button type="button" id="commencer">Commencer</button></p>
 <noscript><p class="note">Le questionnaire a besoin de JavaScript. Les fiches des candidats et les votes restent consultables sans.</p></noscript>
 <p class="note">Le résultat mesure une proximité avec des votes passés, puis montre à part ce que disent les programmes. Il ne dit pas pour qui voter.</p>

@@ -214,5 +214,4 @@ basculer.addEventListener('click', () => {
   maj();
 });
 commencer.addEventListener('click', () => { questions = selection(); reprendre(); });
-document.getElementById('formules').hidden = false;
 maj();
