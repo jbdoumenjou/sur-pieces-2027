@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vérifie que chaque citation figure toujours à l'adresse indiquée : programmes et auto-définitions.
+"""Vérifie que chaque citation figure toujours à l'adresse indiquée : programmes, auto-définitions et changements de position.
 
 Usage : python3 scripts/verifier_citations.py
 Citation absente : échec. Page inaccessible : simple avertissement, car certains sites refusent les robots.
@@ -26,7 +26,11 @@ def versions(url):
         octets = r.read()
     if octets[:5] == b"%PDF-":
         return [subprocess.run(["pdftotext", *o, "-", "-"], input=octets, capture_output=True, check=True, timeout=60).stdout.decode("utf-8", "replace") for o in ([], ["-layout"], ["-raw"])]
-    page = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", octets.decode("utf-8", "replace"))
+    try:
+        texte = octets.decode("utf-8")
+    except UnicodeDecodeError:  # quelques sites restent en windows-1252
+        texte = octets.decode("cp1252", "replace")
+    page = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", texte)
     return [html.unescape(re.sub(r"<[^>]+>", " ", page))]
 
 
@@ -46,6 +50,10 @@ def main():
             par_url[p["url"]].append((question, candidat, p["citation"]))
     for c in json.loads((RACINE / "data/candidats.json").read_text("utf-8")):
         par_url[c["soi"]["url"]].append(("se définit", c["id"], c["soi"]["citation"]))
+    for r in json.loads((RACINE / "data/revirements.json").read_text("utf-8")):
+        for moment in ("avant", "apres"):
+            if "citation" in r[moment]:
+                par_url[r[moment]["url"]].append((r["sujet"], r["candidat"], r[moment]["citation"]))
     with ThreadPoolExecutor(8) as ex:
         resultats = list(ex.map(verifier, par_url.items()))
     absentes = [c for _, _, a in resultats for c in a]

@@ -32,3 +32,32 @@ export const entites = [
 ];
 
 export const sansVotes = candidats.filter((c) => !c.formation && !c.ids).map(nomComplet);
+
+export const axes = lire('axes');
+/** Positions d'un candidat sur chaque question : le vote de son parti ou le sien, sinon son programme. */
+export function positionsCandidat(c) {
+  const votees = entites.find((x) => x.candidats.some((y) => y.id === c.id))?.positions ?? {};
+  const valeurs = {};
+  const origine = {};
+  for (const q of questions) {
+    const avis = { accord: 1, desaccord: -1 }[programmes[q.id]?.[c.id]?.avis];
+    if (typeof votees[q.id] === 'number') [valeurs[q.id], origine[q.id]] = [votees[q.id], 'vote'];
+    else if (avis) [valeurs[q.id], origine[q.id]] = [avis, 'programme'];
+  }
+  return { valeurs, origine };
+}
+
+export const revirements = lire('revirements');
+/** Compare programmes et votes sur les mêmes questions. Seuil : 0,25, comme la zone « partagé » des axes. */
+export function programmesEtVotes() {
+  const bilan = { total: 0, opposes: [], partages: [] };
+  for (const c of candidats) for (const q of questions) {
+    const vote = entites.find((x) => x.candidats.some((y) => y.id === c.id))?.positions[q.id];
+    const avis = { accord: 1, desaccord: -1 }[programmes[q.id]?.[c.id]?.avis];
+    if (typeof vote !== 'number' || !avis) continue;
+    bilan.total++;
+    if (vote * avis < -0.25) bilan.opposes.push([c, q]);
+    else if (vote * avis < 0.25) bilan.partages.push([c, q]);
+  }
+  return bilan;
+}

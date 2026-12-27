@@ -1,0 +1,6 @@
+[
+ {"id":"economie","nom":"Économie et social","moins":"Plus d'État et de redistribution","plus":"Moins d'État et d'impôts","questions":{"retraites":-1,"ultra-riches":-1,"arcelormittal":-1,"repas-1-euro":-1}},
+ {"id":"ecologie","nom":"Écologie","moins":"Renforcer les règles","plus":"Alléger les règles","questions":{"voitures-2035":-1,"pesticides":1,"climat-2040":-1,"restauration-nature":-1}},
+ {"id":"immigration","nom":"Immigration","moins":"Règles plus ouvertes","plus":"Règles plus strictes","questions":{"immigration":1,"centres-retour":1,"accord-algerie":1,"frontieres":1}},
+ {"id":"europe","nom":"Europe","moins":"Plus de décisions communes","plus":"Plus de décisions nationales","questions":{"salaire-minimum":-1,"avortement-europe":-1,"pret-ukraine":-1,"euro-numerique":-1}}
+]

@@ -1,3 +1,4 @@
+import { placer, ZONES } from './axes.mjs';
 import { classer, MIN_REPONSES } from './score.mjs';
 
 const donnees = JSON.parse(document.getElementById('donnees').textContent);
@@ -108,6 +109,18 @@ function programme(c) {
       el('ul', { class: 'positions' }, ...lignes.map(({ q, p, constat }) => el('li', {}, q.enonce, el('br'), el('strong', {}, `${constat} : `), `«\u00a0${p.citation}\u00a0» `, el('a', { href: p.url }, 'Lire dans le texte'), p.note ? el('span', { class: 'doux' }, ` ${p.note}`) : null)))));
 }
 
+/** Place les réponses sur les grands axes, à côté des candidats. */
+function axe(a) {
+  const z = placer(a, Object.fromEntries(Object.entries(reponses).map(([q, r]) => [q, r.valeur])));
+  if (z === null) return null;
+  return el('div', { class: 'carte' }, el('h4', {}, a.nom),
+    el('p', { class: 'poles' }, el('span', {}, `← ${a.moins}`), el('span', {}, `${a.plus} →`)),
+    el('ol', { class: 'axe' }, ...ZONES.map((nom, i) => el('li', { class: i === z ? 'vous' : null },
+      el('span', { class: 'zone' }, nom, el('span', { class: 'cote' }, ` : ${i === 2 ? 'votes dans les deux sens ou abstention' : i < 2 ? a.moins : a.plus}`)),
+      el('ul', {}, i === z ? el('li', {}, el('strong', { class: 'moi' }, 'Vous')) : null,
+        ...a.zones[i].map((c) => el('li', {}, el('a', { class: `bloc bloc-${c.bloc}`, href: `candidats.html#${c.id}` }, c.nom, c.prog ? '*' : ''))))))));
+}
+
 function montrerResultats() {
   const nb = Object.keys(reponses).length;
   const recommencer = el('p', { class: 'nav' },
@@ -120,6 +133,10 @@ function montrerResultats() {
   afficher(
     el('h2', {}, 'Vos proximités de vote'),
     el('p', {}, `Calcul fait sur vos ${nb} réponses. Il compare vos avis à des votes passés. Les programmes sont présentés plus bas, à part. Un écart de quelques points n’est pas significatif.`),
+    el('h3', {}, 'Vous et les candidats en un coup d’œil'),
+    el('p', {}, 'Quatre grands axes, d’après les votes. L’astérisque signale un candidat placé grâce à son programme.'),
+    ...donnees.axes.map(axe).filter(Boolean),
+    el('p', {}, el('a', { href: 'comparer.html' }, 'Voir la comparaison complète')),
     el('h3', {}, 'Formations présentes sur la plupart des votes'),
     el('ol', { class: 'resultats' }, ...classees.map(carte)),
     partielles.length ? el('div', {}, el('h3', {}, 'Comparaison partielle'),

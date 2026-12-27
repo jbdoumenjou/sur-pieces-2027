@@ -20,6 +20,8 @@ Le résultat est une proximité avec des votes passés, pas une consigne de vote
 | `data/candidats.json` | Fiches des candidats et sources |
 | `data/formations.json` | Correspondance entre partis et groupes parlementaires |
 | `data/programmes.json` | Positions relevées dans les programmes, avec citation et lien |
+| `data/axes.json` | Les quatre grands axes et leurs questions |
+| `data/revirements.json` | Changements de position, avec dates, citations et liens |
 | `data/votes.json` | **Généré** depuis les données officielles, ne pas modifier à la main |
 | `src/` | Calcul du score, questionnaire et styles |
 | `scripts/` | Import des votes et génération du site |

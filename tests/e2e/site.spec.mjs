@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['index.html', 'candidats.html', 'programmes.html', 'votes.html', 'methode.html'];
+const PAGES = ['index.html', 'comparer.html', 'candidats.html', 'programmes.html', 'votes.html', 'methode.html'];
 
 test.beforeEach(async ({ page }) => {
   // Le site ne doit contacter aucun autre serveur, ni produire d'erreur.

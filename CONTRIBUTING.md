@@ -28,3 +28,9 @@
 ## À propos de Lighthouse
 
 L'audit `robots-txt` est désactivé dans `lighthouserc.json`. La politique de sécurité du site (`default-src 'none'`) interdit toute connexion sortante, ce qui empêche Lighthouse de lire ce fichier. Cette protection garantit que les réponses ne quittent pas le navigateur : ne pas l'assouplir pour faire passer l'audit.
+
+## Signaler un changement de position
+
+- Modifier `data/revirements.json` : deux positions du même candidat sur le même sujet, datées et rapportées par un média reconnu.
+- Citer les mots exacts, et ajouter l'explication du candidat si elle existe.
+- Ne pas déduire une contradiction soi-même : le lien entre les deux positions doit être évident ou fait par le média.

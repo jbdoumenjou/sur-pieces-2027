@@ -65,3 +65,56 @@ button.petit{padding:.35rem .8rem;font-size:.95rem}
 .positions li{border-left:3px solid var(--trait);padding-left:.9rem;margin-block:.9rem;overflow-wrap:anywhere}
 a.bloc{color:var(--texte);text-decoration-color:var(--doux)}
 .ecarts table{min-width:38rem}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.poles{display:flex;justify-content:space-between;gap:1rem;font-weight:600;margin-block:.3rem}
+.poles span:last-child{text-align:right}
+.axe{list-style:none;margin:.5rem 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.axe>li{background:var(--zone);padding:.5rem .4rem .7rem;min-width:0;min-height:5rem}
+.axe>li:first-child{border-radius:.5rem 0 0 .5rem}
+.axe>li:last-child{border-radius:0 .5rem .5rem 0}
+.axe ul{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.35rem;justify-items:start}
+.zone{color:var(--doux);font-size:.9rem}
+.cote{display:none}
+.axe .bloc{background:var(--carte);white-space:normal;border-left-width:.45rem;padding:0 .35rem;text-decoration:none}
+.axe .bloc:hover,.damier .bloc:hover{text-decoration:underline}
+.vous{outline:2px solid var(--accent);outline-offset:-2px}
+.moi{display:inline-block;background:var(--accent);color:var(--sur-accent);border-radius:.3rem;padding:0 .7rem}
+.k{text-align:center;font-weight:700}
+.damier{font-size:.92rem;border-collapse:separate;border-spacing:2px}
+.damier td,.damier th{border:0}
+.damier td{padding:.3rem 0;min-width:2.1rem;border-radius:.25rem;background:var(--zone)}
+.damier thead th{vertical-align:bottom;padding:.2rem 0;text-align:center}
+.damier thead th:first-child{text-align:left}
+.damier thead .bloc{writing-mode:vertical-rl;transform:rotate(180deg);border-left-width:1px;border-bottom:0;border-top:.5rem solid var(--bloc);border-left-color:var(--trait);padding:.4rem .15rem;text-decoration:none}
+.damier th[scope=row]{position:sticky;left:0;background:var(--fond);min-width:9rem;padding:.3rem .5rem .3rem 0;line-height:1.3}
+.damier .theme th{padding:.9rem 0 .2rem;font-weight:700;text-align:left}
+.legende .k{display:inline-block;width:1.8rem;height:1.6rem;line-height:1.6rem;border-radius:.25rem;background:var(--zone);vertical-align:middle;margin-right:.3rem}
+.damier .k-oui,.legende .k-oui{background:var(--oui);color:#fff}
+.damier .k-non,.legende .k-non{background:var(--non);color:#fff}
+.damier .k-mi,.legende .k-mi{background:var(--mi);color:var(--texte)}
+.legende{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;list-style:none;padding:0}
+.profil{list-style:none;padding:0;display:grid;gap:.8rem}
+.profil li{position:relative;display:grid;grid-template-columns:1fr auto 1fr;gap:.1rem .7rem;align-items:center}
+.profil strong{grid-column:1/-1}
+.pole{font-size:.9rem;color:var(--doux);line-height:1.3;text-align:right}
+.pole.fin{text-align:left}
+.piste{display:flex;gap:.3rem}
+.piste span{width:.9rem;height:.9rem;border-radius:50%;background:var(--trait)}
+.piste .ici{background:var(--accent);box-shadow:0 0 0 .2rem var(--carte),0 0 0 .32rem var(--accent)}
+:root{--zone:#efeee9;--oui:#00806a;--non:#b04c14;--mi:#cfcdc4}
+@media (prefers-color-scheme:dark){:root{--zone:#292d34;--oui:#00806a;--non:#b3521c;--mi:#4a4f59}}
+@media (max-width:40rem){
+.axe{grid-template-columns:1fr}
+.axe>li{min-height:0;padding:.45rem .6rem}
+.axe>li:first-child{border-radius:.5rem .5rem 0 0}
+.axe>li:last-child{border-radius:0 0 .5rem .5rem}
+.axe ul{display:flex;flex-wrap:wrap}
+.cote{display:inline}
+.poles{display:none}
+}
+.defile{position:relative}
+.avant-apres{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-block:.6rem}
+.avant-apres>div{background:var(--zone);border-radius:.5rem;padding:.6rem .8rem}
+.avant-apres p{margin:.2rem 0}
+.date{font-weight:700}
+@media (max-width:40rem){.avant-apres{grid-template-columns:1fr}}

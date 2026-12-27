@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BLOCS, candidats, formations, programmes, questions, votes } from '../../scripts/donnees.mjs';
+import { axes, BLOCS, candidats, formations, programmes, questions, revirements, votes } from '../../scripts/donnees.mjs';
 
 const unique = (l) => new Set(l).size === l.length;
 const https = (u) => new URL(u).protocol === 'https:';
@@ -85,4 +85,20 @@ test('positions des programmes : candidat, avis, citation et lien valides', () =
 
 test('un programme ancien indique son année', () => {
   for (const c of candidats) if (c.programme?.etat === 'ancien') assert.match(c.programme.titre, /20\d\d/, c.id);
+});
+
+test('changements de position : deux moments datés et sourcés', () => {
+  for (const r of revirements) {
+    assert.ok(candidats.some((c) => c.id === r.candidat), r.candidat);
+    for (const m of [r.avant, r.apres]) assert.ok(/20\d\d$/.test(m.date) && m.texte && m.media && https(m.url), `${r.candidat} : ${r.sujet}`);
+    assert.ok(r.avant.citation, `${r.candidat} : la première position doit être citée`);
+  }
+});
+
+test('axes : quatre questions connues, chacune dans un seul axe', () => {
+  const l = axes.flatMap((a) => Object.keys(a.questions));
+  assert.ok(unique(l));
+  for (const a of axes) assert.equal(Object.keys(a.questions).length, 4, a.id);
+  for (const id of l) assert.ok(questions.some((q) => q.id === id), id);
+  for (const q of questions) assert.ok(q.court && q.court.length <= 48, `${q.id} : libellé court`);
 });

@@ -1,5 +1,6 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { BLOCS, candidats, entites, formations, nomComplet, programmes, questions, sansVotes, votes } from './donnees.mjs';
+import { axes, BLOCS, candidats, entites, formations, nomComplet, positionsCandidat, programmes, programmesEtVotes, questions, revirements, sansVotes, votes } from './donnees.mjs';
+import { MIN_POSITIONS, placer, ZONES } from '../src/axes.mjs';
 import { COUVERTURE_COMPLETE, COUVERTURE_PARTIELLE, MIN_REPONSES, MIN_VOTANTS_AN } from '../src/score.mjs';
 
 const SORTIE = new URL('../dist/', import.meta.url);
@@ -10,7 +11,7 @@ const e = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;
 const dateFr = (d) => new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
 const lien = (url, texte) => `<a href="${e(url)}">${e(texte)}</a>`;
 
-const PAGES = [['index.html', 'Questionnaire'], ['candidats.html', 'Candidats'], ['programmes.html', 'Programmes'], ['votes.html', 'Votes'], ['methode.html', 'Méthode et sources']];
+const PAGES = [['index.html', 'Questionnaire'], ['comparer.html', 'Comparer'], ['candidats.html', 'Candidats'], ['programmes.html', 'Programmes'], ['votes.html', 'Votes'], ['methode.html', 'Méthode et sources']];
 
 function page(fichier, titre, description, contenu, script = '') {
   const nav = PAGES.map(([f, t]) => `<li><a href="${f}"${f === fichier ? ' aria-current="page"' : ''}>${t}</a></li>`).join('');
@@ -40,6 +41,19 @@ ${script}
 }
 
 const alpha = [...candidats].sort((a, b) => a.nom.replace(/^de /, '').localeCompare(b.nom.replace(/^de /, ''), 'fr'));
+const positions = Object.fromEntries(candidats.map((c) => [c.id, positionsCandidat(c)]));
+/** Candidats placés dans les cinq zones de chaque axe. `prog` : placement fondé en tout ou partie sur le programme. */
+const axesPlaces = axes.map((a) => {
+  const zones = ZONES.map(() => []);
+  const absents = [];
+  for (const c of alpha) {
+    const z = placer(a, positions[c.id].valeurs);
+    if (z === null) absents.push(nomComplet(c));
+    else zones[z].push({ id: c.id, nom: c.nom, bloc: c.bloc.id, prog: Object.keys(a.questions).some((q) => positions[c.id].origine[q] === 'programme') });
+  }
+  return { ...a, zones, absents };
+});
+const ecarts = programmesEtVotes();
 /** Précision affichée quand le texte cité n'est pas un programme pour 2027. */
 const anciennete = (c) => (c.programme?.etat === 'ancien' ? `Programme de ${c.programme.titre.match(/20\d\d/)[0]}` : null);
 
@@ -48,6 +62,7 @@ const donneesQuiz = {
   questions: questions.map((q) => ({ id: q.id, theme: q.theme, enonce: q.enonce, sujets: q.sujets, aujourdhui: q.aujourdhui, accord: q.accord, desaccord: q.desaccord, pour: q.pour, contre: q.contre, sources: q.sources, contexte: q.contexte, chambre: votes[q.scrutin].chambre, date: dateFr(votes[q.scrutin].date), url: votes[q.scrutin].url })),
   entites,
   sansVotes,
+  axes: axesPlaces.map(({ absents, ...a }) => a),
   programmes,
   lus: alpha.filter((c) => c.programme).map((c) => ({ id: c.id, nom: nomComplet(c), bloc: c.bloc.id, blocNom: BLOCS[c.bloc.id], ancien: anciennete(c) })),
 };
@@ -122,15 +137,32 @@ function positionsDe(c) {
   if (!l.length) return c.programme ? `<p>Aucune position trouvée dans ce texte sur nos ${questions.length} questions.</p>` : '';
   return `<details><summary>${l.length} position${l.length > 1 ? 's' : ''} trouvée${l.length > 1 ? 's' : ''} sur nos ${questions.length} questions</summary><ul class="positions">${l.map((q) => `<li><a href="programmes.html#${q.id}">${e(q.enonce)}</a><br><strong>${AVIS[programmes[q.id][c.id].avis]} :</strong> ${citation(programmes[q.id][c.id])}</li>`).join('')}</ul></details>`;
 }
+/** Les axes d'un candidat en cinq points, lisibles d'un coup d'œil. */
+function profil(c) {
+  const l = axes.map((a) => [a, placer(a, positions[c.id].valeurs)]).filter(([, z]) => z !== null);
+  if (!l.length) return '';
+  return `<h3>En bref</h3>
+<ul class="profil">${l.map(([a, z]) => `<li><strong>${e(a.nom)}</strong><span class="pole">${e(a.moins)}</span><span class="piste">${ZONES.map((_, i) => `<span${i === z ? ' class="ici"' : ''}></span>`).join('')}</span><span class="pole fin">${e(a.plus)}</span><span class="cache">Position : ${z === 2 ? 'partagée' : `${ZONES[z].toLowerCase()} « ${e(z < 2 ? a.moins : a.plus)} »`}.</span></li>`).join('')}</ul>
+<p class="doux"><a href="comparer.html">Comparer avec les autres candidats</a></p>`;
+}
+/** Deux positions datées, chacune avec sa source, et l'explication donnée. */
+const etape = (x) => `<div><p class="date">${e(x.date)}</p><p>${e(x.texte)}${x.citation ? `${/['’]$/.test(x.texte) ? '' : ' '}« ${e(x.citation)} »` : ''}</p><p class="doux">Source : ${lien(x.url, x.media)}</p></div>`;
+const revirement = (r) => `<div class="avant-apres">${etape(r.avant)}${etape(r.apres)}</div>${r.explication ? `<p><strong>Explication :</strong> ${e(r.explication)}</p>` : ''}`;
+const revirementsDe = (c) => {
+  const l = revirements.filter((r) => r.candidat === c.id);
+  return l.length ? `<h3>Changements de position</h3>\n${l.map((r) => `<h4>${e(r.sujet)}</h4>\n${revirement(r)}`).join('\n')}` : '';
+};
 const fiches = alpha.map((c) => `<article class="carte" id="${c.id}">
 <h2>${e(nomComplet(c))}</h2>
 <p>${e(c.parti)} · ${STATUTS[c.statut]}</p>
 ${positionnement(c)}
+${profil(c)}
 ${c.precision ? `<p>${e(c.precision)}</p>` : ''}
 <h3>Votes et programme</h3>
 <p><strong>Votes utilisés :</strong> ${votesUtilises(c)}</p>
 <p><strong>Programme :</strong> ${c.programme ? `${lien(c.programme.url, c.programme.titre)} (${PROGRAMMES[c.programme.etat]})` : `aucun trouvé au ${MAJ}.`}</p>
 ${positionsDe(c)}
+${revirementsDe(c)}
 <h3>Justice</h3>
 ${c.affaires ? `${c.affaires_note ? `<p class="note">${e(c.affaires_note)}</p>` : ''}${c.affaires.map(affaire).join('\n')}` : `<p>Aucune procédure trouvée dans la presse consultée au ${MAJ}. Cela ne prouve pas qu’il n’en existe pas.</p>`}
 </article>`).join('\n');
@@ -212,6 +244,42 @@ const pageProgrammes = page('programmes.html', 'Ce que disent les programmes, su
 ${filtre('question affichée', 'questions affichées')}
 ${themes.map((t) => `<section class="groupe"><h2>${e(t)}</h2>\n${questions.filter((q) => q.theme === t).map(blocProgrammes).join('\n')}</section>`).join('\n')}`, '<script type="module" src="filtre.mjs"></script>');
 
+// Comparer
+const puce = (x) => `<li><a class="bloc bloc-${x.bloc}" href="candidats.html#${x.id}">${e(x.nom)}${x.prog ? '<span aria-hidden="true">*</span><span class="cache"> (d’après son programme)</span>' : ''}</a></li>`;
+const blocAxe = (a) => `<section class="carte" id="axe-${a.id}"><h3>${e(a.nom)}</h3>
+<p class="poles"><span>← ${e(a.moins)}</span><span>${e(a.plus)} →</span></p>
+<ol class="axe">${ZONES.map((z, i) => `<li><span class="zone">${z}<span class="cote"> : ${i === 2 ? 'votes dans les deux sens ou abstention' : e(i < 2 ? a.moins : a.plus)}</span></span><ul>${a.zones[i].map(puce).join('')}</ul></li>`).join('')}</ol>
+<details><summary>Sur quoi repose cet axe</summary><ul>${Object.keys(a.questions).map((id) => `<li><a href="votes.html#${id}">${e(questions.find((q) => q.id === id).enonce)}</a></li>`).join('')}</ul>
+<p>Pas assez de positions connues : ${a.absents.map(e).join(', ')}.</p></details></section>`;
+const colonnes = Object.keys(BLOCS).flatMap((b) => alpha.filter((c) => c.bloc.id === b && Object.keys(positions[c.id].valeurs).length >= MIN_REPONSES));
+const CASES = { oui: ['+', 'd’accord'], non: ['−', 'pas d’accord'], mi: ['=', 'partagé ou abstention'] };
+function caseDamier(c, q) {
+  const v = positions[c.id].valeurs[q.id];
+  if (v === undefined) return '<td class="k"><span class="cache">inconnu</span></td>';
+  const k = v > 0.5 ? 'oui' : v < -0.5 ? 'non' : 'mi';
+  const prog = positions[c.id].origine[q.id] === 'programme';
+  return `<td class="k k-${k}" title="${e(nomComplet(c))} : ${CASES[k][1]}${prog ? ' (programme)' : ''}"><span aria-hidden="true">${CASES[k][0]}${prog ? '*' : ''}</span><span class="cache">${CASES[k][1]}${prog ? ', programme' : ''}</span></td>`;
+}
+const pageComparer = page('comparer.html', 'Comparer les candidats en un coup d’œil', 'Les candidats à la présidentielle 2027 placés sur quatre grands axes, puis sur chaque sujet, d’après leurs votes et leurs programmes.', `
+<h1>Les candidats en un coup d’œil</h1>
+<p>Chaque candidat est placé d’après les votes de son parti, ou les siens. À défaut, nous utilisons son programme : son nom porte alors un astérisque (*). La couleur indique ${'<a href="methode.html#familles">sa famille politique</a>'}.</p>
+<h2>Quatre grands axes</h2>
+${axesPlaces.map(blocAxe).join('\n')}
+<p class="note"><strong>À savoir :</strong> chaque axe résume seulement quatre votes. Il aide à se repérer, il ne remplace pas le détail. Il faut au moins ${MIN_POSITIONS} positions connues pour y figurer.</p>
+<h2 id="damier">Sujet par sujet</h2>
+<p>Une colonne par candidat, une ligne par sujet. Deux colonnes qui se ressemblent signalent des positions proches. Seuls figurent les candidats dont au moins ${MIN_REPONSES} positions sont connues.</p>
+<ul class="legende"><li><span class="k k-oui">+</span> D’accord</li><li><span class="k k-non">−</span> Pas d’accord</li><li><span class="k k-mi">=</span> Partagé ou abstention</li><li><span class="k"></span> Inconnu</li></ul>
+<section class="defile" tabindex="0" aria-label="Positions des candidats sujet par sujet"><table class="damier">
+<thead><tr><th scope="col">Sujet</th>${colonnes.map((c) => `<th scope="col"><a class="bloc bloc-${c.bloc.id}" href="candidats.html#${c.id}">${e(c.nom)}</a></th>`).join('')}</tr></thead>
+${themes.map((t) => `<tbody><tr class="theme"><th scope="rowgroup" colspan="${colonnes.length + 1}">${e(t)}</th></tr>${questions.filter((q) => q.theme === t).map((q) => `<tr><th scope="row"><a href="votes.html#${q.id}">${e(q.court)}</a></th>${colonnes.map((c) => caseDamier(c, q)).join('')}</tr>`).join('')}</tbody>`).join('\n')}
+</table></section>
+<h2 id="revirements">Changements de position</h2>
+<p>Ils ont dit une chose, puis l’inverse, ou ont agi autrement. Changer d’avis n’est pas une faute en soi : les dates, les mots exacts et l’explication connue sont là pour vous laisser juger.</p>
+${alpha.filter((c) => revirements.some((r) => r.candidat === c.id)).map((c) => `<section class="carte"><h3>${e(nomComplet(c))} ${badgeLie(c)}</h3>${revirements.filter((r) => r.candidat === c.id).map((r) => `<details><summary>${e(r.sujet)}</summary>${revirement(r)}</details>`).join('\n')}</section>`).join('\n')}
+<p class="note"><strong>Cette liste n’est pas complète.</strong> Un candidat absent n’est pas forcément plus constant. Les plus connus et les plus anciens en politique sont davantage suivis par la presse. ${'<a href="methode.html#revirements">Comment nous les choisissons</a>'}.</p>
+<h3>Programmes et votes se contredisent-ils ?</h3>
+<p>Nous avons comparé les deux quand c’était possible, soit ${ecarts.total} cas. Résultat : ${ecarts.opposes.length ? `${ecarts.opposes.length} opposition${ecarts.opposes.length > 1 ? 's' : ''} directe${ecarts.opposes.length > 1 ? 's' : ''} (${ecarts.opposes.map(([c, q]) => `${e(nomComplet(c))}, ${e(q.court)}`).join(' ; ')})` : 'aucune opposition directe'}. ${ecarts.partages.length ? `Vote partagé ou abstention malgré un programme clair : ${ecarts.partages.map(([c, q]) => `${e(nomComplet(c))}, <a href="votes.html#${q.id}">${e(q.court)}</a>`).join(' ; ')}.` : ''}</p>`);
+
 // Méthode
 const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Comment la proximité est calculée, d’où viennent les données et quelles sont les limites.', `
 <h1>Méthode, sources et limites</h1>
@@ -224,6 +292,13 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <li>À l’Assemblée, un vote auquel moins de ${MIN_VOTANTS_AN} députés d’un groupe ont participé n’est pas retenu pour ce groupe.</li>
 </ol>
 <p>Pourquoi séparer ? Un score calculé sur peu de votes varie davantage. Dans nos simulations avec des réponses tirées au hasard, les formations souvent absentes arrivaient en tête bien plus souvent que les autres, sans raison politique.</p>
+<h2 id="axes">Les quatre axes</h2>
+<p>Chaque axe fait la moyenne de quatre votes qui vont dans le même sens d’un parti à l’autre. Au-delà de 75 % dans une direction, la position est dite « nettement » marquée, entre 25 et 75 % « plutôt », en dessous « partagée ».</p>
+<p>Nous n’avons pas choisi une carte à deux dimensions, comme les boussoles politiques. Elle oblige à mélanger des sujets sans rapport, et ${lien('https://research-portal.uu.nl/en/publications/visualizing-opinion-space-in-voting-advice-applications-a-user-st/', 'une étude')} montre qu’une carte de ce type peut être plus difficile à interpréter.</p>
+<p>Des sujets sont absents des axes parce que leur sens est ambigu. Exemple : La France insoumise a voté la suppression des zones à faibles émissions, avec la droite. Compter ce vote comme un refus de l’écologie serait trompeur. Ils figurent tous dans le ${'<a href="comparer.html#damier">tableau sujet par sujet</a>'}.</p>
+<h2 id="revirements">Les changements de position</h2>
+<p>Nous gardons un cas si deux positions du même candidat, sur le même sujet, sont datées et rapportées par un média. La citation exacte est vérifiée dans l’article. Nous ajoutons l’explication du candidat quand nous l’avons trouvée.</p>
+<p>Nous ne déduisons pas une contradiction nous-mêmes. Exemple : voter pour un pesticide et se dire défenseur des animaux peut sembler incohérent, mais ce lien est une opinion. Pour trouver des pistes, nous avons utilisé ${lien('https://verif2027.github.io/', 'Vérif 2027')} et ${lien('https://www.data.gouv.fr/datasets/presidentielle-2027-positions-sourcees-silences-et-revirements-des-candidats-boussole-electorale-swipe-your-president', 'les données de Swipe Your President')}, puis lu les articles d’origine.</p>
 <h2>Les limites à connaître</h2>
 <ul>
 <li><strong>Le choix des votes est un choix humain.</strong> Prendre d’autres votes changerait les résultats. La liste est publique et chacun peut en proposer d’autres.</li>
@@ -278,6 +353,6 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 
 rmSync(SORTIE, { recursive: true, force: true });
 mkdirSync(SORTIE);
-for (const [nom, html] of [['index.html', accueil], ['candidats.html', pageCandidats], ['programmes.html', pageProgrammes], ['votes.html', pageVotes], ['methode.html', pageMethode]]) writeFileSync(new URL(nom, SORTIE), html.replaceAll('« ', '«\u00a0').replaceAll(' »', '\u00a0»')); // guillemets jamais seuls en bout de ligne
-for (const f of ['score.mjs', 'quiz.mjs', 'filtre.mjs', 'style.css', 'icone.svg']) cpSync(new URL(`../src/${f}`, import.meta.url), new URL(f, SORTIE));
+for (const [nom, html] of [['index.html', accueil], ['comparer.html', pageComparer], ['candidats.html', pageCandidats], ['programmes.html', pageProgrammes], ['votes.html', pageVotes], ['methode.html', pageMethode]]) writeFileSync(new URL(nom, SORTIE), html.replaceAll('« ', '«\u00a0').replaceAll(' »', '\u00a0»')); // guillemets jamais seuls en bout de ligne
+for (const f of ['score.mjs', 'axes.mjs', 'quiz.mjs', 'filtre.mjs', 'style.css', 'icone.svg']) cpSync(new URL(`../src/${f}`, import.meta.url), new URL(f, SORTIE));
 console.log('Site généré dans dist/');
