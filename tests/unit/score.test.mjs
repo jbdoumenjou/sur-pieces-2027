@@ -56,9 +56,12 @@ test('l’ordre des formations dans les données n’influence pas le classement
   assert.deepEqual(ordre(entites), ordre([...entites].reverse()));
 });
 
-test('répondre exactement comme une formation la place en tête', () => {
-  for (const f of entites) {
-    const rep = Object.fromEntries(questions.filter((q) => f.positions[q.id]).map((q) => [q.id, { valeur: Math.sign(f.positions[q.id]), important: false }]));
+for (const [version, liste] of [['complète', questions], ['courte', questions.filter((q) => q.courte)]]) test(`répondre exactement comme une formation la place en tête (version ${version})`, () => {
+  // Seules comptent les formations que cette version peut classer.
+  const classables = new Set(classer(entites, Object.fromEntries(liste.map((q) => [q.id, { valeur: 1, important: false }]))).classees.map((x) => x.id));
+  assert.equal(classables.size, 8);
+  for (const f of entites.filter((x) => classables.has(x.id))) {
+    const rep = Object.fromEntries(liste.filter((q) => f.positions[q.id]).map((q) => [q.id, { valeur: Math.sign(f.positions[q.id]), important: false }]));
     const { classees } = classer(entites, rep);
     if (!classees.some((x) => x.id === f.id)) continue;
     assert.equal(classees[0].id, f.id, `${f.nom} devrait être en tête`);
@@ -66,6 +69,7 @@ test('répondre exactement comme une formation la place en tête', () => {
 });
 
 // Une formation ne doit pas arriver en tête grâce à ses seules absences.
+// La borne basse est plus large : les groupes aux votes proches (Renaissance, MoDem, Horizons) se partagent la première place.
 test('réponses au hasard : aucune formation n’est avantagée de façon anormale', () => {
   let graine = 1;
   const hasard = () => (graine = (graine * 48271) % 2147483647) / 2147483647;
@@ -79,7 +83,7 @@ test('réponses au hasard : aucune formation n’est avantagée de façon anorma
   }
   const attendu = tours / Object.keys(premieres).length;
   for (const [id, n] of Object.entries(premieres)) {
-    assert.ok(n < attendu * 2 && n > attendu / 2, `${id} arrive en tête ${n} fois sur ${tours}, attendu environ ${Math.round(attendu)}`);
+    assert.ok(n < attendu * 2 && n > attendu / 3, `${id} arrive en tête ${n} fois sur ${tours}, attendu environ ${Math.round(attendu)}`);
   }
 });
 

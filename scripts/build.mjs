@@ -65,10 +65,16 @@ const ecarts = programmesEtVotes();
 const anciennete = (c) => (c.programme?.etat === 'ancien' ? `Programme de ${c.programme.titre.match(/20\d\d/)[0]}` : null);
 
 const themes = [...new Set(questions.map((q) => q.theme))];
+const courte = questions.filter((q) => q.courte);
+const minutes = (nb) => Math.max(2, Math.round(nb / 4));
+const NOMBRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze'];
+const nbAxes = NOMBRES[axes.length];
+const tailles = axes.map((a) => Object.keys(a.questions).length);
+const votesParAxe = `${NOMBRES[Math.min(...tailles)]} à ${NOMBRES[Math.max(...tailles)]}`;
 
 // Accueil et questionnaire
 const donneesQuiz = {
-  questions: questions.map((q) => ({ id: q.id, theme: q.theme, enonce: q.enonce, sujets: q.sujets, aujourdhui: q.aujourdhui, accord: q.accord, desaccord: q.desaccord, pour: q.pour, contre: q.contre, sources: q.sources, contexte: q.contexte, chambre: votes[q.scrutin].chambre, date: dateFr(votes[q.scrutin].date), url: votes[q.scrutin].url })),
+  questions: questions.map((q) => ({ id: q.id, theme: q.theme, courte: Boolean(q.courte), enonce: q.enonce, sujets: q.sujets, aujourdhui: q.aujourdhui, accord: q.accord, desaccord: q.desaccord, pour: q.pour, contre: q.contre, sources: q.sources, contexte: q.contexte, chambre: votes[q.scrutin].chambre, date: dateFr(votes[q.scrutin].date), url: votes[q.scrutin].url })),
   entites,
   sansVotes,
   axes: axesPlaces.map(({ absents, ...a }) => a),
@@ -81,6 +87,14 @@ const accueil = page('index.html', 'Sur pièces 2027 : comparez vos avis aux vot
 <h2>${questions.length} questions sur ${themes.length} thèmes</h2>
 <p>Chaque question correspond à un vote public de l’Assemblée nationale ou du Parlement européen. Pour chacune, vous voyez ce que change votre réponse, et vous pouvez ouvrir le contexte et les arguments des deux camps.</p>
 <p>Vos réponses restent dans votre navigateur : rien n’est envoyé ni enregistré.</p>
+<fieldset id="formules" hidden>
+<legend>Choisissez votre version</legend>
+<ul class="formules">
+<li><label><input type="radio" name="formule" value="courte" checked> <span><strong>Courte</strong> : ${courte.length} questions, environ ${minutes(courte.length)} minutes. L’essentiel, sur tous les grands axes.</span></label></li>
+<li><label><input type="radio" name="formule" value="complete"> <span><strong>Complète</strong> : ${questions.length} questions, environ ${minutes(questions.length)} minutes. Le résultat est plus solide.</span></label></li>
+<li><label><input type="radio" name="formule" value="themes"> <span><strong>Par thèmes</strong> : vous choisissez les sujets qui comptent pour vous.</span></label></li>
+</ul>
+</fieldset>
 <fieldset id="themes" hidden>
 <legend>Choisissez vos thèmes</legend>
 <ul class="themes">${themes.map((t, i) => {
@@ -89,7 +103,7 @@ const accueil = page('index.html', 'Sur pièces 2027 : comparez vos avis aux vot
 }).join('')}</ul>
 <p><button type="button" class="discret petit" id="basculer">Tout décocher</button></p>
 </fieldset>
-<p id="compte" role="status">${questions.length} questions</p>
+<p id="compte" role="status">${courte.length} questions</p>
 <p><button type="button" id="commencer">Commencer</button></p>
 <noscript><p class="note">Le questionnaire a besoin de JavaScript. Les fiches des candidats et les votes restent consultables sans.</p></noscript>
 <p class="note">Le résultat mesure une proximité avec des votes passés, puis montre à part ce que disent les programmes. Il ne dit pas pour qui voter.</p>
@@ -304,12 +318,12 @@ function caseDamier(c, q) {
   const prog = positions[c.id].origine[q.id] === 'programme';
   return `<td class="k k-${k}" title="${e(nomComplet(c))} : ${CASES[k][1]}${prog ? ' (programme)' : ''}"><span aria-hidden="true">${CASES[k][0]}${prog ? '*' : ''}</span><span class="cache">${CASES[k][1]}${prog ? ', programme' : ''}</span></td>`;
 }
-const pageComparer = page('comparer.html', 'Comparer les candidats en un coup d’œil', 'Les candidats à la présidentielle 2027 placés sur huit grands axes, puis sur chaque sujet, d’après leurs votes et leurs programmes.', `
+const pageComparer = page('comparer.html', 'Comparer les candidats en un coup d’œil', `Les candidats à la présidentielle 2027 placés sur ${nbAxes} grands axes, puis sur chaque sujet, d’après leurs votes et leurs programmes.`, `
 <h1>Les candidats en un coup d’œil</h1>
-<p>Chaque candidat est placé d’après les votes de son parti, ou les siens. À défaut, nous utilisons son programme : son nom porte alors un astérisque (*). La couleur indique ${'<a href="methode.html#familles">sa famille politique</a>'}.</p>
-<h2>Huit grands axes</h2>
+<p>Chaque candidat est placé d’après ses propres votes quand ils sont connus, sinon d’après ceux de son parti. À défaut, nous utilisons son programme : son nom porte alors un astérisque (*). La couleur indique ${'<a href="methode.html#familles">sa famille politique</a>'}.</p>
+<h2>Les ${nbAxes} grands axes</h2>
 <div class="duo">${axesPlaces.map(blocAxe).join('\n')}</div>
-<p class="note"><strong>À savoir :</strong> chaque axe résume seulement deux à quatre votes. Il aide à se repérer, il ne remplace pas le détail. Il faut au moins ${MIN_POSITIONS} positions connues pour y figurer.</p>
+<p class="note"><strong>À savoir :</strong> chaque axe résume seulement ${votesParAxe} votes. Il aide à se repérer, il ne remplace pas le détail. Il faut au moins ${MIN_POSITIONS} positions connues pour y figurer.</p>
 <h2 id="damier">Sujet par sujet</h2>
 <p>Une colonne par candidat, une ligne par sujet. Deux colonnes qui se ressemblent signalent des positions proches. Seuls figurent les candidats dont au moins ${MIN_REPONSES} positions sont connues.</p>
 <ul class="legende"><li><span class="k k-oui">+</span> D’accord</li><li><span class="k k-non">−</span> Pas d’accord</li><li><span class="k k-mi">=</span> Partagé ou abstention</li><li><span class="k"></span> Inconnu</li></ul>
@@ -338,12 +352,16 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <li>À l’Assemblée, un vote auquel moins de ${MIN_VOTANTS_AN} députés d’un groupe ont participé n’est pas retenu pour ce groupe.</li>
 </ol>
 <p>Pourquoi séparer ? Un score calculé sur peu de votes varie davantage. Dans nos simulations avec des réponses tirées au hasard, les formations souvent absentes arrivaient en tête bien plus souvent que les autres, sans raison politique.</p>
-<h2 id="axes">Les huit axes</h2>
+<h2 id="axes">Les ${nbAxes} axes</h2>
 <p>Il n’existe pas de liste officielle d’axes politiques. Pour choisir les sujets, nous sommes partis des missions du budget de l’État, le découpage voté chaque année par le Parlement : ${lien('https://www.senat.fr/rap/l25-139-313/l25-139-3132.html', 'Enseignement scolaire')}, ${lien('https://www.senat.fr/rap/l25-139-327/l25-139-3274.html', 'Santé')}, ${lien('https://www.senat.fr/rap/l25-139-37/l25-139-37.html', 'Culture')}, etc. Les arts, les spectacles et les médias publics sont regroupés avec la culture. Les deux extrémités de chaque axe sont notre choix.</p>
 <table><thead><tr><th scope="col">Axe</th><th scope="col">Votes utilisés</th></tr></thead><tbody>${axes.map((a) => `<tr><th scope="row"><strong>${e(a.nom)}</strong></th><td>${Object.keys(a.questions).map((id) => `<a href="votes.html#${id}">${e(questions.find((q) => q.id === id).court)}</a>`).join(', ')}</td></tr>`).join('')}</tbody></table>
-<p>Chaque axe fait la moyenne de deux à quatre votes choisis parce qu’ils vont dans le même sens. Au-delà de 75 % dans une direction, la position est dite « nettement » marquée, entre 25 et 75 % « plutôt », en dessous « partagée ».</p>
+<p>Chaque axe fait la moyenne de ${votesParAxe} votes choisis parce qu’ils vont dans le même sens. Au-delà de 75 % dans une direction, la position est dite « nettement » marquée, entre 25 et 75 % « plutôt », en dessous « partagée ».</p>
 <p>Nous n’avons pas choisi une carte à deux dimensions, comme les boussoles politiques. Elle oblige à mélanger des sujets sans rapport, et ${lien('https://research-portal.uu.nl/en/publications/visualizing-opinion-space-in-voting-advice-applications-a-user-st/', 'une étude')} montre qu’une carte de ce type peut être plus difficile à interpréter.</p>
-<p>Des sujets sont absents des axes parce que leur sens est ambigu. Exemple : La France insoumise a voté la suppression des zones à faibles émissions, avec la droite. Compter ce vote comme un refus de l’écologie serait trompeur. De même, elle s’est abstenue sur les places réservées aux boursiers, car elle juge la mesure trop faible. Ils figurent tous dans le ${'<a href="comparer.html#damier">tableau sujet par sujet</a>'}.</p>
+<p>Des sujets sont absents des axes parce que leur sens est ambigu. Exemple : La France insoumise a voté la suppression des zones à faibles émissions, avec la droite. Compter ce vote comme un refus de l’écologie serait trompeur. De même, elle s’est abstenue sur les places réservées aux boursiers, car elle juge la mesure trop faible. Sur les droits, voter contre un texte européen peut aussi vouloir dire que la décision doit rester nationale. Le vote sur l’antisémitisme à l’université est hors des axes : tous les groupes disent le combattre, leur désaccord porte sur les sanctions. Tous ces votes figurent dans le ${'<a href="comparer.html#damier">tableau sujet par sujet</a>'}.</p>
+<h2 id="courte">La version courte</h2>
+<p>Elle contient ${courte.length} questions, dont deux par axe : c’est le minimum pour vous placer sur les ${nbAxes} axes. Nous avons cherché par calcul les combinaisons qui distinguent le mieux les formations, puis gardé celle dont les questions sont les plus faciles à comprendre. Un test vérifie qu’en répondant comme une formation classée, on la retrouve en tête.</p>
+<p>Questions retenues : ${courte.map((q) => `<a href="votes.html#${q.id}">${e(q.court)}</a>`).join(', ')}.</p>
+<p>Des sujets importants n’y sont pas, comme la fin de vie ou le nucléaire, et un score sur ${courte.length} questions est moins précis qu’un score sur ${questions.length}. À la fin, vous pouvez continuer avec les autres questions sans perdre vos réponses.</p>
 <h2 id="revirements">Les changements de position</h2>
 <p>Nous gardons un cas si deux positions du même candidat, sur le même sujet, sont datées et rapportées par un média. La citation exacte est vérifiée dans l’article. Nous ajoutons l’explication du candidat quand nous l’avons trouvée.</p>
 <p>Nous ne déduisons pas une contradiction nous-mêmes. Exemple : voter pour un pesticide et se dire défenseur des animaux peut sembler incohérent, mais ce lien est une opinion. Pour trouver des pistes, nous avons utilisé ${lien('https://verif2027.github.io/', 'Vérif 2027')} et ${lien('https://www.data.gouv.fr/datasets/presidentielle-2027-positions-sourcees-silences-et-revirements-des-candidats-boussole-electorale-swipe-your-president', 'les données de Swipe Your President')}, puis lu les articles d’origine.</p>
@@ -355,11 +373,11 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <h2>Les limites à connaître</h2>
 <ul>
 <li><strong>Le choix des votes est un choix humain.</strong> Prendre d’autres votes changerait les résultats. La liste est publique et chacun peut en proposer d’autres.</li>
-<li><strong>Les formations isolées ressortent plus.</strong> Quand plusieurs partis votent de façon proche, ils se partagent la première place. Avec des réponses au hasard, le Rassemblement national arrive premier dans 23 % des cas et Renaissance dans 7 %. Regardez donc l’ensemble des scores, pas seulement le premier.</li>
+<li><strong>Les formations isolées ressortent plus.</strong> Quand plusieurs partis votent de façon proche, ils se partagent la première place. Avec des réponses au hasard, le Rassemblement national arrive premier dans 24 % des cas et Renaissance dans 6 %, car ses votes ressemblent beaucoup à ceux du MoDem et d’Horizons. Regardez donc l’ensemble des scores, pas seulement le premier.</li>
 <li><strong>Un vote ne dit pas pourquoi.</strong> Un parti peut rejeter un texte qu’il juge trop faible, ou à cause d’un autre article. Nos énoncés résument parfois un texte plus large.</li>
 <li><strong>Un parti n’est pas un candidat.</strong> Le candidat peut s’écarter des votes de son groupe.</li>
 <li><strong>Un vote passé n’est pas un programme.</strong> Un parti peut changer d’avis. Comparez avec la page ${'<a href="programmes.html">Programmes</a>'}.</li>
-<li><strong>Le Sénat manque pour l’instant</strong>, comme certains sujets, par exemple la fiscalité courante ou les transports.</li>
+<li><strong>Le Sénat manque pour l’instant</strong>, comme certains sujets, par exemple les transports ou la fiscalité courante. Nous n’avons pas trouvé de vote récent et clair sur les droits des personnes transgenres, la gestation pour autrui, le port du voile dans le sport, le scrutin proportionnel ou le cannabis.</li>
 <li><strong>Certains votes ont réuni peu de députés.</strong> C’est fréquent pour les amendements : le détail des voix est sur la page ${'<a href="votes.html">Votes</a>'}.</li>
 <li><strong>Refuser un texte n’est pas toujours refuser l’idée.</strong> Exemple : Les Républicains ont rejeté l’amendement sur la privatisation de l’audiovisuel public. Cela ne dit pas qu’ils refusent toute réforme.</li>
 <li><strong>Des candidats n’ont aucun vote attribuable.</strong> Nous préférons le dire plutôt que d’inventer une position.</li>

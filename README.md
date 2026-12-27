@@ -4,7 +4,7 @@ Un site statique pour comparer ses avis aux **votes réels** des partis avant l'
 
 **Site : https://jbdoumenjou.github.io/sur-pieces-2027/**
 
-- Un questionnaire de 39 questions, par thèmes au choix, chacune liée à un vote public de l'Assemblée nationale ou du Parlement européen.
+- Un questionnaire de 55 questions, avec une version courte de 20 questions et un choix par thèmes, chacune liée à un vote public de l'Assemblée nationale ou du Parlement européen.
 - Une fiche par candidat : parti, programme officiel, affaires judiciaires sourcées avec l'état de la procédure.
 - Les positions des programmes, question par question, avec une citation exacte et un lien.
 - Le détail des votes, parti par parti.
@@ -20,7 +20,7 @@ Le résultat est une proximité avec des votes passés, pas une consigne de vote
 | `data/candidats.json` | Fiches des candidats et sources |
 | `data/formations.json` | Correspondance entre partis et groupes parlementaires |
 | `data/programmes.json` | Positions relevées dans les programmes, avec citation et lien |
-| `data/axes.json` | Les huit grands axes et leurs questions |
+| `data/axes.json` | Les neuf grands axes et leurs questions |
 | `data/revirements.json` | Changements de position, avec dates, citations et liens |
 | `data/entourage.json` | Équipes de campagne et proches, avec leurs sources |
 | `data/photos.json` | Auteur, licence et page d'origine des photos de `src/photos/` |

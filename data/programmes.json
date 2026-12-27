@@ -152,6 +152,126 @@
    "note": "Le passage critique l'allègement européen du devoir de vigilance."
   }
  },
+ "marges": {
+  "melenchon": {
+   "avis": "accord",
+   "citation": "en encadrant les marges des industries agroalimentaires et de la grande distribution",
+   "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3"
+  },
+  "mikolajczak": {
+   "avis": "nuance",
+   "citation": "encadrement des marges sur les produits bio & locaux",
+   "url": "https://parti-equinoxe.fr/wp-content/uploads/2026/11/Equinoxe-Lessentiel-Programme-synthetique-pour-lelection-presidentielle-1.pdf"
+  },
+  "polony": {
+   "avis": "nuance",
+   "citation": "encadrer les marges abusives, renforcer la transparence des chaînes de valeur",
+   "url": "https://www.npolony.fr/projet/outre-mer",
+   "note": "Proposition faite pour l'outre-mer."
+  }
+ },
+ "indexation": {
+  "attal": {
+   "avis": "desaccord",
+   "citation": "une année de gel des prestations sociales, pour 5 à 10 milliards d'euros",
+   "url": "https://attalpresident.fr/programme/mesures/droit-au-brut"
+  },
+  "dupont-aignan": {
+   "avis": "accord",
+   "citation": "Indexer les retraites à minima sur l’inflation pour augmenter les retraites chaque année de manière juste",
+   "url": "https://www.debout-la-france.fr/projet/retraites/"
+  },
+  "polony": {
+   "avis": "desaccord",
+   "citation": "Une désindexation des pensions de retraite supérieures à 2 500 euros par mois",
+   "url": "https://www.npolony.fr/projet/mesures",
+   "note": "Les pensions plus basses resteraient indexées."
+  }
+ },
+ "heritage": {
+  "asselineau": {
+   "avis": "desaccord",
+   "citation": "nous diminuerons de 5 points l’ensemble des droits de succession en dessous d’une valeur de 300 000 € par héritier",
+   "url": "https://www.upr.fr/notre-programme/programme-2022",
+   "note": "Programme de 2022."
+  },
+  "attal": {
+   "avis": "desaccord",
+   "citation": "Gabriel Attal s'engage à ne pas augmenter la fiscalité sur l'héritage",
+   "url": "https://attalpresident.fr/programme/mesures/aucune-hausse-impot-heritage"
+  },
+  "becht": {
+   "avis": "desaccord",
+   "citation": "le transmettre à ses enfants sans être écrasé par les droits de succession",
+   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-4-d23eb5f5d21db80b.pdf"
+  },
+  "branco": {
+   "avis": "nuance",
+   "citation": "Rehaussement des seuils de taxation de l’héritage au-delà de 40 millions d’euros",
+   "url": "https://ruches.org/le-projet"
+  },
+  "dupont-aignan": {
+   "avis": "desaccord",
+   "citation": "Supprimer les droits de succession sur la résidence principale",
+   "url": "https://www.debout-la-france.fr/projet/economie-travail/"
+  },
+  "melenchon": {
+   "avis": "nuance",
+   "citation": "Exonérer de droits de succession les héritages inférieurs à 150 000 euros",
+   "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2",
+   "note": "Veut aussi augmenter ces droits sur les plus hauts patrimoines."
+  },
+  "polony": {
+   "avis": "nuance",
+   "citation": "réformer la fiscalité des très hauts patrimoines et des héritages de plusieurs millions d’euros",
+   "url": "https://www.npolony.fr/discours"
+  },
+  "villepin": {
+   "avis": "nuance",
+   "citation": "des droits de succession réformés pour plus de justice et de liberté",
+   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-5.html"
+  },
+  "zemmour": {
+   "avis": "desaccord",
+   "citation": "supprimer les droits de succession",
+   "url": "https://assets.ericzemmour.fr/ressources/tracts/avenir-est-a-nous.pdf"
+  }
+ },
+ "chomage": {
+  "attal": {
+   "avis": "nuance",
+   "citation": "Réformer l'assurance chômage et réaliser cinq milliards d'économies",
+   "url": "https://attalpresident.fr/programme"
+  },
+  "glucksmann": {
+   "avis": "nuance",
+   "citation": "Abroger la réforme Macron de l’assurance chômage, injuste et inefficace",
+   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+   "note": "Parle d'une réforme plus ancienne."
+  },
+  "kazib": {
+   "avis": "desaccord",
+   "citation": "radicalement à toute réduction des prestations allouées aux chômeurs",
+   "url": "https://anasse2027.fr/programme/programme-2022.pdf",
+   "note": "Programme de 2022."
+  },
+  "melenchon": {
+   "avis": "nuance",
+   "citation": "Rétablir une assurance chômage protectrice",
+   "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
+  },
+  "philippe": {
+   "avis": "nuance",
+   "citation": "Limiter à 12 mois l’indemnisation chômage des moins de 50 ans",
+   "url": "https://www.edouardphilippe.fr/programme/travail",
+   "note": "Limite prévue quel que soit le motif de départ."
+  },
+  "retailleau": {
+   "avis": "accord",
+   "citation": "en resserrant les conditions d’indemnisation et en corrigeant les dérives liées aux ruptures conventionnelles",
+   "url": "https://republicains.fr/wp-content/uploads/2026/01/51705_LesRepublicains_Brochures_A5-40P_DEF.pdf"
+  }
+ },
  "loyers": {
   "glucksmann": {
    "avis": "accord",
@@ -511,111 +631,344 @@
    "url": "https://assets.ericzemmour.fr/ressources/tracts/avenir-est-a-nous.pdf"
   }
  },
- "audiovisuel-public": {
+ "filiation": {
+  "dupont-aignan": {
+   "avis": "nuance",
+   "citation": "Refuser catégoriquement la gestation pour autrui (GPA)",
+   "url": "https://www.debout-la-france.fr/projet/famille/",
+   "note": "Ne parle pas de la reconnaissance des parents."
+  },
+  "glucksmann": {
+   "avis": "accord",
+   "citation": "Aligner les droits à la filiation des couples LGBTQIA+ sur ceux des couples hétérosexuels",
+   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+   "note": "Ne parle pas du niveau européen."
+  }
+ },
+ "droits-lgbt": {
   "becht": {
-   "avis": "desaccord",
-   "citation": "renforcerons l’audiovisuel public pour alimenter une grande plateforme francophone",
-   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-9-30da48dec2db74af.pdf"
+   "avis": "nuance",
+   "citation": "garantir l’égalité sans distinction de sexe, d’orientation sexuelle, d’identité de genre",
+   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-8-51a3e2d478b8f0ba.pdf",
+   "note": "Ne parle pas du niveau européen."
+  },
+  "branco": {
+   "avis": "nuance",
+   "citation": "Plan spécifique contre les VSS et les violences conjugales au sein des communautés LGBT+",
+   "url": "https://ruches.org/le-projet",
+   "note": "Ne parle pas du niveau européen."
+  },
+  "glucksmann": {
+   "avis": "accord",
+   "citation": "Défendre les droits des personnes LGBTQIA+",
+   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+   "note": "Ne parle pas du niveau européen."
+  },
+  "kazib": {
+   "avis": "accord",
+   "citation": "Pour l’autodétermination des personnes LGBTI et pour la liberté sexuelle",
+   "url": "https://anasse2027.fr/programme/programme-2022.pdf",
+   "note": "Programme de 2022. Ne parle pas du niveau européen."
+  },
+  "melenchon": {
+   "avis": "nuance",
+   "citation": "la lutte contre les LGBTIphobies",
+   "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2",
+   "note": "Il s'agit de séances à l'école."
+  },
+  "roussel": {
+   "avis": "accord",
+   "citation": "Le PCF se tient aux côtés des personnes LGBTQIA+ et combat toutes les normes oppressives",
+   "url": "https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf",
+   "note": "Ne parle pas du niveau européen."
+  }
+ },
+ "racisme": {
+  "attal": {
+   "avis": "accord",
+   "citation": "Les sanctions pour les délits de discrimination seront renforcées",
+   "url": "https://attalpresident.fr/programme/mesures/audit-algorithmes-recrutement"
+  },
+  "branco": {
+   "avis": "accord",
+   "citation": "Création d’un récépissé d’un contrôle d’identité, systématisation de l’enregistrement des interventions",
+   "url": "https://ruches.org/le-projet"
+  },
+  "glucksmann": {
+   "avis": "accord",
+   "citation": "Généraliser les récépissés de contrôle d’identité",
+   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+  },
+  "kazib": {
+   "avis": "nuance",
+   "citation": "nous luttons contre le poison du racisme et de l’antisémitisme",
+   "url": "https://anasse2027.fr/programme/programme-2022.pdf",
+   "note": "Programme de 2022."
+  },
+  "melenchon": {
+   "avis": "accord",
+   "citation": "Mettre en œuvre un plan d’action pour analyser, prévenir et lutter contre l’islamophobie, l’antisémitisme et toutes les formes de racisme",
+   "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4"
+  },
+  "roussel": {
+   "avis": "nuance",
+   "citation": "Ils combattent toutes les discriminations et refusent toute forme d’essentialisation",
+   "url": "https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf"
+  },
+  "villepin": {
+   "avis": "accord",
+   "citation": "Donner au Défenseur des droits un pouvoir de sanction financière contre les auteurs de discriminations à l’emploi",
+   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
+  }
+ },
+ "antisemitisme": {
+  "glucksmann": {
+   "avis": "nuance",
+   "citation": "Rendre obligatoire la formation de tous les élus du parlement sur l’antisémitisme et toutes les formes de racisme",
+   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+  },
+  "villepin": {
+   "avis": "nuance",
+   "citation": "Convoquer une commission des sages sur le modèle de la commission Stasi consacrée à la lutte contre l’antisémitisme",
+   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
+  }
+ },
+ "consentement": {
+  "glucksmann": {
+   "avis": "accord",
+   "citation": "Inscrire dans la loi que tout acte de pénétration sexuelle non consenti constitue un viol",
+   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+  }
+ },
+ "aesh": {
+  "attal": {
+   "avis": "nuance",
+   "citation": "créer un véritable corps professionnel pour les AESH",
+   "url": "https://attalpresident.fr/programme/mesures/corps-professionnel-aesh",
+   "note": "Ne précise pas s'il s'agit de fonctionnaires."
+  },
+  "branco": {
+   "avis": "accord",
+   "citation": "création d’un concours pour les titularisations",
+   "url": "https://ruches.org/le-projet"
   },
   "dupont-aignan": {
    "avis": "nuance",
-   "citation": "une réduction des crédits de l’audiovisuel public",
-   "url": "https://www.debout-la-france.fr/projet/culture-patrimoine/",
-   "note": "Retire 500 millions d’euros, sans privatiser."
+   "citation": "Offrir aux AESH qui le souhaitent la possibilité d’exercer à temps plein",
+   "url": "https://www.debout-la-france.fr/projet/handicap/"
+  },
+  "lassalle": {
+   "avis": "nuance",
+   "citation": "Former et revaloriser les accompagnants d’élèves en situation de handicap",
+   "url": "https://resistons-france.fr/"
+  },
+  "melenchon": {
+   "avis": "accord",
+   "citation": "Créer un corps de fonctionnaires pour les personnels d’accompagnement des élèves en situation de handicap",
+   "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"
+  },
+  "philippe": {
+   "avis": "nuance",
+   "citation": "reconnaître le métier d’accompagnant d’élèves en situation de handicap",
+   "url": "https://www.edouardphilippe.fr/programme/ecole"
+  },
+  "polony": {
+   "avis": "accord",
+   "citation": "Des AESH fonctionnaires",
+   "url": "https://www.npolony.fr/projet"
+  },
+  "retailleau": {
+   "avis": "nuance",
+   "citation": "Nous leur donnerons un employeur unique, l’État, sur la totalité du temps de l’enfant",
+   "url": "https://republicains.fr/wp-content/uploads/2026/09/LR_Ecole_vF.pdf"
+  }
+ },
+ "immigration": {
+  "arthaud": {
+   "avis": "desaccord",
+   "citation": "Régularisation de tous les sans-papiers, liberté de circulation et d'installation pour chaque être humain",
+   "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
+  },
+  "attal": {
+   "avis": "accord",
+   "citation": "Durcir les règles du regroupement familial",
+   "url": "https://attalpresident.fr/programme/mesures/durcir-regroupement-familial"
+  },
+  "becht": {
+   "avis": "accord",
+   "citation": "Les titres de vie familiale seront encadrés, le regroupement familial limité hors Union européenne",
+   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf"
+  },
+  "branco": {
+   "avis": "nuance",
+   "citation": "Conditionnalisation du regroupement familial",
+   "url": "https://ruches.org/le-projet"
+  },
+  "dupont-aignan": {
+   "avis": "accord",
+   "citation": "la fin des aides sociales non contributives aux étrangers",
+   "url": "https://www.debout-la-france.fr/projet/immigration-et-assimilation/"
   },
   "glucksmann": {
    "avis": "desaccord",
-   "citation": "Renforcer le service public de l’audiovisuel et l’indépendance des médias",
+   "citation": "Abroger la loi immigration de 2024",
    "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+  },
+  "kazib": {
+   "avis": "desaccord",
+   "citation": "Régularisation de tous les sans-papiers, liberté de circulation et d'installation",
+   "url": "https://anasse2027.fr/programme"
+  },
+  "labib": {
+   "avis": "desaccord",
+   "citation": "liberté de circulation et d'installation, régularisation de tous les sans-papiers",
+   "url": "https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026"
   },
   "le-pen": {
    "avis": "accord",
-   "citation": "Privatiser l’audiovisuel public",
+   "citation": "conditionner à 5 années de travail en France l'accès aux prestations sociales",
+   "url": "https://rassemblementnational.fr/documents/202406-programme.pdf"
+  },
+  "lisnard": {
+   "avis": "accord",
+   "citation": "Diviser par huit la délivrance de titres de séjour",
+   "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+  },
+  "melenchon": {
+   "avis": "desaccord",
+   "citation": "Régulariser les travailleurs, étudiants, parents d'enfants scolarisés sans papiers",
+   "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3"
+  },
+  "philippe": {
+   "avis": "accord",
+   "citation": "Un moratoire sur le regroupement familial",
+   "url": "https://www.edouardphilippe.fr/programme/immigration"
+  },
+  "philippot": {
+   "avis": "accord",
+   "citation": "inverser les flux migratoires",
+   "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
+  },
+  "polony": {
+   "avis": "accord",
+   "citation": "conditionnement du regroupement familial à cinq années de résidence et à des revenus professionnels équivalents à 2 SMIC bruts",
+   "url": "https://www.npolony.fr/projet/mesures"
+  },
+  "roussel": {
+   "avis": "desaccord",
+   "citation": "la régularisation des travailleuses et travailleurs sans papiers",
+   "url": "https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf"
+  },
+  "villepin": {
+   "avis": "nuance",
+   "citation": "des objectifs annuels glissants par catégorie (travail, regroupement familial, étudiants)",
+   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
+  },
+  "zemmour": {
+   "avis": "accord",
+   "citation": "Réserver les aides sociales non-contributives, les allocations familiales",
+   "url": "https://assets.ericzemmour.fr/ressources/tracts/avenir-est-a-nous.pdf"
+  }
+ },
+ "centres-retour": {
+  "becht": {
+   "avis": "nuance",
+   "citation": "Toute demande devra d'abord être déposée dans un centre à l'étranger",
+   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf",
+   "note": "Concerne les demandes d'asile, pas les expulsions."
+  },
+  "glucksmann": {
+   "avis": "desaccord",
+   "citation": "refuser l'externalisation de nos politiques migratoires et d'asile",
+   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+  },
+  "philippe": {
+   "avis": "accord",
+   "citation": "L'utilisation de « centres de retour » à l'étranger",
+   "url": "https://www.edouardphilippe.fr/programme/immigration"
+  },
+  "polony": {
+   "avis": "nuance",
+   "citation": "l'externalisation des demandes d'asile",
+   "url": "https://www.npolony.fr/projet/mesures",
+   "note": "Concerne les demandes d'asile, pas les expulsions."
+  }
+ },
+ "justice-mineurs": {
+  "attal": {
+   "avis": "accord",
+   "citation": "Mettre fin au caractère automatique de l'excuse de minorité",
+   "url": "https://attalpresident.fr/programme/mesures/excuse-de-minorite-attenuee",
+   "note": "L'excuse de minorité est la règle qui réduit la peine d'un mineur."
+  },
+  "becht": {
+   "avis": "nuance",
+   "citation": "écoles de la dernière chance pour les mineurs les plus difficiles",
+   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf"
+  },
+  "dupont-aignan": {
+   "avis": "accord",
+   "citation": "Baisser la majorité pénale à 16 ans",
+   "url": "https://www.debout-la-france.fr/projet/justice/"
+  },
+  "le-pen": {
+   "avis": "accord",
+   "citation": "abaissement de la majorité pénale à 16 ans",
+   "url": "https://rassemblementnational.fr/documents/202406-programme.pdf"
+  },
+  "lisnard": {
+   "avis": "accord",
+   "citation": "abaisser la majorité pénale à 16 ans",
+   "url": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+  },
+  "melenchon": {
+   "avis": "desaccord",
+   "citation": "Revenir sur toutes les mesures qui alignent la justice des mineurs sur celle des adultes",
+   "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"
+  },
+  "philippe": {
+   "avis": "nuance",
+   "citation": "lever l'excuse de minorité pour les faits liés au narcotrafic",
+   "url": "https://www.edouardphilippe.fr/programme/justice"
+  },
+  "philippot": {
+   "avis": "accord",
+   "citation": "Il faut également en finir avec l'excuse automatique de minorité",
+   "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
+  }
+ },
+ "accord-algerie": {
+  "lisnard": {
+   "avis": "accord",
+   "citation": "Revenir sur l'accord franco-algérien de 1968",
+   "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+  },
+  "philippe": {
+   "avis": "accord",
+   "citation": "La dénonciation de l'accord franco-algérien de 1968",
+   "url": "https://www.edouardphilippe.fr/programme/immigration"
+  }
+ },
+ "police-armes": {
+  "becht": {
+   "avis": "nuance",
+   "citation": "Nous protégerons enfin les policiers agissant en légitime défense",
+   "url": "https://becht2027.fr/projet-france/les-5-refondations/refondation-securite/"
+  },
+  "dupont-aignan": {
+   "avis": "accord",
+   "citation": "Instaurer une présomption de légitime défense pour permettre aux policiers de se défendre contre des agresseurs",
+   "url": "https://www.debout-la-france.fr/projet/securite/"
+  },
+  "le-pen": {
+   "avis": "accord",
+   "citation": "Instituer une présomption de légitime défense pour les forces de l’ordre",
    "url": "https://rassemblementnational.fr/documents/202406-programme.pdf"
   },
   "melenchon": {
    "avis": "desaccord",
-   "citation": "Garantir l’indépendance, le pluralisme et le financement de l’audiovisuel public",
-   "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1"
-  },
-  "villepin": {
-   "avis": "desaccord",
-   "citation": "Allouer une fraction constante de 4 % de l’impôt sur le revenu au financement de l’audiovisuel public",
-   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
-  },
-  "zemmour": {
-   "avis": "accord",
-   "citation": "Privatiser l’audiovisuel public : vous n’avez pas à financer la propagande contre vous",
-   "url": "https://assets.ericzemmour.fr/ressources/tracts/avenir-est-a-nous.pdf"
-  }
- },
- "culture-europe": {
-  "glucksmann": {
-   "avis": "accord",
-   "citation": "doubler le budget d’Europe Créative",
-   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
-  },
-  "villepin": {
-   "avis": "nuance",
-   "citation": "une Europe de la culture construite autour d’un statut européen de l’artiste",
-   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
-   "note": "Ne parle pas du budget."
-  }
- },
- "artistes": {
-  "asselineau": {
-   "avis": "nuance",
-   "citation": "Nous revaloriserons l’indemnisation des intermittents du spectacle",
-   "url": "https://www.upr.fr/notre-programme/programme-2022",
-   "note": "Mesure française. Programme de 2022."
-  },
-  "branco": {
-   "avis": "nuance",
-   "citation": "Fonte de l’intermittence au sein d’une réforme générale de l’intérim",
-   "url": "https://ruches.org/le-projet",
-   "note": "Mesure française."
-  },
-  "dupont-aignan": {
-   "avis": "nuance",
-   "citation": "Maintien et clarification du régime des intermittents",
-   "url": "https://www.debout-la-france.fr/projet/culture-patrimoine/",
-   "note": "Mesure française."
-  },
-  "glucksmann": {
-   "avis": "accord",
-   "citation": "créer un statut européen protecteur pour les actifs culturels",
-   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
-  },
-  "lassalle": {
-   "avis": "nuance",
-   "citation": "Revaloriser le statut et le salaire des intermittents du spectacle",
-   "url": "https://resistons-france.fr/wp-content/uploads/2022/03/Programme-A4-V5-25_02_22.pdf",
-   "note": "Mesure française. Programme de 2022."
-  },
-  "melenchon": {
-   "avis": "nuance",
-   "citation": "Améliorer le régime des intermittents du spectacle",
-   "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre3",
-   "note": "Mesure française."
-  },
-  "roussel": {
-   "avis": "nuance",
-   "citation": "aux artistes, autrices et auteurs une continuité de revenus quelle que soit leur discipline",
-   "url": "https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf",
-   "note": "Mesure française."
-  },
-  "villepin": {
-   "avis": "accord",
-   "citation": "une Europe de la culture construite autour d’un statut européen de l’artiste",
-   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
-  }
- },
- "raves": {
-  "becht": {
-   "avis": "accord",
-   "citation": "de ceux des organisateurs de rave-parties sauvages",
-   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf",
-   "note": "Prévoit de confisquer leurs véhicules, sans parler de prison."
+   "citation": "refuser la loi dite « permis de tuer XXL » instaurant une présomption de légitime défense pour les policiers",
+   "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
   }
  },
  "nucleaire": {
@@ -822,170 +1175,104 @@
    "note": "Mesure nationale, sans mention de l'obligation européenne."
   }
  },
- "immigration": {
-  "arthaud": {
+ "loup": {
+  "lassalle": {
+   "avis": "accord",
+   "citation": "la cohabitation entre les bergers et leurs troupeaux est incompatible avec la présence de prédateurs tels que les ours, les loups et les lynx",
+   "url": "https://resistons-france.fr/"
+  },
+  "markovic": {
    "avis": "desaccord",
-   "citation": "Régularisation de tous les sans-papiers, liberté de circulation et d'installation pour chaque être humain",
-   "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
-  },
-  "attal": {
-   "avis": "accord",
-   "citation": "Durcir les règles du regroupement familial",
-   "url": "https://attalpresident.fr/programme/mesures/durcir-regroupement-familial"
-  },
-  "becht": {
-   "avis": "accord",
-   "citation": "Les titres de vie familiale seront encadrés, le regroupement familial limité hors Union européenne",
-   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf"
-  },
-  "branco": {
-   "avis": "nuance",
-   "citation": "Conditionnalisation du regroupement familial",
-   "url": "https://ruches.org/le-projet"
-  },
-  "dupont-aignan": {
-   "avis": "accord",
-   "citation": "la fin des aides sociales non contributives aux étrangers",
-   "url": "https://www.debout-la-france.fr/projet/immigration-et-assimilation/"
-  },
+   "citation": "Conserver le statut d’« espèce strictement protégée » pour le loup au sein de l’Union européenne",
+   "url": "https://parti-animaliste.fr/wp-content/uploads/2024/05/programme-europeennes-2024.pdf",
+   "note": "Programme des élections européennes de 2024."
+  }
+ },
+ "especes-protegees": {
   "glucksmann": {
-   "avis": "desaccord",
-   "citation": "Abroger la loi immigration de 2024",
+   "avis": "nuance",
+   "citation": "Instaurer un moratoire sur la chasse des espèces menacées",
    "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
   },
-  "kazib": {
-   "avis": "desaccord",
-   "citation": "Régularisation de tous les sans-papiers, liberté de circulation et d'installation",
-   "url": "https://anasse2027.fr/programme"
-  },
-  "labib": {
-   "avis": "desaccord",
-   "citation": "liberté de circulation et d'installation, régularisation de tous les sans-papiers",
-   "url": "https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026"
-  },
-  "le-pen": {
-   "avis": "accord",
-   "citation": "conditionner à 5 années de travail en France l'accès aux prestations sociales",
-   "url": "https://rassemblementnational.fr/documents/202406-programme.pdf"
-  },
-  "lisnard": {
-   "avis": "accord",
-   "citation": "Diviser par huit la délivrance de titres de séjour",
-   "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
-  },
-  "melenchon": {
-   "avis": "desaccord",
-   "citation": "Régulariser les travailleurs, étudiants, parents d'enfants scolarisés sans papiers",
-   "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3"
-  },
-  "philippe": {
-   "avis": "accord",
-   "citation": "Un moratoire sur le regroupement familial",
-   "url": "https://www.edouardphilippe.fr/programme/immigration"
-  },
   "philippot": {
-   "avis": "accord",
-   "citation": "inverser les flux migratoires",
-   "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
-  },
-  "polony": {
-   "avis": "accord",
-   "citation": "conditionnement du regroupement familial à cinq années de résidence et à des revenus professionnels équivalents à 2 SMIC bruts",
-   "url": "https://www.npolony.fr/projet/mesures"
-  },
-  "roussel": {
    "avis": "desaccord",
-   "citation": "la régularisation des travailleuses et travailleurs sans papiers",
-   "url": "https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf"
+   "citation": "Il est temps de sanctuariser les espaces naturels, de replanter les haies bocagères, de renforcer les réserves écologiques et d’interdire les pratiques destructrices",
+   "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
   },
   "villepin": {
    "avis": "nuance",
-   "citation": "des objectifs annuels glissants par catégorie (travail, regroupement familial, étudiants)",
-   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html"
-  },
-  "zemmour": {
-   "avis": "accord",
-   "citation": "Réserver les aides sociales non-contributives, les allocations familiales",
-   "url": "https://assets.ericzemmour.fr/ressources/tracts/avenir-est-a-nous.pdf"
+   "citation": "Déployer des espaces sanctuaires de la biodiversité",
+   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
   }
  },
- "centres-retour": {
-  "becht": {
-   "avis": "nuance",
-   "citation": "Toute demande devra d'abord être déposée dans un centre à l'étranger",
-   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf",
-   "note": "Concerne les demandes d'asile, pas les expulsions."
+ "fonds-marins": {
+  "dupont-aignan": {
+   "avis": "desaccord",
+   "citation": "Autoriser une extraction « décomplexée » des terres rares et matières premières sur nos territoires, et dans nos fonds marins",
+   "url": "https://www.debout-la-france.fr/projet/intelligence-artificielle/"
   },
   "glucksmann": {
-   "avis": "desaccord",
-   "citation": "refuser l'externalisation de nos politiques migratoires et d'asile",
+   "avis": "accord",
+   "citation": "pousser un moratoire sur l’exploitation des grands fonds",
    "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
   },
-  "philippe": {
+  "melenchon": {
    "avis": "accord",
-   "citation": "L'utilisation de « centres de retour » à l'étranger",
-   "url": "https://www.edouardphilippe.fr/programme/immigration"
+   "citation": "moratoire sur l’exploitation minière des grands fonds marins",
+   "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre1"
   },
   "polony": {
    "avis": "nuance",
-   "citation": "l'externalisation des demandes d'asile",
-   "url": "https://www.npolony.fr/projet/mesures",
-   "note": "Concerne les demandes d'asile, pas les expulsions."
+   "citation": "Inventaire scientifique public des ressources ultramarines : minerais, pêche, biodiversité, fonds marins",
+   "url": "https://www.npolony.fr/projet/outre-mer"
   }
  },
- "justice-mineurs": {
-  "attal": {
-   "avis": "accord",
-   "citation": "Mettre fin au caractère automatique de l'excuse de minorité",
-   "url": "https://attalpresident.fr/programme/mesures/excuse-de-minorite-attenuee",
-   "note": "L'excuse de minorité est la règle qui réduit la peine d'un mineur."
+ "sols": {
+  "asselineau": {
+   "avis": "desaccord",
+   "citation": "Nous lutterons enfin contre l’étalement urbain qui participe à l’artificialisation des sols",
+   "url": "https://www.upr.fr/notre-programme/programme-2022",
+   "note": "Programme de 2022."
   },
   "becht": {
    "avis": "nuance",
-   "citation": "écoles de la dernière chance pour les mineurs les plus difficiles",
-   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf"
+   "citation": "là où il faudra installer de nouvelles activités, nous saurons déroger à la règle du zéro artificialisation nette",
+   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-4-d23eb5f5d21db80b.pdf"
   },
-  "dupont-aignan": {
-   "avis": "accord",
-   "citation": "Baisser la majorité pénale à 16 ans",
-   "url": "https://www.debout-la-france.fr/projet/justice/"
-  },
-  "le-pen": {
-   "avis": "accord",
-   "citation": "abaissement de la majorité pénale à 16 ans",
-   "url": "https://rassemblementnational.fr/documents/202406-programme.pdf"
+  "glucksmann": {
+   "avis": "desaccord",
+   "citation": "Défendre résolument les objectifs du Zéro Artificialisation Nette des sols",
+   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
   },
   "lisnard": {
-   "avis": "accord",
-   "citation": "abaisser la majorité pénale à 16 ans",
-   "url": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+   "avis": "nuance",
+   "citation": "Décentraliser l’objectif ZAN aux EPCI",
+   "url": "https://www.unenouvelleenergie.fr/api/media/file/Nouvelle_energie_Livre_noir_pages_20_24_inversees.pdf"
+  },
+  "markovic": {
+   "avis": "desaccord",
+   "citation": "Lutter contre l’étalement urbain et l’artificialisation des sols",
+   "url": "https://parti-animaliste.fr/programme"
   },
   "melenchon": {
    "avis": "desaccord",
-   "citation": "Revenir sur toutes les mesures qui alignent la justice des mineurs sur celle des adultes",
-   "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2"
+   "citation": "mettre en œuvre le « zéro artificialisation nette » (ZAN) des sols dans l’Hexagone",
+   "url": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3"
   },
-  "philippe": {
-   "avis": "nuance",
-   "citation": "lever l'excuse de minorité pour les faits liés au narcotrafic",
-   "url": "https://www.edouardphilippe.fr/programme/justice"
+  "retailleau": {
+   "avis": "accord",
+   "citation": "Nous supprimerons le ZAN.",
+   "url": "https://republicains.fr/wp-content/uploads/2026/05/LR_Logement.pdf"
   },
-  "philippot": {
-   "avis": "accord",
-   "citation": "Il faut également en finir avec l'excuse automatique de minorité",
-   "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
-  }
- },
- "accord-algerie": {
-  "lisnard": {
-   "avis": "accord",
-   "citation": "Revenir sur l'accord franco-algérien de 1968",
-   "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+  "roussel": {
+   "avis": "desaccord",
+   "citation": "les communistes combattent l’artificialisation des sols",
+   "url": "https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf"
   },
-  "philippe": {
-   "avis": "accord",
-   "citation": "La dénonciation de l'accord franco-algérien de 1968",
-   "url": "https://www.edouardphilippe.fr/programme/immigration"
+  "villepin": {
+   "avis": "desaccord",
+   "citation": "Assurer la mise en œuvre effective et solidaire de l’objectif « zéro artificialisation nette »",
+   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
   }
  },
  "pret-ukraine": {
@@ -1133,6 +1420,136 @@
    "avis": "nuance",
    "citation": "une renégociation des accords de Schengen",
    "url": "https://www.npolony.fr/projet/mesures"
+  }
+ },
+ "gaza": {
+  "dupont-aignan": {
+   "avis": "nuance",
+   "citation": "en œuvrant à un accord de paix durable entre Israël et les Palestiniens",
+   "url": "https://www.debout-la-france.fr/projet/affaires-etrangeres/"
+  },
+  "glucksmann": {
+   "avis": "nuance",
+   "citation": "reconnaître enfin un Etat Palestinien aux côtés d’Israël",
+   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
+   "note": "Ne parle pas de l'accord commercial."
+  },
+  "melenchon": {
+   "avis": "accord",
+   "citation": "La suspension de l’accord d’association UE-Israël",
+   "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
+  },
+  "villepin": {
+   "avis": "nuance",
+   "citation": "en conditionnant le maintien des clauses de l’Accord d’Association UE-Israël aux avancées concrètes",
+   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html"
+  }
+ },
+ "audiovisuel-public": {
+  "becht": {
+   "avis": "desaccord",
+   "citation": "renforcerons l’audiovisuel public pour alimenter une grande plateforme francophone",
+   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-9-30da48dec2db74af.pdf"
+  },
+  "dupont-aignan": {
+   "avis": "nuance",
+   "citation": "une réduction des crédits de l’audiovisuel public",
+   "url": "https://www.debout-la-france.fr/projet/culture-patrimoine/",
+   "note": "Retire 500 millions d’euros, sans privatiser."
+  },
+  "glucksmann": {
+   "avis": "desaccord",
+   "citation": "Renforcer le service public de l’audiovisuel et l’indépendance des médias",
+   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+  },
+  "le-pen": {
+   "avis": "accord",
+   "citation": "Privatiser l’audiovisuel public",
+   "url": "https://rassemblementnational.fr/documents/202406-programme.pdf"
+  },
+  "melenchon": {
+   "avis": "desaccord",
+   "citation": "Garantir l’indépendance, le pluralisme et le financement de l’audiovisuel public",
+   "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1"
+  },
+  "villepin": {
+   "avis": "desaccord",
+   "citation": "Allouer une fraction constante de 4 % de l’impôt sur le revenu au financement de l’audiovisuel public",
+   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
+  },
+  "zemmour": {
+   "avis": "accord",
+   "citation": "Privatiser l’audiovisuel public : vous n’avez pas à financer la propagande contre vous",
+   "url": "https://assets.ericzemmour.fr/ressources/tracts/avenir-est-a-nous.pdf"
+  }
+ },
+ "culture-europe": {
+  "glucksmann": {
+   "avis": "accord",
+   "citation": "doubler le budget d’Europe Créative",
+   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+  },
+  "villepin": {
+   "avis": "nuance",
+   "citation": "une Europe de la culture construite autour d’un statut européen de l’artiste",
+   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+   "note": "Ne parle pas du budget."
+  }
+ },
+ "artistes": {
+  "asselineau": {
+   "avis": "nuance",
+   "citation": "Nous revaloriserons l’indemnisation des intermittents du spectacle",
+   "url": "https://www.upr.fr/notre-programme/programme-2022",
+   "note": "Mesure française. Programme de 2022."
+  },
+  "branco": {
+   "avis": "nuance",
+   "citation": "Fonte de l’intermittence au sein d’une réforme générale de l’intérim",
+   "url": "https://ruches.org/le-projet",
+   "note": "Mesure française."
+  },
+  "dupont-aignan": {
+   "avis": "nuance",
+   "citation": "Maintien et clarification du régime des intermittents",
+   "url": "https://www.debout-la-france.fr/projet/culture-patrimoine/",
+   "note": "Mesure française."
+  },
+  "glucksmann": {
+   "avis": "accord",
+   "citation": "créer un statut européen protecteur pour les actifs culturels",
+   "url": "https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf"
+  },
+  "lassalle": {
+   "avis": "nuance",
+   "citation": "Revaloriser le statut et le salaire des intermittents du spectacle",
+   "url": "https://resistons-france.fr/wp-content/uploads/2022/03/Programme-A4-V5-25_02_22.pdf",
+   "note": "Mesure française. Programme de 2022."
+  },
+  "melenchon": {
+   "avis": "nuance",
+   "citation": "Améliorer le régime des intermittents du spectacle",
+   "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre3",
+   "note": "Mesure française."
+  },
+  "roussel": {
+   "avis": "nuance",
+   "citation": "aux artistes, autrices et auteurs une continuité de revenus quelle que soit leur discipline",
+   "url": "https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf",
+   "note": "Mesure française."
+  },
+  "villepin": {
+   "avis": "accord",
+   "citation": "une Europe de la culture construite autour d’un statut européen de l’artiste",
+   "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
+  }
+ },
+ "raves": {
+  "becht": {
+   "avis": "accord",
+   "citation": "de ceux des organisateurs de rave-parties sauvages",
+   "url": "https://becht2027.fr/wp-content/uploads/livre/olivier-becht-projet-france-partie-7-a99af3a0434069da.pdf",
+   "note": "Prévoit de confisquer leurs véhicules, sans parler de prison."
   }
  },
  "report-ia": {

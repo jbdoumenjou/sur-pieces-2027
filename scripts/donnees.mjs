@@ -34,9 +34,15 @@ export const entites = [
 export const sansVotes = candidats.filter((c) => !c.formation && !c.ids).map(nomComplet);
 
 export const axes = lire('axes');
-/** Positions d'un candidat sur chaque question : le vote de son parti ou le sien, sinon son programme. */
+/** Votes d'un candidat : le sien quand il est connu, sinon celui de son groupe. */
+function votesCandidat(c) {
+  const groupe = entites.find((x) => x.candidats.some((y) => y.id === c.id))?.positions ?? {};
+  return Object.fromEntries(questions.map((q) => [q.id, positionPersonne(votes[q.scrutin].personnes[c.id], q.sens) ?? groupe[q.id]]));
+}
+
+/** Positions d'un candidat sur chaque question : un vote, sinon son programme. */
 export function positionsCandidat(c) {
-  const votees = entites.find((x) => x.candidats.some((y) => y.id === c.id))?.positions ?? {};
+  const votees = votesCandidat(c);
   const valeurs = {};
   const origine = {};
   for (const q of questions) {
@@ -51,8 +57,7 @@ export const revirements = lire('revirements');
 /** Compare programmes et votes sur les mêmes questions. Seuil : 0,25, comme la zone « partagé » des axes. */
 export function programmesEtVotes() {
   const bilan = { total: 0, opposes: [], partages: [] };
-  for (const c of candidats) for (const q of questions) {
-    const vote = entites.find((x) => x.candidats.some((y) => y.id === c.id))?.positions[q.id];
+  for (const c of candidats) for (const [q, vote] of questions.map((x) => [x, votesCandidat(c)[x.id]])) {
     const avis = { accord: 1, desaccord: -1 }[programmes[q.id]?.[c.id]?.avis];
     if (typeof vote !== 'number' || !avis) continue;
     bilan.total++;

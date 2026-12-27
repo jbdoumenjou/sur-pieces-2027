@@ -176,6 +176,64 @@
   "titre": "la proposition de résolution relative au dérapage du coût pour l’État de la couverture santé des étrangers en situation irrégulière et des demandeurs d’asile provenant de pays d’origine sûrs et au nombre d’étrangers en situation irrégulière (art. 34-1 de la Constitution).",
   "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1780"
  },
+ "an-16-3101": {
+  "adopte": false,
+  "chambre": "Assemblée nationale",
+  "date": "2023-11-30",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 37,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 15
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 107,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 12
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 17,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 74
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 6,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 47
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 12
+   }
+  },
+  "personnes": {
+   "batho": "pour",
+   "le-pen": "pour"
+  },
+  "titre": "l'ensemble de la proposition de loi visant à lutter contre l'inflation par l'encadrement des marges des industries agroalimentaires, du raffinage et de la grande distribution et établissant un prix d'achat plancher des matières premières agricoles (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3101"
+ },
  "an-16-3213": {
   "adopte": true,
   "chambre": "Assemblée nationale",
@@ -235,6 +293,63 @@
   },
   "titre": "l'ensemble du projet de loi pour contrôler l'immigration, améliorer l'intégration (texte de la commission mixte paritaire).",
   "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3213"
+ },
+ "an-16-840": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2023-01-17",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 25
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 17
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 78
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 16
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 43
+   },
+   "LR": {
+    "abstention": 27,
+    "contre": 6,
+    "pour": 12
+   },
+   "RN": {
+    "abstention": 1,
+    "contre": 50,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 12
+   }
+  },
+  "personnes": {
+   "batho": "pour"
+  },
+  "titre": "la proposition de résolution invitant le Gouvernement à défendre un moratoire sur l'exploitation minière des fonds marins.",
+  "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/840"
  },
  "an-17-10062": {
   "adopte": true,
@@ -486,6 +601,71 @@
   "titre": "la proposition de résolution visant à abroger la loi n° 2023-270 du 14 avril 2023 de financement rectificative de la sécurité sociale pour 2023 dite réforme des retraites.",
   "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2257"
  },
+ "an-17-2880": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2025-07-02",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 23
+   },
+   "ECO": {
+    "abstention": 7,
+    "contre": 11,
+    "pour": 4
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 79
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 12,
+    "pour": 3
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 29
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 65,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 40
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 117
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 35
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 14
+   }
+  },
+  "personnes": {
+   "attal": "pour",
+   "batho": "pour",
+   "becht": "pour",
+   "le-pen": "pour"
+  },
+  "titre": "l'ensemble de la proposition de loi relative à la lutte contre l'antisémitisme dans l'enseignement supérieur (texte de la commission mixte paritaire).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2880"
+ },
  "an-17-2957": {
   "adopte": true,
   "chambre": "Assemblée nationale",
@@ -551,6 +731,68 @@
   "titre": "l'ensemble de la proposition de loi visant à lever les contraintes à l'exercice du métier d'agriculteur (texte de la commission mixte paritaire).",
   "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2957"
  },
+ "an-17-3061": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2025-10-23",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 12
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 21
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 40
+   },
+   "GDR": {
+    "abstention": 2,
+    "contre": 0,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 16
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 29
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 8
+   },
+   "RN": {
+    "abstention": 3,
+    "contre": 27,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 22
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 4,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "attal": "pour"
+  },
+  "titre": "l'ensemble de la proposition de loi modifiant la définition pénale du viol et des agressions sexuelles (texte de la commission mixte paritaire).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3061"
+ },
  "an-17-3260": {
   "adopte": true,
   "chambre": "Assemblée nationale",
@@ -612,6 +854,71 @@
   },
   "titre": "la proposition de résolution visant à dénoncer les accords franco-algériens du 27 décembre 1968 (article 34-1 de la Constitution).",
   "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3260"
+ },
+ "an-17-3685": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2025-11-12",
+  "formations": {
+   "DEM": {
+    "abstention": 3,
+    "contre": 23,
+    "pour": 1
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 31
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 47,
+    "pour": 2
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 9
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 24,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 46
+   },
+   "LR": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 32
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 104
+   },
+   "SOC": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 61
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 14
+   }
+  },
+  "personnes": {
+   "attal": "contre",
+   "batho": "pour",
+   "becht": "pour",
+   "le-pen": "pour"
+  },
+  "titre": "l'amendement de suppression n° 706 de Mme Runel et les amendements identiques suivants à l'article 44 (examen prioritaire) du projet de loi de financement de la sécurité sociale pour 2026 (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3685"
  },
  "an-17-4438": {
   "adopte": true,
@@ -793,6 +1100,68 @@
   "titre": "l'ensemble de la proposition de loi visant à renforcer la pénalisation de l’organisation de rave-parties (première lecture).",
   "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6124"
  },
+ "an-17-6765": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2026-05-20",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 11
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 13
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 15,
+    "pour": 6
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 10,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 25
+   },
+   "LR": {
+    "abstention": 3,
+    "contre": 2,
+    "pour": 8
+   },
+   "RN": {
+    "abstention": 1,
+    "contre": 41,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 17
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 6,
+    "pour": 0
+   }
+  },
+  "personnes": {
+   "batho": "pour"
+  },
+  "titre": "l'amendement n° 798 de M. Biteau et les amendements identiques suivants à l'article premier du projet de loi d'urgence pour la protection et la souveraineté agricoles (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/6765"
+ },
  "an-17-7231": {
   "adopte": false,
   "chambre": "Assemblée nationale",
@@ -852,6 +1221,69 @@
   "personnes": {},
   "titre": "l'amendement n° 1 de M. Breton de suppression de l'article 7 de la proposition de loi visant à protéger les enfants et à lutter contre les violences en milieu scolaire (première lecture).",
   "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7231"
+ },
+ "an-17-7260": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2026-06-02",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 33
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 14,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 87
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 17,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 30
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 63,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 44
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 115
+   },
+   "SOC": {
+    "abstention": 37,
+    "contre": 18,
+    "pour": 1
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 14
+   }
+  },
+  "personnes": {
+   "attal": "pour",
+   "becht": "pour"
+  },
+  "titre": "l'ensemble du projet de loi portant transposition de l'avenant n° 3 du 25 février 2026 au protocole d'accord du 10 novembre 2023 relatif à l'assurance chômage (deuxième lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7260"
  },
  "an-17-7454": {
   "adopte": true,
@@ -982,6 +1414,69 @@
   },
   "titre": "l'ensemble du projet de loi actualisant la programmation militaire pour les années 2024 à 2030 et portant diverses dispositions intéressant la défense (texte de la commission mixte paritaire).",
   "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7905"
+ },
+ "an-17-7987": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2026-07-07",
+  "formations": {
+   "DEM": {
+    "abstention": 5,
+    "contre": 1,
+    "pour": 28
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 29,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 12,
+    "pour": 55
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 17,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 31
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 69,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 48
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 122
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 62,
+    "pour": 0
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 14
+   }
+  },
+  "personnes": {
+   "attal": "pour",
+   "le-pen": "pour"
+  },
+  "titre": "l'ensemble de la proposition de loi visant à reconnaître une présomption de légitime défense pour les forces de l'ordre, dans l'exercice de leurs fonctions (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7987"
  },
  "an-17-8280": {
   "adopte": true,
@@ -1417,6 +1912,66 @@
   "titre": "l'amendement n° 34 de Mme Runel et les amendements identiques suivants de suppression de l'article 2 du projet de loi de financement de la sécurité sociale pour 2027 (première lecture).",
   "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8898"
  },
+ "an-17-8942": {
+  "adopte": false,
+  "chambre": "Assemblée nationale",
+  "date": "2026-10-21",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 3,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 9
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 11,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 7,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 16
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 4,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 37,
+    "pour": 1
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 13
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 6,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "l'amendement n° 1592 de Mme Sandrine Rousseau après l'article 5 du projet de loi de financement de la sécurité sociale pour 2027 (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8942"
+ },
  "an-17-8955": {
   "adopte": false,
   "chambre": "Assemblée nationale",
@@ -1476,6 +2031,66 @@
   "personnes": {},
   "titre": "l'amendement n° 1841 de Mme Chikirou après l'article 5 du projet de loi de financement de la sécurité sociale pour 2027 (première lecture).",
   "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8955"
+ },
+ "an-17-9203": {
+  "adopte": true,
+  "chambre": "Assemblée nationale",
+  "date": "2026-10-29",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 7,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 34
+   },
+   "EPR": {
+    "abstention": 23,
+    "contre": 6,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 12
+   },
+   "HOR": {
+    "abstention": 8,
+    "contre": 2,
+    "pour": 0
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 68
+   },
+   "LR": {
+    "abstention": 3,
+    "contre": 0,
+    "pour": 7
+   },
+   "RN": {
+    "abstention": 79,
+    "contre": 1,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 41
+   },
+   "UDR": {
+    "abstention": 10,
+    "contre": 0,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "l'ensemble de la proposition de loi créant un corps de fonctionnaires de catégorie B pour les accompagnants d’élèves en situation de handicap (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9203"
  },
  "an-17-9811": {
   "adopte": false,
@@ -1657,6 +2272,66 @@
   "titre": "l'amendement n° 101 de M. Odoul à l'article premier du projet de loi visant la relance et la décentralisation du logement (première lecture).",
   "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9936"
  },
+ "an-17-9951": {
+  "adopte": false,
+  "chambre": "Assemblée nationale",
+  "date": "2026-11-17",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 9,
+    "pour": 0
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 15,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 25,
+    "pour": 0
+   },
+   "GDR": {
+    "abstention": 0,
+    "contre": 2,
+    "pour": 0
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 9,
+    "pour": 1
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 18,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 4,
+    "contre": 3,
+    "pour": 4
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 47
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 27,
+    "pour": 0
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 6
+   }
+  },
+  "personnes": {},
+  "titre": "l'amendement n° 22 de M. Falcon à l'article 2 du projet de loi visant la relance et la décentralisation du logement (première lecture).",
+  "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9951"
+ },
  "pe-147342": {
   "adopte": true,
   "chambre": "Parlement européen",
@@ -1713,6 +2388,58 @@
   },
   "titre": "Adequate minimum wages in the European Union",
   "url": "https://howtheyvote.eu/votes/147342"
+ },
+ "pe-149827": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2022-11-10",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 9
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 13
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "LR": {
+    "abstention": 3,
+    "contre": 3,
+    "pour": 1
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 13,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "Racial justice, non-discrimination and anti-racism in the EU",
+  "url": "https://howtheyvote.eu/votes/149827"
  },
  "pe-152544": {
   "adopte": true,
@@ -1828,6 +2555,63 @@
   "titre": "EU framework for the social and professional situation of artists and workers in the cultural and creative sectors",
   "url": "https://howtheyvote.eu/votes/160117"
  },
+ "pe-162511": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2023-12-14",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 8
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 10
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "LR": {
+    "abstention": 1,
+    "contre": 4,
+    "pour": 2
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 16,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "Jurisdiction, applicable law, recognition of decisions and acceptance of authentic instruments in matters of parenthood and creation of a European Certificate of Parenthood",
+  "url": "https://howtheyvote.eu/votes/162511"
+ },
  "pe-163076": {
   "adopte": true,
   "chambre": "Parlement européen",
@@ -1879,6 +2663,63 @@
   },
   "titre": "Implementation of the Creative Europe programme 2021-2027",
   "url": "https://howtheyvote.eu/votes/163076"
+ },
+ "pe-164215": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2024-02-08",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 7
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 11
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "LR": {
+    "abstention": 5,
+    "contre": 0,
+    "pour": 1
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 17,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   }
+  },
+  "personnes": {
+   "glucksmann": "pour"
+  },
+  "titre": "Implementation report on the EU LGBTIQ Equality Strategy 2020-2025",
+  "url": "https://howtheyvote.eu/votes/164215"
  },
  "pe-164499": {
   "adopte": true,
@@ -1993,6 +2834,128 @@
   },
   "titre": "Corporate sustainability due diligence",
   "url": "https://howtheyvote.eu/votes/168307"
+ },
+ "pe-176241": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2025-05-08",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 5,
+    "pour": 0
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 7,
+    "pour": 0
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   },
+   "RN": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 24
+   },
+   "SOC": {
+    "abstention": 1,
+    "contre": 4,
+    "pour": 3
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 1
+   }
+  },
+  "personnes": {
+   "glucksmann": "contre"
+  },
+  "titre": "The protection status of the wolf (Canis lupus)",
+  "url": "https://howtheyvote.eu/votes/176241"
+ },
+ "pe-179048": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2025-09-11",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 4
+   },
+   "ECO": {
+    "abstention": 1,
+    "contre": 0,
+    "pour": 3
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 2
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 6
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 3,
+    "pour": 0
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 27,
+    "contre": 0,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 11
+   },
+   "UDR": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   }
+  },
+  "personnes": {},
+  "titre": "Gaza at breaking point: EU action to combat famine and the urgent need to release hostages and move towards a two-state solution",
+  "url": "https://howtheyvote.eu/votes/179048"
  },
  "pe-182767": {
   "adopte": true,

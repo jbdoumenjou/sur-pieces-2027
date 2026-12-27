@@ -7,7 +7,11 @@
   "questions": {
    "retraites": -1,
    "ultra-riches": -1,
-   "arcelormittal": -1
+   "arcelormittal": -1,
+   "marges": -1,
+   "indexation": -1,
+   "heritage": -1,
+   "chomage": 1
   }
  },
  {
@@ -43,26 +47,16 @@
   }
  },
  {
-  "id": "culture",
-  "nom": "Culture et arts",
-  "moins": "Plus de soutien public",
-  "plus": "Moins de soutien public",
+  "id": "droits",
+  "nom": "Droits et égalité",
+  "moins": "Étendre les droits et les protections",
+  "plus": "S'en tenir aux règles nationales actuelles",
   "questions": {
-   "audiovisuel-public": 1,
-   "culture-europe": -1,
-   "artistes": -1
-  }
- },
- {
-  "id": "ecologie",
-  "nom": "Écologie",
-  "moins": "Renforcer les règles",
-  "plus": "Alléger les règles",
-  "questions": {
-   "voitures-2035": -1,
-   "pesticides": 1,
-   "climat-2040": -1,
-   "restauration-nature": -1
+   "filiation": -1,
+   "droits-lgbt": -1,
+   "racisme": -1,
+   "consentement": -1,
+   "avortement-europe": -1
   }
  },
  {
@@ -78,15 +72,41 @@
   }
  },
  {
+  "id": "ecologie",
+  "nom": "Écologie",
+  "moins": "Renforcer les règles",
+  "plus": "Alléger les règles",
+  "questions": {
+   "voitures-2035": -1,
+   "pesticides": 1,
+   "climat-2040": -1,
+   "restauration-nature": -1,
+   "loup": 1,
+   "especes-protegees": 1,
+   "fonds-marins": -1,
+   "sols": 1
+  }
+ },
+ {
   "id": "europe",
   "nom": "Europe",
   "moins": "Plus de décisions communes",
   "plus": "Plus de décisions nationales",
   "questions": {
    "salaire-minimum": -1,
-   "avortement-europe": -1,
    "pret-ukraine": -1,
    "euro-numerique": -1
+  }
+ },
+ {
+  "id": "culture",
+  "nom": "Culture et arts",
+  "moins": "Plus de soutien public",
+  "plus": "Moins de soutien public",
+  "questions": {
+   "audiovisuel-public": 1,
+   "culture-europe": -1,
+   "artistes": -1
   }
  }
 ]

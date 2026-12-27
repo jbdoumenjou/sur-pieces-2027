@@ -32,6 +32,8 @@ for (const p of PAGES) {
 
 test('questionnaire complet jusqu’aux résultats', async ({ page }) => {
   await page.goto('index.html');
+  await page.getByLabel(/^\s*Complète/).check();
+  await expect(page.getByRole('group', { name: 'Choisissez vos thèmes' })).toBeHidden();
   await page.getByRole('button', { name: 'Commencer' }).click();
   const total = Number((await page.locator('.etape').textContent()).match(/sur (\d+)/)[1]);
   await axe(page);
@@ -67,6 +69,7 @@ test('trop peu de réponses : aucun classement', async ({ page }) => {
 test('le choix des thèmes filtre les questions et se modifie après coup', async ({ page }) => {
   await page.goto('index.html');
   const commencer = page.getByRole('button', { name: 'Commencer' });
+  await page.getByLabel(/^\s*Par thèmes/).check();
   await page.getByRole('button', { name: 'Tout décocher' }).click();
   await expect(commencer).toBeDisabled();
   await page.getByLabel(/Éducation \(/).check();
@@ -81,14 +84,36 @@ test('le choix des thèmes filtre les questions et se modifie après coup', asyn
     await page.getByRole('button', { name: 'D’accord', exact: true }).click();
   }
   await expect(page.getByText('Calcul fait sur vos 10 réponses')).toBeVisible();
-  await expect(page.getByText('Il manque 6 axes')).toBeVisible();
+  await expect(page.getByText('Il manque 7 axes')).toBeVisible();
   // On ajoute un thème : les réponses déjà données sont gardées.
-  await page.getByRole('button', { name: 'Changer de thèmes' }).first().click();
+  await page.getByRole('button', { name: 'Changer de version ou de thèmes' }).first().click();
   await page.getByLabel(/Logement \(/).check();
   await commencer.click();
   await expect(page.locator('.etape')).toContainText('sur 13');
   for (let i = 0; i < 13 && await page.locator('.etape').count(); i++) await page.getByRole('button', { name: 'D’accord', exact: true }).click();
   await expect(page.getByText('Calcul fait sur vos 13 réponses')).toBeVisible();
+});
+
+test('version courte par défaut, puis suite sans perdre ses réponses', async ({ page }) => {
+  await page.goto('index.html');
+  const repondre = () => page.getByRole('button', { name: 'D’accord', exact: true }).click();
+  const nb = Number((await page.locator('#compte').textContent()).match(/^(\d+) questions/)[1]);
+  expect(nb).toBeLessThanOrEqual(20);
+  await page.getByRole('button', { name: 'Commencer' }).click();
+  for (let i = 1; i <= nb; i++) {
+    await expect(page.locator('.etape')).toHaveText(`Question ${i} sur ${nb}`);
+    await repondre();
+  }
+  await expect(page.getByText(`Calcul fait sur vos ${nb} réponses`)).toBeVisible();
+  // Deux questions par axe suffisent pour être placé partout.
+  await expect(page.getByText(/Il manque \d+ axe/)).toHaveCount(0);
+  await sansDebordement(page);
+  await axe(page);
+  await page.getByRole('button', { name: /^Continuer avec \d+ autres questions/ }).first().click();
+  await expect(page.locator('.etape')).toContainText(`Question ${nb + 1} sur`);
+  await repondre();
+  await page.getByRole('button', { name: 'Voir mes résultats maintenant' }).click();
+  await expect(page.getByText(`Calcul fait sur vos ${nb + 1} réponses`)).toBeVisible();
 });
 
 test('le dossier de vérification est en ligne et lié', async ({ page, request }) => {

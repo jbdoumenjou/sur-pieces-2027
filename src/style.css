@@ -150,6 +150,8 @@ fieldset{border:1px solid var(--trait);border-radius:.6rem;margin:1rem 0;padding
 legend{font-weight:600;padding:0 .4rem}
 .themes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:0 1rem}
 .themes label{display:block;padding:.4rem 0;cursor:pointer}
+.formules{list-style:none;margin:0;padding:0}
+.formules label{display:flex;gap:.6rem;align-items:baseline;padding:.5rem 0;cursor:pointer}
 input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--accent);vertical-align:-.2em}
 button:disabled{opacity:.55;cursor:not-allowed}
 .inconnus{margin:.8rem 0 0}

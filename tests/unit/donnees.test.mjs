@@ -96,15 +96,21 @@ test('changements de position : deux moments datés et sourcés', () => {
   }
 });
 
-test('axes : quatre questions connues, chacune dans un seul axe', () => {
+test('axes : deux à huit questions connues, chacune dans un seul axe', () => {
   const l = axes.flatMap((a) => Object.keys(a.questions));
   assert.ok(unique(l));
   for (const a of axes) {
     const nb = Object.keys(a.questions).length;
-    assert.ok(nb >= 2 && nb <= 4, a.id);
+    assert.ok(nb >= 2 && nb <= 8, a.id);
   }
   for (const id of l) assert.ok(questions.some((q) => q.id === id), id);
   for (const q of questions) assert.ok(q.court && q.court.length <= 48, `${q.id} : libellé court`);
+});
+
+test('version courte : assez de questions pour placer sur chaque axe', () => {
+  const courte = new Set(questions.filter((q) => q.courte).map((q) => q.id));
+  assert.ok(courte.size >= 15 && courte.size <= 20, String(courte.size));
+  for (const a of axes) assert.ok(Object.keys(a.questions).filter((q) => courte.has(q)).length >= 2, a.id);
 });
 
 test('photos : auteur, licence libre, page d’origine et fichier présents', () => {

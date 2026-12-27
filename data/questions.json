@@ -29,7 +29,8 @@
     "media": "Outre-mer La 1ère",
     "url": "https://la1ere.franceinfo.fr/reunion/reforme-des-retraites-jour-de-greve-et-de-vote-a-l-assemblee-sur-l-abrogation-de-l-age-de-depart-a-64-ans-1592646.html"
    }
-  ]
+  ],
+  "courte": true
  },
  {
   "id": "ultra-riches",
@@ -108,7 +109,8 @@
     "media": "RTBF",
     "url": "https://www.rtbf.be/article/en-bulgarie-un-salaire-minimum-quatre-fois-plus-bas-qu-en-belgique-l-europe-pousse-pour-plus-d-equite-11807859"
    }
-  ]
+  ],
+  "courte": true
  },
  {
   "id": "devoir-vigilance",
@@ -140,6 +142,123 @@
   ]
  },
  {
+  "id": "marges",
+  "court": "Plafonner les marges sur l'alimentation",
+  "theme": "Économie et travail",
+  "sujets": [
+   "Économie",
+   "Social"
+  ],
+  "scrutin": "an-16-3101",
+  "sens": 1,
+  "enonce": "L'État doit pouvoir limiter les marges des industriels et des supermarchés quand les prix montent trop.",
+  "aujourdhui": "Les entreprises fixent librement leurs marges. L'État peut bloquer un prix pendant une crise, mais il s'en sert rarement.",
+  "accord": "la loi plafonne les bénéfices faits sur l'alimentation et les carburants pendant une forte hausse des prix.",
+  "desaccord": "les entreprises restent libres de leurs marges, et la concurrence doit faire baisser les prix.",
+  "pour": "Pendant l'inflation, des entreprises ont augmenté leurs marges alors que des familles se privaient.",
+  "contre": "Bloquer les marges peut provoquer des pénuries et freiner l'investissement, sans baisse durable des prix.",
+  "contexte": "Proposition de loi de La France insoumise, rejetée à six voix près. Elle prévoyait aussi un prix minimum pour les agriculteurs.",
+  "sources": [
+   {
+    "media": "LCP",
+    "url": "https://lcp.fr/actualites/lutter-inflation-encadrement-marges-proposition-de-loi-lfi-rejetee-242526"
+   }
+  ],
+  "courte": true
+ },
+ {
+  "id": "indexation",
+  "court": "Retraites et aides qui suivent les prix",
+  "theme": "Économie et travail",
+  "sujets": [
+   "Social",
+   "Économie"
+  ],
+  "scrutin": "an-17-3685",
+  "sens": 1,
+  "enonce": "Les retraites et les aides sociales doivent toutes augmenter chaque année au même rythme que les prix.",
+  "aujourdhui": "C'est la règle habituelle, mais un gouvernement peut proposer une exception pour faire des économies. Pour 2027, les retraites de base doivent augmenter de 1,8 %, alors que les prestations familiales sont gelées.",
+  "accord": "aucun gel : le pouvoir d'achat des retraités et des allocataires ne baisse pas.",
+  "desaccord": "l'État peut geler ces montants une année pour réduire son déficit.",
+  "pour": "Geler ces montants revient à les baisser, puisque les prix montent. Les plus modestes sont les premiers touchés.",
+  "contre": "Ces dépenses pèsent lourd dans le déficit. Un gel partage l'effort au lieu de le faire porter sur les seuls actifs.",
+  "contexte": "Amendements qui suppriment le gel prévu par le gouvernement pour 2026, adoptés. Ils ont été votés par la gauche, la droite et le Rassemblement national.",
+  "sources": [
+   {
+    "media": "LCP",
+    "url": "https://lcp.fr/actualites/le-budget-de-la-secu-transmis-au-senat-sans-vote-a-l-assemblee-mais-avec-les-amendements"
+   },
+   {
+    "media": "Public Sénat",
+    "url": "https://www.publicsenat.fr/actualites/social/retraites-le-senat-vote-lindexation-complete-des-pensions-sur-linflation-en-2027"
+   },
+   {
+    "media": "Aladom",
+    "url": "https://www.aladom.fr/actualites/secteur-service/11486/budget-2027-le-plf-et-le-plfss-definitivement-adoptes-au-terme-dun-marathon-de-493/"
+   }
+  ]
+ },
+ {
+  "id": "heritage",
+  "court": "Contribution sur les héritages",
+  "theme": "Économie et travail",
+  "sujets": [
+   "Économie",
+   "Social"
+  ],
+  "scrutin": "an-17-8942",
+  "sens": 1,
+  "enonce": "Il faut taxer un peu plus les héritages de plus de 100 000 euros pour financer les retraites.",
+  "aujourdhui": "Un enfant ne paie rien sur les 100 000 premiers euros reçus de chaque parent. Environ 86 % des héritages reçus d'un parent sont sous ce seuil. Au-delà, l'impôt augmente avec le montant.",
+  "accord": "une contribution de 1 % s'ajoute à l'impôt actuel au-dessus de 100 000 euros.",
+  "desaccord": "l'impôt sur les héritages n'augmente pas.",
+  "pour": "Le patrimoine vient de plus en plus de l'héritage. Cela fait payer ceux qui reçoivent beaucoup plutôt que les salariés.",
+  "contre": "Cet argent a déjà été taxé du vivant des parents. L'impôt français sur les héritages est l'un des plus lourds d'Europe.",
+  "contexte": "Amendement du groupe écologiste au budget de la Sécurité sociale pour 2027, rejeté.",
+  "sources": [
+   {
+    "media": "Amendement n° 1592",
+    "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3211/AN/1592"
+   },
+   {
+    "media": "Rapport de l'Assemblée nationale",
+    "url": "https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B3535.html"
+   }
+  ]
+ },
+ {
+  "id": "chomage",
+  "court": "Chômage après une rupture conventionnelle",
+  "theme": "Économie et travail",
+  "sujets": [
+   "Social",
+   "Économie"
+  ],
+  "scrutin": "an-17-7260",
+  "sens": 1,
+  "enonce": "Après une rupture conventionnelle, la durée maximale de chômage doit être plus courte qu'après un licenciement.",
+  "aujourdhui": "Une rupture conventionnelle est un départ décidé d'un commun accord avec l'employeur. Depuis septembre 2026, elle ouvre droit à 15 mois de chômage au maximum avant 55 ans, contre 18 mois après un licenciement.",
+  "accord": "on garde ces durées plus courtes pour les départs à l'amiable.",
+  "desaccord": "tous les salariés qui perdent leur emploi ont droit à la même durée.",
+  "pour": "Ces départs sont choisis et coûtent cher. La règle vient d'un accord entre des syndicats et le patronat.",
+  "contre": "Certains salariés acceptent ce départ sous pression. Raccourcir leurs droits ne crée pas d'emploi.",
+  "contexte": "Loi qui applique l'accord conclu entre syndicats et patronat en février 2026. Le Parti socialiste s'est divisé.",
+  "sources": [
+   {
+    "media": "Service public",
+    "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18945"
+   },
+   {
+    "media": "Rapport de l'Assemblée nationale",
+    "url": "https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B2809.html"
+   },
+   {
+    "media": "Force ouvrière",
+    "url": "https://www.force-ouvriere.fr/ruptures-conventionnelles-le-parlement-adopte-le-projet-de-loi"
+   }
+  ]
+ },
+ {
   "id": "loyers",
   "court": "Encadrement des loyers",
   "theme": "Logement",
@@ -165,7 +284,8 @@
     "media": "Banque des territoires",
     "url": "https://www.banquedesterritoires.fr/encadrement-des-loyers-lassemblee-nationale-vote-la-prolongation-malgre-lobstruction-du-rn"
    }
-  ]
+  ],
+  "courte": true
  },
  {
   "id": "squats",
@@ -193,7 +313,8 @@
     "media": "Dalloz actualité",
     "url": "https://www.dalloz-actualite.fr/flash/loi-anti-squat-proteger-logements-contre-l-occupation-illicite"
    }
-  ]
+  ],
+  "courte": true
  },
  {
   "id": "priorite-logement",
@@ -249,7 +370,8 @@
     "media": "France 3 Île-de-France",
     "url": "https://france3-regions.franceinfo.fr/paris-ile-de-france/les-repas-a-1-euro-generalises-dans-les-crous-pour-tous-les-etudiants-ou-presque-3344972.html"
    }
-  ]
+  ],
+  "courte": true
  },
  {
   "id": "profs",
@@ -281,7 +403,8 @@
     "media": "Amendement n° 83",
     "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3434/AN/83"
    }
-  ]
+  ],
+  "courte": true
  },
  {
   "id": "ecoles-privees",
@@ -360,7 +483,8 @@
     "media": "Public Sénat",
     "url": "https://www.publicsenat.fr/actualites/economie/deserts-medicaux-les-mesures-coercitives-a-linstallation-divisent-les-senateurs"
    }
-  ]
+  ],
+  "courte": true
  },
  {
   "id": "aide-a-mourir",
@@ -457,7 +581,8 @@
     "media": "Amendement n° 34",
     "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3211/AN/34"
    }
-  ]
+  ],
+  "courte": true
  },
  {
   "id": "depassements",
@@ -524,280 +649,164 @@
   ]
  },
  {
-  "id": "audiovisuel-public",
-  "court": "Privatiser l'audiovisuel public",
-  "theme": "Culture et arts",
+  "id": "filiation",
+  "court": "Parents de même sexe reconnus en Europe",
+  "theme": "Droits et égalité",
   "sujets": [
-   "Culture",
-   "Économie"
+   "Égalité",
+   "Europe"
   ],
-  "scrutin": "an-17-9811",
+  "scrutin": "pe-162511",
   "sens": 1,
-  "enonce": "L'État doit réduire fortement l'argent versé à France Télévisions et Radio France, pour en privatiser la plus grande partie.",
-  "aujourdhui": "L'audiovisuel public reçoit près de 3,9 milliards d'euros par an, pris sur la TVA depuis la fin de la redevance en 2022. France Télévisions en touche près des deux tiers.",
-  "accord": "la plupart des chaînes et des radios publiques sont vendues, quelques-unes restent publiques.",
-  "desaccord": "les chaînes et les radios restent publiques et financées par l'impôt.",
-  "pour": "L'État économiserait des milliards. Il existe déjà beaucoup de chaînes et de radios privées.",
-  "contre": "Le service public finance l'information, la création et les programmes que les chaînes privées délaissent.",
-  "contexte": "Amendement du Rassemblement national, rejeté. Il retirait 2,5 milliards d'euros en vue d'une privatisation. Un parti a pu le refuser sans exclure toute réforme.",
+  "enonce": "Quand deux personnes de même sexe sont les parents d'un enfant dans un pays européen, les autres pays de l'Union doivent le reconnaître.",
+  "aujourdhui": "Ce n'est pas garanti partout. Une famille qui déménage peut perdre des droits, par exemple pour l'école, la garde ou l'héritage. La France reconnaît déjà l'adoption et la procréation assistée pour les couples de femmes.",
+  "accord": "un enfant garde ses deux parents légaux dans toute l'Union.",
+  "desaccord": "chaque pays décide seul des parents qu'il reconnaît.",
+  "pour": "Un enfant ne doit pas perdre un parent en passant une frontière. Chaque pays garde son propre droit de la famille.",
+  "contre": "La famille relève de chaque pays. Certains craignent une reconnaissance indirecte des mères porteuses.",
+  "contexte": "Avis du Parlement européen sur un projet de règlement. Il ne s'appliquera que si tous les pays l'acceptent.",
   "sources": [
    {
-    "media": "Sénat",
-    "url": "https://www.senat.fr/rap/a25-144-41/a25-144-41-syn.pdf"
+    "media": "Toute l'Europe",
+    "url": "https://www.touteleurope.eu/?p=173481"
    },
    {
-    "media": "Amendement n° 5",
-    "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3434/AN/5"
+    "media": "Parlement européen",
+    "url": "https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1770375"
    }
   ]
  },
  {
-  "id": "culture-europe",
-  "court": "Plus d'argent européen pour la culture",
-  "theme": "Culture et arts",
+  "id": "droits-lgbt",
+  "court": "Droits des personnes LGBT+",
+  "theme": "Droits et égalité",
   "sujets": [
-   "Culture",
+   "Égalité",
    "Europe"
   ],
-  "scrutin": "pe-163076",
+  "scrutin": "pe-164215",
   "sens": 1,
-  "enonce": "L'Union européenne doit dépenser nettement plus pour la culture : cinéma, musique, livre, spectacle.",
-  "aujourdhui": "Le programme Europe créative dispose de 2,44 milliards d'euros pour 2021 à 2027, soit 0,2 % du budget européen. Il aide par exemple des films à sortir dans d'autres pays.",
-  "accord": "le budget européen de la culture augmente fortement après 2027.",
-  "desaccord": "le budget reste stable ou baisse, la culture relève surtout de chaque pays.",
-  "pour": "Les créateurs européens ont besoin de moyens face aux géants américains, et les demandes dépassent les fonds.",
-  "contre": "La culture est d'abord l'affaire des États. L'Europe a d'autres priorités pour son budget.",
-  "contexte": "Résolution sur le bilan du programme, adoptée. Elle demande une forte hausse de son budget pour 2028-2034, parmi d'autres mesures.",
+  "enonce": "L'Europe doit renforcer les droits des personnes LGBT+ et faire reconnaître leurs mariages dans tous ses pays.",
+  "aujourdhui": "Le mariage de même sexe existe en France depuis 2013, mais pas dans toute l'Union. Les règles contre les discriminations et les violences varient aussi beaucoup d'un pays à l'autre.",
+  "accord": "l'Union demande à tous ses pays de reconnaître ces couples et de punir les actes de haine.",
+  "desaccord": "chaque pays garde ses propres règles sur ces sujets.",
+  "pour": "Les droits d'une personne ne devraient pas dépendre du pays européen où elle se trouve.",
+  "contre": "Le mariage et la famille sont des choix de société, qui reviennent à chaque peuple.",
+  "contexte": "Résolution sur la stratégie européenne pour l'égalité des personnes LGBTIQ. Elle exprime une position mais ne crée pas de loi.",
   "sources": [
    {
     "media": "Parlement européen",
-    "url": "https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1772325"
-   },
-   {
-    "media": "Toute l'Europe",
-    "url": "https://www.touteleurope.eu/?p=48847"
+    "url": "https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1775258"
    }
-  ]
+  ],
+  "courte": true
  },
  {
-  "id": "artistes",
-  "court": "Protection européenne des artistes",
-  "theme": "Culture et arts",
+  "id": "racisme",
+  "court": "Lutte contre le racisme",
+  "theme": "Droits et égalité",
   "sujets": [
-   "Culture",
-   "Social",
-   "Europe"
+   "Égalité",
+   "Société"
   ],
-  "scrutin": "pe-160117",
+  "scrutin": "pe-149827",
   "sens": 1,
-  "enonce": "L'Union européenne doit fixer des règles communes pour mieux protéger les artistes et les techniciens de la culture.",
-  "aujourdhui": "Chaque pays a ses règles. La France a une assurance chômage adaptée aux intermittents du spectacle. La protection varie beaucoup d'un pays à l'autre.",
-  "accord": "une loi européenne garantit des conditions de travail décentes et un meilleur accès à la protection sociale.",
-  "desaccord": "chaque pays continue de décider seul du statut de ses artistes.",
-  "pour": "Beaucoup d'artistes ont des revenus faibles et irréguliers, et travaillent dans plusieurs pays.",
-  "contre": "La protection sociale relève des États. Une règle unique risque de mal s'adapter à chaque pays.",
-  "contexte": "Résolution qui demande une loi européenne à la Commission, adoptée. Elle n'oblige pas la Commission à agir.",
+  "enonce": "Il faut de nouvelles règles contre le racisme et les discriminations, y compris dans la police et à l'école.",
+  "aujourdhui": "Les discriminations sont déjà interdites. Une loi européenne qui étendrait cette protection est bloquée par des pays membres depuis 2008.",
+  "accord": "on ajoute des règles, par exemple un organisme indépendant pour les plaintes contre la police.",
+  "desaccord": "les lois actuelles suffisent, il faut surtout les appliquer.",
+  "pour": "L'origine pèse encore sur l'accès à un emploi, à un logement ou sur les contrôles de police.",
+  "contre": "Ces textes jettent le soupçon sur toute la police et divisent la société en groupes.",
+  "contexte": "Résolution du Parlement européen sur la justice raciale. Elle exprime une position mais ne crée pas de loi.",
   "sources": [
    {
     "media": "Parlement européen",
-    "url": "https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1766900"
+    "url": "https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1723595"
    }
-  ]
+  ],
+  "courte": true
  },
  {
-  "id": "raves",
-  "court": "Sanctions contre les raves illégales",
-  "theme": "Culture et arts",
+  "id": "antisemitisme",
+  "court": "Antisémitisme à l'université",
+  "theme": "Droits et égalité",
   "sujets": [
-   "Culture",
-   "Justice"
+   "Égalité",
+   "Éducation"
   ],
-  "scrutin": "an-17-6124",
+  "scrutin": "an-17-2880",
   "sens": 1,
-  "enonce": "Organiser une rave-party sans l'avoir déclarée doit être puni de prison.",
-  "aujourdhui": "Une rave de plus de 500 personnes doit être déclarée en préfecture. Sinon, les organisateurs risquent une amende de 1 500 euros. Les participants ne sont pas punis.",
-  "accord": "jusqu'à six mois de prison et 30 000 euros d'amende pour les organisateurs, et une amende pour les participants.",
-  "desaccord": "on garde l'amende actuelle, sans peine de prison.",
-  "pour": "Ces fêtes causent des dégâts chez des agriculteurs, du bruit et des risques pour les participants.",
-  "contre": "Punir pousse à la clandestinité, donc à plus de risques. Les fêtes libres sont aussi une pratique culturelle.",
-  "contexte": "Proposition de loi du parti Horizons, adoptée en première lecture. Le Sénat doit encore l'examiner.",
-  "sources": [
-   {
-    "media": "Banque des territoires",
-    "url": "https://www.banquedesterritoires.fr/les-deputes-durcissent-le-ton-contre-les-rave-parties"
-   }
-  ]
- },
- {
-  "id": "nucleaire",
-  "court": "Plus de réacteurs nucléaires",
-  "theme": "Écologie, énergie et agriculture",
-  "sujets": [
-   "Énergie",
-   "Écologie"
-  ],
-  "scrutin": "an-16-1533",
-  "sens": 1,
-  "enonce": "La France doit construire plus vite de nouveaux réacteurs nucléaires.",
-  "aujourdhui": "Six nouveaux réacteurs sont prévus, le premier vers 2038. En décembre 2026, le président en a annoncé huit de plus. Les six premiers coûteraient 72,8 milliards d'euros, hors inflation. Le dernier réacteur construit, à Flamanville, a eu douze ans de retard.",
-  "accord": "on simplifie les procédures et on lance de nouveaux réacteurs le plus vite possible.",
-  "desaccord": "on ralentit ou on arrête ce programme, par exemple pour miser davantage sur les énergies renouvelables.",
-  "pour": "Le nucléaire émet peu de CO2, réduit la dépendance au pétrole et au gaz, et répondra à la hausse des besoins en électricité.",
-  "contre": "Ces chantiers sont chers et souvent en retard. Ils arriveront tard pour le climat et engagent l'argent public pour des décennies.",
-  "contexte": "Vote final de la loi de 2023 accélérant les procédures pour construire de nouvelles installations nucléaires près de sites existants.",
-  "sources": [
-   {
-    "media": "Public Sénat",
-    "url": "https://www.publicsenat.fr/actualites/politique/cest-le-choix-de-la-souverainete-emmanuel-macron-annonce-huit-epr2-supplementaires-bruxelles-donne-son-feu-vert-le-financement-des-six-premiers"
-   },
-   {
-    "media": "franceinfo",
-    "url": "https://www.franceinfo.fr/replay-radio/le-decryptage-eco/le-nouveau-devis-pour-les-six-futurs-reacteurs-nucleaires-epr2-enfle-deja-de-8_7659430.html"
-   }
-  ]
- },
- {
-  "id": "voitures-2035",
-  "court": "Fin des voitures thermiques neuves en 2035",
-  "theme": "Écologie, énergie et agriculture",
-  "sujets": [
-   "Écologie",
-   "Économie",
-   "Europe"
-  ],
-  "scrutin": "pe-152544",
-  "sens": 1,
-  "enonce": "La vente de voitures neuves à essence ou diesel doit être interdite à partir de 2035.",
-  "aujourdhui": "C'est la règle européenne depuis 2023. En décembre 2026, le Parlement européen a voté pour l'assouplir. La discussion avec les pays n'est pas terminée. Les voitures déjà en circulation et l'occasion ne sont pas concernées.",
-  "accord": "on garde l'interdiction : à partir de 2035, toutes les voitures neuves vendues roulent sans émettre de CO2.",
-  "desaccord": "on supprime ou on assouplit la règle, et des voitures neuves à essence, diesel ou hybrides restent en vente.",
-  "pour": "Les voitures pèsent lourd dans les émissions, et une date claire oblige les constructeurs à investir dans l'électrique.",
-  "contre": "Le délai est court pour une industrie qui emploie beaucoup de monde en Europe et qui fait face à une forte concurrence.",
-  "contexte": "Règlement européen voté en février 2023. Le Parlement a voté en décembre 2026 sur une révision de ces règles.",
-  "sources": [
-   {
-    "media": "L'Info durable",
-    "url": "https://www.linfodurable.fr/politique/voitures-thermiques-en-2035-le-parlement-europeen-veut-assouplir-les-regles-60072"
-   },
-   {
-    "media": "Toute l'Europe",
-    "url": "https://www.touteleurope.eu/environnement/le-parlement-europeen-approuve-la-fin-des-voitures-thermiques-en-2035/"
-   }
-  ]
- },
- {
-  "id": "pesticides",
-  "court": "Dérogations pour des pesticides interdits",
-  "theme": "Écologie, énergie et agriculture",
-  "sujets": [
-   "Agriculture",
-   "Écologie",
-   "Santé"
-  ],
-  "scrutin": "an-17-2957",
-  "sens": 1,
-  "enonce": "Des pesticides interdits en France doivent pouvoir être de nouveau autorisés, par exception, pour certaines cultures.",
-  "aujourdhui": "Le débat porte surtout sur l'acétamipride, un insecticide interdit en France mais autorisé dans l'Union européenne. Une loi de 2025 permettait de le réutiliser. Le Conseil constitutionnel a censuré cette mesure au nom de l'environnement.",
-  "accord": "un agriculteur sans autre solution peut utiliser ces produits, dans des cas limités.",
-  "desaccord": "ces produits restent interdits en France, sans exception.",
-  "pour": "Des agriculteurs n'ont pas d'alternative, alors que la France importe des produits traités avec ces mêmes pesticides.",
-  "contre": "Ces produits sont dangereux pour les pollinisateurs et les oiseaux, et présentent des risques pour la santé.",
-  "contexte": "Vote final de la loi dite « Duplomb », qui portait aussi sur l'élevage et les réserves d'eau. Le Conseil constitutionnel a censuré la dérogation sur les pesticides en août 2025.",
-  "sources": [
-   {
-    "media": "franceinfo",
-    "url": "https://www.franceinfo.fr/environnement/loi-duplomb/loi-duplomb-le-conseil-constitutionnel-censure-la-reintroduction-de-l-acetamipride-un-pesticide-interdit-au-nom-de-la-charte-de-l-environnement_7423393.html"
-   },
-   {
-    "media": "Public Sénat",
-    "url": "https://www.publicsenat.fr/actualites/politique/laurent-duplomb-la-censure-de-larticle-2-va-conduire-plus-dimportations-avec-de-lacetamipride-et-moins-de-production-francaises"
-   }
-  ]
- },
- {
-  "id": "zfe",
-  "court": "Supprimer les ZFE",
-  "theme": "Écologie, énergie et agriculture",
-  "sujets": [
-   "Écologie",
-   "Santé",
-   "Social"
-  ],
-  "scrutin": "an-17-8613",
-  "sens": -1,
-  "enonce": "Les zones à faibles émissions (ZFE), où les véhicules les plus polluants ne peuvent pas circuler, doivent être supprimées.",
-  "aujourdhui": "Ces zones existent dans plusieurs grandes villes. Le Parlement avait voté leur suppression, mais le Conseil constitutionnel l'a annulée en mai 2026 pour une raison de procédure. Elles restent donc en place.",
-  "accord": "les véhicules anciens peuvent de nouveau circuler partout.",
-  "desaccord": "les villes concernées continuent d'interdire les véhicules les plus polluants.",
-  "pour": "Ces zones pénalisent surtout les ménages modestes, qui n'ont pas les moyens de changer de voiture.",
-  "contre": "La pollution de l'air cause 40 000 à 50 000 morts par an selon leurs défenseurs, et ces zones servent à la réduire.",
-  "contexte": "Vote sur un amendement qui visait à maintenir les ZFE en retirant l'article qui les supprimait. Voter « pour » l'amendement revenait donc à défendre les ZFE.",
+  "enonce": "Une commission présidée par un juge doit pouvoir sanctionner les étudiants auteurs d'actes antisémites ou racistes.",
+  "aujourdhui": "C'est prévu par une loi de juillet 2025. Elle crée aussi des formations, un référent dans chaque université et l'obligation de signaler ces actes.",
+  "accord": "on garde cette commission régionale, en plus de celle de chaque université.",
+  "desaccord": "on supprime cette commission et chaque université juge ses étudiants.",
+  "pour": "Des étudiants juifs sont visés et des universités ont tardé à réagir. Un juge apporte un regard extérieur.",
+  "contre": "Les sanctions existent déjà. Des étudiants qui manifestent pour Gaza pourraient être visés à tort.",
+  "contexte": "Vote final de la loi contre l'antisémitisme dans l'enseignement supérieur. Tous les groupes disent combattre l'antisémitisme : le désaccord porte sur les moyens.",
   "sources": [
    {
     "media": "LCP",
-    "url": "https://lcp.fr/actualites/zfe-le-conseil-constitutionnel-censure-la-suppression-des-zones-a-faibles-emissions"
+    "url": "https://lcp.fr/actualites/lutte-contre-l-antisemitisme-dans-l-enseignement-superieur-la-proposition-de-loi-adoptee"
    },
    {
     "media": "Public Sénat",
-    "url": "https://www.publicsenat.fr/actualites/politique/loi-de-simplification-le-conseil-constitutionnel-censure-la-suppression-des-zfe-et-lassouplissement-du-zan"
+    "url": "https://www.publicsenat.fr/actualites/politique/lutte-contre-lantisemitisme-a-luniversite-la-proposition-de-loi-definitivement-adoptee-a-lunanimite-au-senat"
    }
   ]
  },
  {
-  "id": "climat-2040",
-  "court": "−90 % d'émissions en 2040",
-  "theme": "Écologie, énergie et agriculture",
+  "id": "consentement",
+  "court": "Le consentement dans la définition du viol",
+  "theme": "Droits et égalité",
   "sujets": [
-   "Écologie",
-   "Économie",
-   "Europe"
+   "Égalité",
+   "Justice"
   ],
-  "scrutin": "pe-184178",
+  "scrutin": "an-17-3061",
   "sens": 1,
-  "enonce": "L'Union européenne doit réduire ses émissions de gaz à effet de serre de 90 % d'ici 2040, par rapport à 1990.",
-  "aujourdhui": "Cet objectif a été adopté en février 2026. C'est une étape entre −55 % en 2030 et la neutralité carbone en 2050. Jusqu'à 5 points pourront venir de projets financés hors d'Europe.",
-  "accord": "on garde cet objectif, qui oblige à changer vite les transports, le chauffage, l'industrie et l'agriculture.",
-  "desaccord": "on vise un objectif plus bas ou plus tardif, ou on laisse chaque pays décider.",
-  "pour": "C'est le rythme recommandé par les scientifiques qui conseillent l'Union, et une trajectoire claire aide à investir.",
-  "contre": "L'effort est jugé trop rapide par plusieurs pays et peut peser sur l'industrie et sur le prix du chauffage et des transports.",
-  "contexte": "Accord modifiant la loi européenne sur le climat. Une partie de l'effort peut passer par des crédits carbone internationaux.",
+  "enonce": "La loi doit définir le viol comme un acte sexuel non consenti.",
+  "aujourdhui": "C'est le cas depuis novembre 2025. Avant, il fallait prouver une violence, une contrainte, une menace ou une surprise.",
+  "accord": "le consentement reste au cœur de la loi. Il doit être libre et peut être retiré à tout moment.",
+  "desaccord": "on revient à l'ancienne définition, sans parler de consentement.",
+  "pour": "Une victime peut être paralysée par la peur. Ne pas résister ou se taire ne veut pas dire accepter.",
+  "contre": "Le procès risque de porter sur l'attitude de la victime, ou d'obliger l'accusé à prouver son innocence.",
+  "contexte": "Vote sur le texte final à l'Assemblée. Il est devenu la loi du 6 novembre 2025.",
   "sources": [
    {
-    "media": "Parlement européen",
-    "url": "https://www.europarl.europa.eu/news/fr/agenda/plenary-news/2026-02-09/4/loi-europeenne-sur-le-climat-reduire-les-emissions-de-90-d-ici-2040"
+    "media": "LCP, texte final",
+    "url": "https://lcp.fr/actualites/non-consentement-dans-la-definition-penale-du-viol-apres-le-vote-de-l-assemblee-le-texte"
    },
    {
-    "media": "Toute l'Europe",
-    "url": "https://www.touteleurope.eu/environnement/les-vingt-sept-s-accordent-sur-un-objectif-climatique-pour-2040-au-prix-de-concessions/"
+    "media": "LCP, les débats",
+    "url": "https://lcp.fr/actualites/definition-penale-du-viol-l-assemblee-nationale-adopte-un-texte-integrant-la-notion-de"
    }
   ]
  },
  {
-  "id": "restauration-nature",
-  "court": "Obligation de restaurer la nature",
-  "theme": "Écologie, énergie et agriculture",
+  "id": "aesh",
+  "court": "Accompagnants d'élèves handicapés",
+  "theme": "Droits et égalité",
   "sujets": [
-   "Écologie",
-   "Agriculture",
-   "Europe"
+   "Égalité",
+   "Éducation"
   ],
-  "scrutin": "pe-164499",
+  "scrutin": "an-17-9203",
   "sens": 1,
-  "enonce": "L'Union européenne doit obliger ses pays à remettre en état une partie de leur nature dégradée.",
-  "aujourdhui": "Un règlement européen de 2024 le prévoit pour les forêts, les rivières, les prairies ou les zones humides. Plus de 80 % des habitats naturels européens sont en mauvais état. Les règles agricoles peuvent être suspendues en cas de crise alimentaire.",
-  "accord": "chaque pays doit restaurer des milieux naturels, avec des objectifs chiffrés en 2030, 2040 et 2050.",
-  "desaccord": "pas d'obligation européenne. Chaque pays, ou chaque propriétaire, décide de ce qu'il restaure.",
-  "pour": "La nature recule partout, et la protéger ne suffit plus. Des milieux en bon état sont aussi utiles à l'agriculture.",
-  "contre": "Ces règles ajoutent des contraintes aux agriculteurs sans financement prévu, et peuvent réduire la production.",
-  "contexte": "Règlement européen sur la restauration de la nature, avec des objectifs contraignants à partir de 2030.",
+  "enonce": "Les personnes qui accompagnent les élèves handicapés à l'école doivent devenir fonctionnaires.",
+  "aujourdhui": "Environ 146 000 personnes font ce métier, surtout des femmes. Elles sont sous contrat, souvent à temps partiel, pour environ 1 030 euros net par mois.",
+  "accord": "elles ont un statut stable, une formation et un salaire sur la base d'un temps plein.",
+  "desaccord": "elles restent sous contrat, avec d'éventuelles améliorations de salaire ou d'horaires.",
+  "pour": "Un métier stable et mieux payé attire plus de monde, et moins d'élèves handicapés restent sans aide.",
+  "contre": "Le coût est élevé. Former tout le monde en même temps retirerait des accompagnants aux élèves.",
+  "contexte": "Proposition de loi de La France insoumise, adoptée en première lecture. Beaucoup de députés se sont abstenus, dont le Rassemblement national.",
   "sources": [
    {
-    "media": "franceinfo",
-    "url": "https://www.franceinfo.fr/environnement/biodiversite/biodiversite-trois-questions-sur-la-loi-pour-la-restauration-de-la-nature-adoptee-par-les-deputes-europeens_6393097.html"
+    "media": "LCP",
+    "url": "https://lcp.fr/actualites/eleves-en-situation-de-handicap-l-assemblee-adopte-un-texte-de-lfi-qui-propose-d"
    },
    {
-    "media": "Parlement européen",
-    "url": "https://www.europarl.europa.eu/news/fr/press-room/20240223IPR18078/le-parlement-adopte-un-reglement-pour-restaurer-20-des-terres-et-des-mers"
+    "media": "Banque des territoires",
+    "url": "https://www.banquedesterritoires.fr/lassemblee-les-aesh-font-un-premier-pas-vers-la-fonctionnarisation"
    }
   ]
  },
@@ -914,6 +923,326 @@
     "media": "LCP",
     "url": "https://lcp.fr/actualites/immigration-l-assemblee-nationale-refuse-de-denoncer-l-accord-franco-algerien-de-1968"
    }
+  ],
+  "courte": true
+ },
+ {
+  "id": "police-armes",
+  "court": "Usage des armes par la police",
+  "theme": "Immigration et justice",
+  "sujets": [
+   "Justice",
+   "Société"
+  ],
+  "scrutin": "an-17-7987",
+  "sens": 1,
+  "enonce": "Quand un policier ou un gendarme utilise son arme, la loi doit considérer au départ qu'il en avait le droit.",
+  "aujourdhui": "Une loi votée en novembre 2026 le prévoit. Le Conseil constitutionnel l'a validée en décembre, avec deux réserves. Toute preuve contraire peut écarter cette présomption.",
+  "accord": "on garde cette présomption, et c'est à l'accusation d'apporter des éléments contraires.",
+  "desaccord": "on supprime cette présomption, et le policier doit justifier son tir comme avant.",
+  "pour": "Les policiers décident en une seconde, face au danger. Ils ne doivent pas être traités d'office en suspects.",
+  "contre": "Il sera plus difficile pour les familles de faire reconnaître un tir injustifié. Cela peut banaliser l'usage des armes.",
+  "contexte": "Proposition de loi dite sur la « présomption de légitime défense », adoptée puis votée sans changement par le Sénat.",
+  "sources": [
+   {
+    "media": "LCP",
+    "url": "https://lcp.fr/actualites/la-presomption-d-usage-legal-des-armes-par-les-forces-de-l-ordre-validee-par-le-conseil"
+   },
+   {
+    "media": "Public Sénat",
+    "url": "https://www.publicsenat.fr/actualites/politique/la-proposition-de-loi-instaurant-une-presomption-de-legitime-defense-pour-les-forces-de-lordre-definitivement-adoptee-par-le-parlement-apres-le-vote-du-senat"
+   }
+  ]
+ },
+ {
+  "id": "nucleaire",
+  "court": "Plus de réacteurs nucléaires",
+  "theme": "Climat, énergie et agriculture",
+  "sujets": [
+   "Énergie",
+   "Écologie"
+  ],
+  "scrutin": "an-16-1533",
+  "sens": 1,
+  "enonce": "La France doit construire plus vite de nouveaux réacteurs nucléaires.",
+  "aujourdhui": "Six nouveaux réacteurs sont prévus, le premier vers 2038. En décembre 2026, le président en a annoncé huit de plus. Les six premiers coûteraient 72,8 milliards d'euros, hors inflation. Le dernier réacteur construit, à Flamanville, a eu douze ans de retard.",
+  "accord": "on simplifie les procédures et on lance de nouveaux réacteurs le plus vite possible.",
+  "desaccord": "on ralentit ou on arrête ce programme, par exemple pour miser davantage sur les énergies renouvelables.",
+  "pour": "Le nucléaire émet peu de CO2, réduit la dépendance au pétrole et au gaz, et répondra à la hausse des besoins en électricité.",
+  "contre": "Ces chantiers sont chers et souvent en retard. Ils arriveront tard pour le climat et engagent l'argent public pour des décennies.",
+  "contexte": "Vote final de la loi de 2023 accélérant les procédures pour construire de nouvelles installations nucléaires près de sites existants.",
+  "sources": [
+   {
+    "media": "Public Sénat",
+    "url": "https://www.publicsenat.fr/actualites/politique/cest-le-choix-de-la-souverainete-emmanuel-macron-annonce-huit-epr2-supplementaires-bruxelles-donne-son-feu-vert-le-financement-des-six-premiers"
+   },
+   {
+    "media": "franceinfo",
+    "url": "https://www.franceinfo.fr/replay-radio/le-decryptage-eco/le-nouveau-devis-pour-les-six-futurs-reacteurs-nucleaires-epr2-enfle-deja-de-8_7659430.html"
+   }
+  ]
+ },
+ {
+  "id": "voitures-2035",
+  "court": "Fin des voitures thermiques neuves en 2035",
+  "theme": "Climat, énergie et agriculture",
+  "sujets": [
+   "Écologie",
+   "Économie",
+   "Europe"
+  ],
+  "scrutin": "pe-152544",
+  "sens": 1,
+  "enonce": "La vente de voitures neuves à essence ou diesel doit être interdite à partir de 2035.",
+  "aujourdhui": "C'est la règle européenne depuis 2023. En décembre 2026, le Parlement européen a voté pour l'assouplir. La discussion avec les pays n'est pas terminée. Les voitures déjà en circulation et l'occasion ne sont pas concernées.",
+  "accord": "on garde l'interdiction : à partir de 2035, toutes les voitures neuves vendues roulent sans émettre de CO2.",
+  "desaccord": "on supprime ou on assouplit la règle, et des voitures neuves à essence, diesel ou hybrides restent en vente.",
+  "pour": "Les voitures pèsent lourd dans les émissions, et une date claire oblige les constructeurs à investir dans l'électrique.",
+  "contre": "Le délai est court pour une industrie qui emploie beaucoup de monde en Europe et qui fait face à une forte concurrence.",
+  "contexte": "Règlement européen voté en février 2023. Le Parlement a voté en décembre 2026 sur une révision de ces règles.",
+  "sources": [
+   {
+    "media": "L'Info durable",
+    "url": "https://www.linfodurable.fr/politique/voitures-thermiques-en-2035-le-parlement-europeen-veut-assouplir-les-regles-60072"
+   },
+   {
+    "media": "Toute l'Europe",
+    "url": "https://www.touteleurope.eu/environnement/le-parlement-europeen-approuve-la-fin-des-voitures-thermiques-en-2035/"
+   }
+  ]
+ },
+ {
+  "id": "pesticides",
+  "court": "Dérogations pour des pesticides interdits",
+  "theme": "Climat, énergie et agriculture",
+  "sujets": [
+   "Agriculture",
+   "Écologie",
+   "Santé"
+  ],
+  "scrutin": "an-17-2957",
+  "sens": 1,
+  "enonce": "Des pesticides interdits en France doivent pouvoir être de nouveau autorisés, par exception, pour certaines cultures.",
+  "aujourdhui": "Le débat porte surtout sur l'acétamipride, un insecticide interdit en France mais autorisé dans l'Union européenne. Une loi de 2025 permettait de le réutiliser. Le Conseil constitutionnel a censuré cette mesure au nom de l'environnement.",
+  "accord": "un agriculteur sans autre solution peut utiliser ces produits, dans des cas limités.",
+  "desaccord": "ces produits restent interdits en France, sans exception.",
+  "pour": "Des agriculteurs n'ont pas d'alternative, alors que la France importe des produits traités avec ces mêmes pesticides.",
+  "contre": "Ces produits sont dangereux pour les pollinisateurs et les oiseaux, et présentent des risques pour la santé.",
+  "contexte": "Vote final de la loi dite « Duplomb », qui portait aussi sur l'élevage et les réserves d'eau. Le Conseil constitutionnel a censuré la dérogation sur les pesticides en août 2025.",
+  "sources": [
+   {
+    "media": "franceinfo",
+    "url": "https://www.franceinfo.fr/environnement/loi-duplomb/loi-duplomb-le-conseil-constitutionnel-censure-la-reintroduction-de-l-acetamipride-un-pesticide-interdit-au-nom-de-la-charte-de-l-environnement_7423393.html"
+   },
+   {
+    "media": "Public Sénat",
+    "url": "https://www.publicsenat.fr/actualites/politique/laurent-duplomb-la-censure-de-larticle-2-va-conduire-plus-dimportations-avec-de-lacetamipride-et-moins-de-production-francaises"
+   }
+  ]
+ },
+ {
+  "id": "zfe",
+  "court": "Supprimer les ZFE",
+  "theme": "Climat, énergie et agriculture",
+  "sujets": [
+   "Écologie",
+   "Santé",
+   "Social"
+  ],
+  "scrutin": "an-17-8613",
+  "sens": -1,
+  "enonce": "Les zones à faibles émissions (ZFE), où les véhicules les plus polluants ne peuvent pas circuler, doivent être supprimées.",
+  "aujourdhui": "Ces zones existent dans plusieurs grandes villes. Le Parlement avait voté leur suppression, mais le Conseil constitutionnel l'a annulée en mai 2026 pour une raison de procédure. Elles restent donc en place.",
+  "accord": "les véhicules anciens peuvent de nouveau circuler partout.",
+  "desaccord": "les villes concernées continuent d'interdire les véhicules les plus polluants.",
+  "pour": "Ces zones pénalisent surtout les ménages modestes, qui n'ont pas les moyens de changer de voiture.",
+  "contre": "La pollution de l'air cause 40 000 à 50 000 morts par an selon leurs défenseurs, et ces zones servent à la réduire.",
+  "contexte": "Vote sur un amendement qui visait à maintenir les ZFE en retirant l'article qui les supprimait. Voter « pour » l'amendement revenait donc à défendre les ZFE.",
+  "sources": [
+   {
+    "media": "LCP",
+    "url": "https://lcp.fr/actualites/zfe-le-conseil-constitutionnel-censure-la-suppression-des-zones-a-faibles-emissions"
+   },
+   {
+    "media": "Public Sénat",
+    "url": "https://www.publicsenat.fr/actualites/politique/loi-de-simplification-le-conseil-constitutionnel-censure-la-suppression-des-zfe-et-lassouplissement-du-zan"
+   }
+  ]
+ },
+ {
+  "id": "climat-2040",
+  "court": "−90 % d'émissions en 2040",
+  "theme": "Climat, énergie et agriculture",
+  "sujets": [
+   "Écologie",
+   "Économie",
+   "Europe"
+  ],
+  "scrutin": "pe-184178",
+  "sens": 1,
+  "enonce": "L'Union européenne doit réduire ses émissions de gaz à effet de serre de 90 % d'ici 2040, par rapport à 1990.",
+  "aujourdhui": "Cet objectif a été adopté en février 2026. C'est une étape entre −55 % en 2030 et la neutralité carbone en 2050. Jusqu'à 5 points pourront venir de projets financés hors d'Europe.",
+  "accord": "on garde cet objectif, qui oblige à changer vite les transports, le chauffage, l'industrie et l'agriculture.",
+  "desaccord": "on vise un objectif plus bas ou plus tardif, ou on laisse chaque pays décider.",
+  "pour": "C'est le rythme recommandé par les scientifiques qui conseillent l'Union, et une trajectoire claire aide à investir.",
+  "contre": "L'effort est jugé trop rapide par plusieurs pays et peut peser sur l'industrie et sur le prix du chauffage et des transports.",
+  "contexte": "Accord modifiant la loi européenne sur le climat. Une partie de l'effort peut passer par des crédits carbone internationaux.",
+  "sources": [
+   {
+    "media": "Parlement européen",
+    "url": "https://www.europarl.europa.eu/news/fr/agenda/plenary-news/2026-02-09/4/loi-europeenne-sur-le-climat-reduire-les-emissions-de-90-d-ici-2040"
+   },
+   {
+    "media": "Toute l'Europe",
+    "url": "https://www.touteleurope.eu/environnement/les-vingt-sept-s-accordent-sur-un-objectif-climatique-pour-2040-au-prix-de-concessions/"
+   }
+  ],
+  "courte": true
+ },
+ {
+  "id": "restauration-nature",
+  "court": "Obligation de restaurer la nature",
+  "theme": "Nature, faune et flore",
+  "sujets": [
+   "Animaux et nature",
+   "Écologie",
+   "Agriculture"
+  ],
+  "scrutin": "pe-164499",
+  "sens": 1,
+  "enonce": "L'Union européenne doit obliger ses pays à remettre en état une partie de leur nature dégradée.",
+  "aujourdhui": "Un règlement européen de 2024 le prévoit pour les forêts, les rivières, les prairies ou les zones humides. Plus de 80 % des habitats naturels européens sont en mauvais état. Les règles agricoles peuvent être suspendues en cas de crise alimentaire.",
+  "accord": "chaque pays doit restaurer des milieux naturels, avec des objectifs chiffrés en 2030, 2040 et 2050.",
+  "desaccord": "pas d'obligation européenne. Chaque pays, ou chaque propriétaire, décide de ce qu'il restaure.",
+  "pour": "La nature recule partout, et la protéger ne suffit plus. Des milieux en bon état sont aussi utiles à l'agriculture.",
+  "contre": "Ces règles ajoutent des contraintes aux agriculteurs sans financement prévu, et peuvent réduire la production.",
+  "contexte": "Règlement européen sur la restauration de la nature, avec des objectifs contraignants à partir de 2030.",
+  "sources": [
+   {
+    "media": "franceinfo",
+    "url": "https://www.franceinfo.fr/environnement/biodiversite/biodiversite-trois-questions-sur-la-loi-pour-la-restauration-de-la-nature-adoptee-par-les-deputes-europeens_6393097.html"
+   },
+   {
+    "media": "Parlement européen",
+    "url": "https://www.europarl.europa.eu/news/fr/press-room/20240223IPR18078/le-parlement-adopte-un-reglement-pour-restaurer-20-des-terres-et-des-mers"
+   }
+  ],
+  "courte": true
+ },
+ {
+  "id": "loup",
+  "court": "Abattre plus facilement des loups",
+  "theme": "Nature, faune et flore",
+  "sujets": [
+   "Animaux et nature",
+   "Agriculture"
+  ],
+  "scrutin": "pe-176241",
+  "sens": 1,
+  "enonce": "Il doit être plus facile d'autoriser l'abattage de loups qui attaquent des troupeaux.",
+  "aujourdhui": "Le loup était une espèce « strictement protégée » en Europe. Depuis 2025, il est seulement « protégé ». La France fixe chaque année un nombre maximal de loups à abattre. On en comptait 1 023 dans le pays en 2023.",
+  "accord": "les tirs sont plus simples à autoriser, tant que l'espèce n'est pas menacée.",
+  "desaccord": "le loup reste strictement protégé et les tirs restent des exceptions.",
+  "pour": "Les loups sont plus nombreux et les attaques épuisent des éleveurs, malgré les chiens et les clôtures.",
+  "contre": "Le loup est utile à l'équilibre de la nature. Mieux protéger les troupeaux est plus efficace que tirer.",
+  "contexte": "Vote européen qui abaisse le niveau de protection du loup. Chaque pays peut garder des règles plus strictes.",
+  "sources": [
+   {
+    "media": "Parlement européen",
+    "url": "https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1813287"
+   },
+   {
+    "media": "Maire-info",
+    "url": "https://www.maire-info.com/imprimer2.php?param=29776"
+   },
+   {
+    "media": "Ministère de l'Agriculture",
+    "url": "https://agriculture.gouv.fr/loi-durgence-pour-la-protection-et-la-souverainete-agricoles-promulguee-par-le-president-de-la"
+   }
+  ]
+ },
+ {
+  "id": "especes-protegees",
+  "court": "Projets agricoles et espèces protégées",
+  "theme": "Nature, faune et flore",
+  "sujets": [
+   "Animaux et nature",
+   "Agriculture"
+  ],
+  "scrutin": "an-17-6765",
+  "sens": -1,
+  "enonce": "Un grand projet agricole doit obtenir plus facilement le droit de détruire l'habitat d'animaux ou de plantes protégés.",
+  "aujourdhui": "Détruire une espèce protégée ou son habitat est interdit. Une exception est possible sous trois conditions, dont une raison majeure d'intérêt public. Elle est étudiée au cas par cas.",
+  "accord": "cette raison majeure est reconnue d'office pour les projets agricoles jugés d'avenir.",
+  "desaccord": "chaque projet agricole doit continuer à prouver qu'il mérite une exception.",
+  "pour": "Des projets utiles à notre alimentation sont bloqués pendant des années par des procédures.",
+  "contre": "Sans insectes, oiseaux ni haies, l'agriculture elle-même s'affaiblit. Le cas par cas évite les abus.",
+  "contexte": "Amendements qui ont supprimé cette facilité de la loi d'urgence agricole, adoptés. Voter « pour » correspond donc à ne pas être d'accord.",
+  "sources": [
+   {
+    "media": "Amendement n° 798",
+    "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/2765/AN/798"
+   },
+   {
+    "media": "Texte adopté en commission",
+    "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b2765_texte-adopte-commission.pdf"
+   }
+  ]
+ },
+ {
+  "id": "fonds-marins",
+  "court": "Mines au fond des océans",
+  "theme": "Nature, faune et flore",
+  "sujets": [
+   "Animaux et nature",
+   "International"
+  ],
+  "scrutin": "an-16-840",
+  "sens": 1,
+  "enonce": "La France doit s'opposer aux mines au fond des océans tant qu'on n'a pas prouvé qu'elles sont sans danger pour la vie marine.",
+  "aujourdhui": "Les grands fonds contiennent des métaux utiles aux batteries et à l'électronique. Des pays négocient les règles d'une future exploitation dans les eaux internationales.",
+  "accord": "la France demande une pause mondiale et bloque les autorisations.",
+  "desaccord": "la France laisse la porte ouverte à cette exploitation, avec des règles.",
+  "pour": "Ces milieux sont très mal connus et se réparent très lentement. Les abîmer pourrait aussi aggraver le climat.",
+  "contre": "Ces métaux sont stratégiques. Si la France refuse, d'autres pays les exploiteront avec moins de précautions.",
+  "contexte": "Résolution adoptée en 2023. Une résolution exprime une position mais ne change pas la loi.",
+  "sources": [
+   {
+    "media": "ID, l'info durable",
+    "url": "https://www.linfodurable.fr/fonds-marins-lassemblee-demande-un-moratoire-international-sur-lexploitation-miniere-36416"
+   },
+   {
+    "media": "Texte adopté",
+    "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16t0061_texte-adopte-seance.pdf"
+   }
+  ]
+ },
+ {
+  "id": "sols",
+  "court": "Construire sur des terres naturelles",
+  "theme": "Nature, faune et flore",
+  "sujets": [
+   "Animaux et nature",
+   "Logement"
+  ],
+  "scrutin": "an-17-9951",
+  "sens": 1,
+  "enonce": "La construction de logements ne doit plus être limitée par la règle qui protège les terres naturelles et agricoles.",
+  "aujourdhui": "La loi de 2021 demande de réduire fortement la construction sur ces terres, puis de compenser toute nouvelle surface bétonnée d'ici 2050. C'est le « zéro artificialisation nette ».",
+  "accord": "les logements prévus dans certaines zones ne comptent plus dans cette limite.",
+  "desaccord": "les logements comptent comme le reste, et on construit d'abord sur des terrains déjà bétonnés.",
+  "pour": "Des communes n'ont plus de terrains disponibles. Cette règle fait monter les prix et bloque des familles.",
+  "contre": "Bétonner détruit des habitats d'animaux et de plantes, et aggrave les inondations. Il reste des friches à utiliser.",
+  "contexte": "Amendement du Rassemblement national, rejeté. Il ne visait que les zones choisies pour développer le logement.",
+  "sources": [
+   {
+    "media": "Amendement n° 22",
+    "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3188/AN/22"
+   },
+   {
+    "media": "Rapport de l'Assemblée nationale",
+    "url": "https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B3477.html"
+   }
   ]
  },
  {
@@ -943,7 +1272,8 @@
     "media": "Toute l'Europe",
     "url": "https://www.touteleurope.eu/l-ue-dans-le-monde/faute-d-accord-sur-les-avoirs-russes-les-vingt-sept-debloquent-un-pret-de-90-milliards-d-euros-pour-l-ukraine/"
    }
-  ]
+  ],
+  "courte": true
  },
  {
   "id": "budget-defense",
@@ -971,7 +1301,8 @@
     "media": "LCP, le détail de la loi",
     "url": "https://lcp.fr/actualites/armees-budget-priorites-tout-comprendre-sur-l-actualisation-de-la-programmation"
    }
-  ]
+  ],
+  "courte": true
  },
  {
   "id": "frontieres",
@@ -1002,6 +1333,142 @@
    {
     "media": "Public Sénat",
     "url": "https://www.publicsenat.fr/actualites/politique/menace-terroriste-quelles-sont-les-regles-europeennes-en-matiere-de-controle-aux-frontieres"
+   }
+  ],
+  "courte": true
+ },
+ {
+  "id": "gaza",
+  "court": "Gaza : sanctions commerciales contre Israël",
+  "theme": "Europe et défense",
+  "sujets": [
+   "International",
+   "Europe"
+  ],
+  "scrutin": "pe-179048",
+  "sens": 1,
+  "enonce": "L'Union européenne doit suspendre une partie de son accord commercial avec Israël à cause de la situation à Gaza.",
+  "aujourdhui": "La Commission européenne l'a proposé en septembre 2025. Les pays de l'Union n'avaient pas trouvé d'accord sur ce point en avril 2026.",
+  "accord": "l'Union retire à Israël des avantages commerciaux prévus par cet accord.",
+  "desaccord": "l'accord reste en place et l'Union passe par la diplomatie.",
+  "pour": "L'accord repose sur le respect des droits humains. L'Union doit agir face à la crise humanitaire à Gaza.",
+  "contre": "Israël est un partenaire attaqué par le Hamas. Le sanctionner peut réduire l'influence de l'Europe.",
+  "contexte": "Résolution « Gaza au point de rupture ». Elle demande aussi la libération des otages, une aide humanitaire et une solution à deux États.",
+  "sources": [
+   {
+    "media": "Parlement européen",
+    "url": "https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1842464"
+   },
+   {
+    "media": "Le360 avec AFP",
+    "url": "https://fr.le360.ma/monde/les-27-de-lue-ne-trouvent-pas-daccord-sur-de-nouvelles-sanctions-contre-israel_RNPWHWA5SNA6RMU4K2H6SLZPEQ/"
+   }
+  ]
+ },
+ {
+  "id": "audiovisuel-public",
+  "court": "Privatiser l'audiovisuel public",
+  "theme": "Culture et arts",
+  "sujets": [
+   "Culture",
+   "Économie"
+  ],
+  "scrutin": "an-17-9811",
+  "sens": 1,
+  "enonce": "L'État doit réduire fortement l'argent versé à France Télévisions et Radio France, pour en privatiser la plus grande partie.",
+  "aujourdhui": "L'audiovisuel public reçoit près de 3,9 milliards d'euros par an, pris sur la TVA depuis la fin de la redevance en 2022. France Télévisions en touche près des deux tiers.",
+  "accord": "la plupart des chaînes et des radios publiques sont vendues, quelques-unes restent publiques.",
+  "desaccord": "les chaînes et les radios restent publiques et financées par l'impôt.",
+  "pour": "L'État économiserait des milliards. Il existe déjà beaucoup de chaînes et de radios privées.",
+  "contre": "Le service public finance l'information, la création et les programmes que les chaînes privées délaissent.",
+  "contexte": "Amendement du Rassemblement national, rejeté. Il retirait 2,5 milliards d'euros en vue d'une privatisation. Un parti a pu le refuser sans exclure toute réforme.",
+  "sources": [
+   {
+    "media": "Sénat",
+    "url": "https://www.senat.fr/rap/a25-144-41/a25-144-41-syn.pdf"
+   },
+   {
+    "media": "Amendement n° 5",
+    "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3434/AN/5"
+   }
+  ],
+  "courte": true
+ },
+ {
+  "id": "culture-europe",
+  "court": "Plus d'argent européen pour la culture",
+  "theme": "Culture et arts",
+  "sujets": [
+   "Culture",
+   "Europe"
+  ],
+  "scrutin": "pe-163076",
+  "sens": 1,
+  "enonce": "L'Union européenne doit dépenser nettement plus pour la culture : cinéma, musique, livre, spectacle.",
+  "aujourdhui": "Le programme Europe créative dispose de 2,44 milliards d'euros pour 2021 à 2027, soit 0,2 % du budget européen. Il aide par exemple des films à sortir dans d'autres pays.",
+  "accord": "le budget européen de la culture augmente fortement après 2027.",
+  "desaccord": "le budget reste stable ou baisse, la culture relève surtout de chaque pays.",
+  "pour": "Les créateurs européens ont besoin de moyens face aux géants américains, et les demandes dépassent les fonds.",
+  "contre": "La culture est d'abord l'affaire des États. L'Europe a d'autres priorités pour son budget.",
+  "contexte": "Résolution sur le bilan du programme, adoptée. Elle demande une forte hausse de son budget pour 2028-2034, parmi d'autres mesures.",
+  "sources": [
+   {
+    "media": "Parlement européen",
+    "url": "https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1772325"
+   },
+   {
+    "media": "Toute l'Europe",
+    "url": "https://www.touteleurope.eu/?p=48847"
+   }
+  ]
+ },
+ {
+  "id": "artistes",
+  "court": "Protection européenne des artistes",
+  "theme": "Culture et arts",
+  "sujets": [
+   "Culture",
+   "Social",
+   "Europe"
+  ],
+  "scrutin": "pe-160117",
+  "sens": 1,
+  "enonce": "L'Union européenne doit fixer des règles communes pour mieux protéger les artistes et les techniciens de la culture.",
+  "aujourdhui": "Chaque pays a ses règles. La France a une assurance chômage adaptée aux intermittents du spectacle. La protection varie beaucoup d'un pays à l'autre.",
+  "accord": "une loi européenne garantit des conditions de travail décentes et un meilleur accès à la protection sociale.",
+  "desaccord": "chaque pays continue de décider seul du statut de ses artistes.",
+  "pour": "Beaucoup d'artistes ont des revenus faibles et irréguliers, et travaillent dans plusieurs pays.",
+  "contre": "La protection sociale relève des États. Une règle unique risque de mal s'adapter à chaque pays.",
+  "contexte": "Résolution qui demande une loi européenne à la Commission, adoptée. Elle n'oblige pas la Commission à agir.",
+  "sources": [
+   {
+    "media": "Parlement européen",
+    "url": "https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1766900"
+   }
+  ],
+  "courte": true
+ },
+ {
+  "id": "raves",
+  "court": "Sanctions contre les raves illégales",
+  "theme": "Culture et arts",
+  "sujets": [
+   "Culture",
+   "Justice"
+  ],
+  "scrutin": "an-17-6124",
+  "sens": 1,
+  "enonce": "Organiser une rave-party sans l'avoir déclarée doit être puni de prison.",
+  "aujourdhui": "Une rave de plus de 500 personnes doit être déclarée en préfecture. Sinon, les organisateurs risquent une amende de 1 500 euros. Les participants ne sont pas punis.",
+  "accord": "jusqu'à six mois de prison et 30 000 euros d'amende pour les organisateurs, et une amende pour les participants.",
+  "desaccord": "on garde l'amende actuelle, sans peine de prison.",
+  "pour": "Ces fêtes causent des dégâts chez des agriculteurs, du bruit et des risques pour les participants.",
+  "contre": "Punir pousse à la clandestinité, donc à plus de risques. Les fêtes libres sont aussi une pratique culturelle.",
+  "contexte": "Proposition de loi du parti Horizons, adoptée en première lecture. Le Sénat doit encore l'examiner.",
+  "sources": [
+   {
+    "media": "Banque des territoires",
+    "url": "https://www.banquedesterritoires.fr/les-deputes-durcissent-le-ton-contre-les-rave-parties"
    }
   ]
  },
@@ -1061,7 +1528,8 @@
     "media": "LCP",
     "url": "https://lcp.fr/actualites/reseaux-sociaux-pourquoi-le-conseil-constitutionnel-a-censure-l-interdiction-pour-les"
    }
-  ]
+  ],
+  "courte": true
  },
  {
   "id": "euro-numerique",

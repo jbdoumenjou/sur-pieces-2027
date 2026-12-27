@@ -128,11 +128,13 @@ function axe(a) {
 
 function montrerResultats() {
   const nb = Object.keys(retenues()).length;
-  const recommencer = el('p', { class: 'nav' },
+  const reste = donnees.questions.length - questions.length;
+  const recommencer = () => el('p', { class: 'nav' },
+    reste ? el('button', { type: 'button', onclick: continuer }, `Continuer avec ${reste} autres questions`) : null,
     el('button', { type: 'button', class: 'discret', onclick: () => { index = 0; montrerQuestion(); } }, 'Revoir mes réponses'),
-    el('button', { type: 'button', class: 'discret', onclick: montrerAccueil }, 'Changer de thèmes'));
+    el('button', { type: 'button', class: 'discret', onclick: montrerAccueil }, 'Changer de version ou de thèmes'));
   if (nb < MIN_REPONSES) {
-    afficher(el('h2', {}, 'Pas assez de réponses'), el('p', {}, `Il faut au moins ${MIN_REPONSES} réponses pour une comparaison utile. Vous en avez donné ${nb}.`), recommencer);
+    afficher(el('h2', {}, 'Pas assez de réponses'), el('p', {}, `Il faut au moins ${MIN_REPONSES} réponses pour une comparaison utile. Vous en avez donné ${nb}.`), recommencer());
     return;
   }
   const { classees, partielles, insuffisantes } = classer(donnees.entites, retenues());
@@ -140,8 +142,9 @@ function montrerResultats() {
   afficher(
     el('h2', {}, 'Vos proximités de vote'),
     el('p', {}, `Calcul fait sur vos ${nb} réponses. Il compare vos avis à des votes passés. Les programmes sont présentés plus bas, à part. Un écart de quelques points n’est pas significatif.`),
+    recommencer(),
     el('h3', {}, 'Vous et les candidats en un coup d’œil'),
-    el('p', {}, axes.length ? 'Vos réponses sur les grands axes, d’après les votes. L’astérisque signale un candidat placé grâce à son programme.' : 'Vos réponses ne suffisent pas pour vous placer sur un axe. Choisissez plus de thèmes pour l’obtenir.'),
+    el('p', {}, axes.length ? 'Vos réponses sur les grands axes, d’après les votes. L’astérisque signale un candidat placé grâce à son programme.' : 'Vos réponses ne suffisent pas pour vous placer sur un axe. Répondez à plus de questions pour l’obtenir.'),
     ...axes,
     axes.length && axes.length < donnees.axes.length ? el('p', { class: 'doux' }, `Il manque ${donnees.axes.length - axes.length} axe${s(donnees.axes.length - axes.length)}, faute de réponses sur ces sujets.`) : null,
     el('p', {}, el('a', { href: 'comparer.html' }, 'Voir la comparaison complète')),
@@ -157,36 +160,59 @@ function montrerResultats() {
     el('ul', { class: 'resultats' }, ...donnees.lus.map(programme).filter(Boolean)),
     el('h3', {}, 'Les autres candidats'),
     el('p', {}, `${donnees.sansVotes.join(', ')} : pas de votes nationaux ou européens que l’on puisse leur attribuer. `, el('a', { href: 'candidats.html' }, 'Consultez leurs fiches et leurs programmes.')),
-    recommencer,
+    recommencer(),
   );
 }
 
-// Accueil : choix des thèmes. Les nœuds de la page sont gardés pour y revenir depuis les résultats.
+// Accueil : choix de la version. Les nœuds de la page sont gardés pour y revenir depuis les résultats.
 const accueil = [...zone.childNodes];
 const montrerAccueil = () => afficher(...accueil);
 const cases = [...zone.querySelectorAll('input[name=theme]')];
 const commencer = document.getElementById('commencer');
 const basculer = document.getElementById('basculer');
 const compte = document.getElementById('compte');
-function majThemes() {
-  const nb = cases.filter((c) => c.checked).reduce((t, c) => t + Number(c.dataset.nb), 0);
-  const minutes = Math.max(2, Math.round(nb / 4));
+const themes = document.getElementById('themes');
+const formules = [...zone.querySelectorAll('input[name=formule]')];
+
+/** Questions de la version choisie : courte, complète ou par thèmes. */
+function selection() {
+  const formule = formules.find((f) => f.checked).value;
+  if (formule === 'courte') return melangees.filter((q) => q.courte);
+  if (formule === 'complete') return melangees;
+  const choisis = cases.filter((c) => c.checked).map((c) => c.value);
+  return melangees.filter((q) => choisis.includes(q.theme));
+}
+
+function maj() {
+  themes.hidden = !formules.find((f) => f.value === 'themes').checked;
+  const nb = selection().length;
   commencer.disabled = nb < MIN_REPONSES;
-  compte.textContent = nb < MIN_REPONSES ? `${nb} question${s(nb)} : il en faut au moins ${MIN_REPONSES}, choisissez un thème de plus.` : `${nb} questions, environ ${minutes} minutes`;
+  compte.textContent = nb < MIN_REPONSES ? `${nb} question${s(nb)} : il en faut au moins ${MIN_REPONSES}, choisissez un thème de plus.` : `${nb} questions, environ ${Math.max(2, Math.round(nb / 4))} minutes`;
   basculer.textContent = cases.every((c) => c.checked) ? 'Tout décocher' : 'Tout cocher';
 }
-for (const c of cases) c.addEventListener('change', majThemes);
+
+/** Va à la première question sans réponse, ou au début si tout est rempli. */
+function reprendre() {
+  index = Math.max(0, questions.findIndex((q) => !reponses[q.id]));
+  montrerQuestion();
+}
+
+/** Passe à la version complète. Les questions déjà vues restent devant, avec leurs réponses. */
+function continuer() {
+  for (const f of formules) f.checked = f.value === 'complete';
+  maj();
+  const vues = questions.length;
+  questions = [...questions, ...melangees.filter((q) => !questions.includes(q))];
+  index = vues;
+  montrerQuestion();
+}
+
+for (const c of [...cases, ...formules]) c.addEventListener('change', maj);
 basculer.addEventListener('click', () => {
   const tout = !cases.every((c) => c.checked);
   for (const c of cases) c.checked = tout;
-  majThemes();
+  maj();
 });
-commencer.addEventListener('click', () => {
-  const choisis = cases.filter((c) => c.checked).map((c) => c.value);
-  questions = melangees.filter((q) => choisis.includes(q.theme));
-  // Au retour, on reprend à la première question sans réponse.
-  index = Math.max(0, questions.findIndex((q) => !reponses[q.id]));
-  montrerQuestion();
-});
-document.getElementById('themes').hidden = false;
-majThemes();
+commencer.addEventListener('click', () => { questions = selection(); reprendre(); });
+document.getElementById('formules').hidden = false;
+maj();
