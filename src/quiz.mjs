@@ -193,9 +193,12 @@ function carteSimple(e) {
     const a = p * reponses[q.id].valeur;
     sujets[p === null || p === undefined ? 'absent' : a > 0.5 ? 'oui' : a < -0.5 ? 'non' : 'partage'].push(q.simple.titre);
   }
-  const ligne = (titre, l) => (l.length ? el('li', {}, el('strong', {}, `${titre} (${l.length}) : `), `${l.join(', ')}.`) : null);
-  return el('li', { class: 'carte' }, el('h4', {}, e.nom), candidature(e),
-    el('ul', { class: 'sens' }, ligne('Comme vous', sujets.oui), ligne('Pas comme vous', sujets.non), ligne('Avis partagé ou abstention', sujets.partage), ligne('Pas de vote connu', sujets.absent)),
+  // Une case par réponse. Les nombres écrits dessous disent la même chose : la barre est ignorée par les lecteurs d'écran.
+  const cellule = (type) => el('span', { class: `cellule c-${type}`, 'aria-hidden': 'true' });
+  const barre = el('div', { class: 'barre', 'aria-hidden': 'true' }, ...['oui', 'partage', 'non', 'absent'].flatMap((type) => sujets[type].map(() => cellule(type))));
+  const ligne = (titre, type) => (sujets[type].length ? el('li', {}, cellule(type), el('strong', {}, `${titre} (${sujets[type].length}) : `), `${sujets[type].join(', ')}.`) : null);
+  return el('li', { class: 'carte' }, el('h4', {}, e.nom), candidature(e), barre,
+    el('ul', { class: 'sens' }, ligne('Comme vous', 'oui'), ligne('Avis partagé ou abstention', 'partage'), ligne('Pas comme vous', 'non'), ligne('Pas de vote connu', 'absent')),
     detail(e));
 }
 

@@ -148,6 +148,7 @@ test('version découverte : exemple, résultat sans score, puis suite avec la ve
   for (const t of await page.locator('#quiz .resultats ul.sens').allTextContents()) {
     expect([...t.matchAll(/ \((\d+)\) : /g)].reduce((x, m) => x + Number(m[1]), 0), t).toBe(11);
   }
+  expect(await page.locator('#quiz .barre').evaluateAll((l) => l.every((b) => b.children.length === 11))).toBe(true);
   expect(await page.locator('#quiz').innerText()).not.toMatch(/\b(null|undefined|NaN)\b|\d %/);
   await page.getByText(/^Voir les autres résultats/).click();
   await sansDebordement(page);
