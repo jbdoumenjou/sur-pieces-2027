@@ -3321,5 +3321,60 @@
   },
   "titre": "Establishment of the digital euro",
   "url": "https://howtheyvote.eu/votes/195719"
+ },
+ "pe-201347": {
+  "adopte": true,
+  "chambre": "Parlement européen",
+  "date": "2026-11-25",
+  "formations": {
+   "DEM": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 3
+   },
+   "ECO": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "EPR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 5
+   },
+   "HOR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 2
+   },
+   "LFI": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 7
+   },
+   "LR": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 6
+   },
+   "REC": {
+    "abstention": 0,
+    "contre": 1,
+    "pour": 0
+   },
+   "RN": {
+    "abstention": 0,
+    "contre": 25,
+    "pour": 0
+   },
+   "SOC": {
+    "abstention": 0,
+    "contre": 0,
+    "pour": 6
+   }
+  },
+  "personnes": {},
+  "titre": "Establishing Horizon Europe, the Framework Programme for Research and Innovation, for the period 2028-2034 laying down its rules for participation and dissemination, and repealing Regulation (EU) 2021/695",
+  "url": "https://howtheyvote.eu/votes/201347"
  }
 }

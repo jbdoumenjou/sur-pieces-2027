@@ -73,7 +73,7 @@ for (const [version, liste, attendues] of [['complète', questions, 8], ['courte
 test('réponses au hasard : aucune formation n’est avantagée de façon anormale', () => {
   let graine = 1;
   const hasard = () => (graine = (graine * 48271) % 2147483647) / 2147483647;
-  const tours = 5000;
+  const tours = 50_000; // avec 5 000 tirages, l'erreur (0,6 point) dépassait l'écart à la limite
   const premieres = {};
   for (let i = 0; i < tours; i++) {
     const rep = Object.fromEntries(questions.map((q) => [q.id, { valeur: hasard() < 0.5 ? 1 : -1, important: false }]));

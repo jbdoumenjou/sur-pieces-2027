@@ -9,7 +9,7 @@ import { COUVERTURE_COMPLETE, COUVERTURE_PARTIELLE, MIN_REPONSES, MIN_VOTANTS_AN
 const SORTIE = new URL('../dist/', import.meta.url);
 const DEPOT = 'https://github.com/jbdoumenjou/sur-pieces-2027';
 const SITE = 'https://jbdoumenjou.github.io/sur-pieces-2027/';
-const MAJ = '27 décembre 2026';
+const MAJ = '29 décembre 2026';
 
 const e = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const dateFr = (d) => new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
@@ -116,7 +116,7 @@ const accueil = page('index.html', 'Sur pièces 2027 : comparez vos avis aux vot
 <fieldset id="formules">
 <legend>Choisissez votre version</legend>
 <ul class="formules">
-<li><label><input type="radio" name="formule" value="decouverte"> <span><strong>Découverte</strong> : ${decouverte.length} questions de la vie quotidienne, avec des mots simples. Idéale si vous suivez peu la politique.</span></label></li>
+<li><label><input type="radio" name="formule" value="decouverte"> <span><strong>Découverte</strong> : ${decouverte.length} questions de la vie quotidienne, environ ${minutes(decouverte.length)} minutes. Pour une première idée.</span></label></li>
 <li><label><input type="radio" name="formule" value="courte" checked> <span><strong>Courte</strong> : ${courte.length} questions, environ ${minutes(courte.length)} minutes. L’essentiel, sur tous les grands axes.</span></label></li>
 <li><label><input type="radio" name="formule" value="complete"> <span><strong>Complète</strong> : ${questions.length} questions, environ ${minutes(questions.length)} minutes. Le résultat est plus solide.</span></label></li>
 <li><label><input type="radio" name="formule" value="themes"> <span><strong>Par thèmes</strong> : vous choisissez les sujets qui comptent pour vous.</span></label></li>
@@ -389,10 +389,10 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <p>Nous n’avons pas choisi une carte à deux dimensions, comme les boussoles politiques. Elle oblige à mélanger des sujets sans rapport, et ${lien('https://research-portal.uu.nl/en/publications/visualizing-opinion-space-in-voting-advice-applications-a-user-st/', 'une étude')} montre qu’une carte de ce type peut être plus difficile à interpréter.</p>
 <p>Des sujets sont absents des axes parce que leur sens est ambigu. Exemple : La France insoumise a voté la suppression des zones à faibles émissions, avec la droite. Compter ce vote comme un refus de l’écologie serait trompeur. De même, elle s’est abstenue sur les places réservées aux boursiers, car elle juge la mesure trop faible. Sur les droits, voter contre un texte européen peut aussi vouloir dire que la décision doit rester nationale. Le vote sur l’antisémitisme à l’université est hors des axes : tous les groupes disent le combattre, leur désaccord porte sur les sanctions. Tous ces votes figurent dans le ${'<a href="comparer.html#damier">tableau sujet par sujet</a>'}.</p>
 <h2 id="decouverte">La version Découverte</h2>
-<p>Elle s’adresse aux personnes qui suivent peu la politique. Elle pose ${decouverte.length} questions avec des mots simples. Les votes et le calcul sont les mêmes que dans les autres versions.</p>
+<p>Elle pose ${decouverte.length} questions sur la vie quotidienne, pour une première idée. Les votes et le calcul sont les mêmes que dans les autres versions.</p>
 <p>Questions retenues : ${decouverte.map((q) => `<a href="votes.html#${q.id}">${e(q.simple.titre)}</a>`).join(', ')}.</p>
 <ul>
-<li><strong>Une question simplifiée perd des nuances.</strong> La question détaillée, le vote et les sources restent accessibles sous chaque question.</li>
+<li><strong>Une question courte perd des nuances.</strong> La question détaillée, le vote et les sources restent accessibles sous chaque question.</li>
 <li><strong>« Je ne sais pas » est une vraie réponse.</strong> Elle affiche un exemple, puis permet de passer. Une question passée ne compte pas.</li>
 <li><strong>Le résultat n’a ni classement ni pourcentage.</strong> Il montre les trois partis les plus proches, ou plus en cas d’égalité, par ordre alphabétique. Un candidat sans groupe peut y figurer si ses votes personnels sont assez nombreux. Avec des réponses au hasard, les deux premiers ont moins de cinq points d’écart dans 63 % des cas : un podium serait trompeur.</li>
 <li><strong>Les partis n’ont pas tous la même chance de ressortir.</strong> Avec des réponses au hasard, chacun apparaît parmi les partis affichés dans 29 % (Parti socialiste) à 39 % des cas (La France insoumise). Un test vérifie qu’en répondant comme une formation classée, on la retrouve en tête.</li>
@@ -413,7 +413,7 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <h2>Les limites à connaître</h2>
 <ul>
 <li><strong>Le choix des votes est un choix humain.</strong> Prendre d’autres votes changerait les résultats. La liste est publique et chacun peut en proposer d’autres.</li>
-<li><strong>Les formations isolées ressortent plus.</strong> Quand plusieurs partis votent de façon proche, ils se partagent la première place. Avec des réponses au hasard, le Rassemblement national arrive premier dans 24 % des cas et Renaissance dans 6 %, car ses votes ressemblent beaucoup à ceux du MoDem et d’Horizons. Regardez donc l’ensemble des scores, pas seulement le premier.</li>
+<li><strong>Les formations isolées ressortent plus.</strong> Quand plusieurs partis votent de façon proche, ils se partagent la première place. Avec des réponses au hasard, le Rassemblement national arrive premier dans 25 % des cas et Renaissance dans 6 %, car ses votes ressemblent beaucoup à ceux du MoDem et d’Horizons. Regardez donc l’ensemble des scores, pas seulement le premier.</li>
 <li><strong>Un vote ne dit pas pourquoi.</strong> Un parti peut rejeter un texte qu’il juge trop faible, ou à cause d’un autre article. Nos énoncés résument parfois un texte plus large.</li>
 <li><strong>Un parti n’est pas un candidat.</strong> Le candidat peut s’écarter des votes de son groupe.</li>
 <li><strong>Un vote passé n’est pas un programme.</strong> Un parti peut changer d’avis. Comparez avec la page ${'<a href="programmes.html">Programmes</a>'}.</li>
@@ -436,7 +436,7 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <li>Chaque position s’appuie sur une phrase exacte du programme, avec un lien. Un contrôle hebdomadaire vérifie que la phrase figure toujours à cette adresse.</li>
 <li>« D’accord » et « pas d’accord » se rapportent à notre énoncé. C’est notre lecture de la phrase, que vous pouvez vérifier.</li>
 <li>« En parle sans trancher » signifie que le texte aborde le sujet, mais propose autre chose ou ne répond pas à la question précise.</li>
-<li>Les programmes n’entrent pas dans le score. Ils sont trop inégaux : certains comptent des centaines de pages, d’autres un tract. Après le questionnaire, ils sont rangés selon le nombre de points communs avec vous, puis selon le nombre de désaccords. Chaque sujet compte une fois, même si vous l’avez marqué comme important. Cet ordre avantage donc les programmes qui abordent beaucoup de nos questions : avec des réponses au hasard, celui de Jean-Luc Mélenchon arrive premier dans 62 % des cas en version courte et 93 % en version complète.</li>
+<li>Les programmes n’entrent pas dans le score. Ils sont trop inégaux : certains comptent des centaines de pages, d’autres un tract. Après le questionnaire, ils sont rangés selon le nombre de points communs avec vous, puis selon le nombre de désaccords. Chaque sujet compte une fois, même si vous l’avez marqué comme important. Cet ordre avantage donc les programmes qui abordent beaucoup de nos questions : avec des réponses au hasard, celui de Jean-Luc Mélenchon arrive premier dans 62 % des cas en version courte et 92 % en version complète.</li>
 <li>Nous ne citons que les programmes, pas les déclarations dans la presse.</li>
 </ul>
 <h2 id="familles">Les familles politiques</h2>

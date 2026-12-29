@@ -1498,6 +1498,43 @@
   ]
  },
  {
+  "id": "recherche-europe",
+  "court": "Budget européen pour la recherche",
+  "theme": "Europe et défense",
+  "sujets": [
+   "Recherche",
+   "Europe",
+   "Économie"
+  ],
+  "scrutin": "pe-201347",
+  "sens": 1,
+  "enonce": "L'Union européenne doit augmenter fortement son budget pour la recherche.",
+  "aujourdhui": "Le programme Horizon Europe finance des chercheurs et des entreprises. Pour 2028-2034, la Commission européenne propose 175 milliards d'euros, soit le double d'avant. Le Parlement européen en demande 200. Les pays n'ont pas encore trouvé d'accord : leur sommet est reporté à janvier 2027.",
+  "accord": "le budget européen de la recherche augmente fortement à partir de 2028.",
+  "desaccord": "ce budget augmente peu, ou pas du tout. Chaque pays peut toujours financer ses propres recherches.",
+  "pour": "Investir ensemble dans des projets ambitieux, comme l'informatique quantique ou l'énergie de fusion, aide l'Europe à rester compétitive et autonome.",
+  "contre": "Un budget européen en forte hausse coûte cher aux contribuables français. Il ne faut pas le décider juste avant la présidentielle de 2027.",
+  "contexte": "Ce vote de novembre 2026 ouvre les négociations avec les pays : il n'adopte pas encore le programme. Le Rassemblement national et Reconquête ont voté contre, comme sur cinq autres textes du futur budget européen le même jour. Leur vote peut donc viser ce budget plutôt que la recherche.",
+  "sources": [
+   {
+    "media": "Parlement européen",
+    "url": "https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1830533"
+   },
+   {
+    "media": "Agence Europe",
+    "url": "https://agenceurope.eu/en/bulletin/article/13990/15/european-parliament-adopts-negotiating-position-on-horizon-europe-programme-for-2028-2034"
+   },
+   {
+    "media": "Boursorama avec AFP",
+    "url": "https://www.boursorama.com/actualite-economique/actualites/un-mega-budget-renforce-pour-l-ue-le-parlement-europeen-donne-son-feu-vert-93039d7b55ec4a0735fa01cf7b38a9a2"
+   },
+   {
+    "media": "RTBF",
+    "url": "https://www.rtbf.be/article/pas-de-budget-europeen-pour-noel-le-sommet-des-dirigeants-de-l-ue-est-reporte-en-janvier-11828221"
+   }
+  ]
+ },
+ {
   "id": "audiovisuel-public",
   "court": "Privatiser l'audiovisuel public",
   "theme": "Culture et arts",
