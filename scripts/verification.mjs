@@ -14,7 +14,7 @@ function affirmations(etats) {
       ...Object.entries(v.personnes).map(([id, x]) => `${nom(id)} (à titre personnel) : ${x}`),
     ];
     return [
-      { id: `question:${q.id}`, lot: 'questions', texte: [`Énoncé : ${q.enonce}`, `Aujourd’hui : ${q.aujourdhui}`, `D’accord veut dire : ${q.accord}`, `Pas d’accord veut dire : ${q.desaccord}`, `Argument pour : ${q.pour}`, `Argument contre : ${q.contre}`, `Contexte du vote : ${q.contexte}`], sources: urls([...q.sources, v]) },
+      { id: `question:${q.id}`, lot: 'questions', texte: [`Énoncé : ${q.enonce}`, `Aujourd’hui : ${q.aujourdhui}`, `D’accord veut dire : ${q.accord}`, `Pas d’accord veut dire : ${q.desaccord}`, `Argument pour : ${q.pour}`, `Argument contre : ${q.contre}`, `Contexte du vote : ${q.contexte}`, ...(q.simple ? [`Version simplifiée, à comparer à l’énoncé (mêmes faits, même sens, même neutralité) : ${q.simple.titre}. ${q.simple.question} Aujourd’hui : ${q.simple.aujourdhui} Certains disent oui : ${q.simple.pour} D’autres disent non : ${q.simple.contre} Exemple : ${q.simple.exemple.cas} Si oui : ${q.simple.exemple.oui} Si non : ${q.simple.exemple.non}`] : [])], sources: urls([...q.sources, v]) },
       { id: `vote:${q.id}`, lot: 'questions', texte: [`Énoncé : ${q.enonce}`, `Scrutin : ${v.chambre}, ${v.date}, ${v.titre}`, `Résultat : ${v.adopte ? 'adopté' : 'rejeté'}`, `Voix pour/contre/abstention : ${voix.join(' ; ')}`, `Lecture : voter « pour » revient à être ${q.sens === 1 ? 'd’accord' : 'pas d’accord'} avec l’énoncé.`], sources: [v.url] },
     ];
   });

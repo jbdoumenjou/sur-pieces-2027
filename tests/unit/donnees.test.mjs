@@ -35,6 +35,22 @@ test('les énoncés ne nomment ni parti ni candidat', () => {
   for (const q of questions) for (const n of noms) assert.ok(!q.enonce.includes(n), `${q.id} cite ${n}`);
 });
 
+test('version découverte : phrases courtes, deux camps équilibrés, aucun parti cité', () => {
+  const simples = questions.filter((q) => q.simple);
+  assert.equal(simples.length, 12);
+  const noms = [...candidats.map((c) => c.nom), 'Rassemblement national', 'insoumise', 'Renaissance', 'Républicains', 'socialiste', 'Reconquête', 'Horizons', 'Écologistes'];
+  const proche = (a, b) => a.length / b.length > 0.6 && a.length / b.length < 1.67;
+  for (const { id, simple: x } of simples) {
+    assert.ok(x.titre && x.question.endsWith(' ?'), id);
+    const textes = [x.question, x.aujourdhui, x.pour, x.contre, x.exemple.cas, x.exemple.oui, x.exemple.non];
+    for (const t of textes.slice(1)) assert.ok(t.endsWith('.'), `${id} : ${t}`);
+    for (const p of textes.flatMap((t) => t.split(/(?<=[.?:])\s+/))) assert.ok(p.split(/\s+/).length <= 20, `${id} : phrase trop longue : ${p}`);
+    for (const n of noms) assert.ok(!textes.join(' ').includes(n), `${id} cite ${n}`);
+    assert.ok(proche(x.pour, x.contre), `${id} : un camp est plus développé que l’autre (${(x.pour.length / x.contre.length).toFixed(2)})`);
+    assert.ok(proche(x.exemple.oui, x.exemple.non), `${id} : exemple déséquilibré (${(x.exemple.oui.length / x.exemple.non.length).toFixed(2)})`);
+  }
+});
+
 test('chaque vote départage au moins deux formations', () => {
   for (const [id, v] of Object.entries(votes)) {
     const sens = new Set(Object.values(v.formations).map((c) => Math.sign(c.pour - c.contre)));

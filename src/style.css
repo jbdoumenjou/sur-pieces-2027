@@ -154,8 +154,14 @@ legend{font-weight:600;padding:0 .4rem}
 .formules label{display:flex;gap:.6rem;align-items:baseline;padding:.5rem 0;cursor:pointer}
 input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--accent);vertical-align:-.2em}
 button:disabled{opacity:.55;cursor:not-allowed}
+.simple{max-width:46rem}
+.simple .enonce{margin-top:.2rem}
+.situation{margin:1rem 0 0;font-weight:600;color:var(--accent)}
+.simple .avant-apres h3{margin:0;font-size:1.05rem}
+.exemple:focus{outline:3px solid var(--accent);outline-offset:2px}
+.absentes p{margin:.1rem 0 .6rem}
 .inconnus{margin:.8rem 0 0}
-#quiz>p,#quiz>ul,#quiz>div>p,.dates>ul,.dates>p{max-width:46rem}
+#quiz>p,#quiz>ul:not(.resultats),#quiz>div>p,.dates>ul,.dates>p{max-width:46rem}
 .resultats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,30rem),1fr));gap:1rem;align-items:start}
 .resultats .carte{margin:0;min-width:0}
 .question>*{min-width:0}

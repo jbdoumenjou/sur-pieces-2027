@@ -18,6 +18,14 @@
 - Mettre `"sens": -1` si voter « pour » revient à être en désaccord avec l'énoncé.
 - Lancer `python3 scripts/fetch_votes.py`, puis `npm test`.
 
+## Modifier une question de la version Découverte
+
+- Le champ `simple` contient la version simplifiée : `titre`, `question`, `aujourdhui`, `pour`, `contre` et `exemple` (un cas, puis ce que changent « oui » et « non »).
+- Répondre « oui » doit toujours revenir à être d'accord avec `enonce`.
+- N'ajouter aucun fait absent de la question détaillée ou de ses sources.
+- Des phrases de 20 mots au plus, sans mot technique non expliqué, et deux camps de longueur comparable.
+- Faire relire par une personne qui suit peu la politique : elle reformule la question, puis répond aussi à `enonce`. Si sa réponse change, réécrire.
+
 ## Ajouter une position de programme
 
 - Modifier `data/programmes.json` : question, candidat, `avis`, `citation`, `url`, et `note` si la phrase a besoin d'une précision.

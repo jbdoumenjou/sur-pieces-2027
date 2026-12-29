@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { accord, classer, MIN_REPONSES, position, positionPersonne, rangerProgrammes } from '../../src/score.mjs';
+import { accord, classer, MIN_REPONSES, plusProches, position, positionPersonne, rangerProgrammes } from '../../src/score.mjs';
 import { entites, questions } from '../../scripts/donnees.mjs';
 
 const AN = 'Assemblée nationale';
@@ -56,10 +56,10 @@ test('l’ordre des formations dans les données n’influence pas le classement
   assert.deepEqual(ordre(entites), ordre([...entites].reverse()));
 });
 
-for (const [version, liste] of [['complète', questions], ['courte', questions.filter((q) => q.courte)]]) test(`répondre exactement comme une formation la place en tête (version ${version})`, () => {
+for (const [version, liste, attendues] of [['complète', questions, 8], ['courte', questions.filter((q) => q.courte), 8], ['découverte', questions.filter((q) => q.simple), 9]]) test(`répondre exactement comme une formation la place en tête (version ${version})`, () => {
   // Seules comptent les formations que cette version peut classer.
   const classables = new Set(classer(entites, Object.fromEntries(liste.map((q) => [q.id, { valeur: 1, important: false }]))).classees.map((x) => x.id));
-  assert.equal(classables.size, 8);
+  assert.equal(classables.size, attendues);
   for (const f of entites.filter((x) => classables.has(x.id))) {
     const rep = Object.fromEntries(liste.filter((q) => f.positions[q.id]).map((q) => [q.id, { valeur: Math.sign(f.positions[q.id]), important: false }]));
     const { classees } = classer(entites, rep);
@@ -85,6 +85,28 @@ test('réponses au hasard : aucune formation n’est avantagée de façon anorma
   for (const [id, n] of Object.entries(premieres)) {
     assert.ok(n < attendu * 2 && n > attendu / 3, `${id} arrive en tête ${n} fois sur ${tours}, attendu environ ${Math.round(attendu)}`);
   }
+});
+
+// La version Découverte montre plusieurs partis sans les classer : c'est leur présence dans cette liste qui compte.
+test('version découverte, réponses au hasard : chaque parti classé a une chance comparable d’être affiché', () => {
+  let graine = 1;
+  const hasard = () => (graine = (graine * 48271) % 2147483647) / 2147483647;
+  const tours = 5000;
+  const affiches = {};
+  for (let i = 0; i < tours; i++) {
+    const rep = Object.fromEntries(questions.filter((q) => q.simple).map((q) => [q.id, { valeur: hasard() < 0.5 ? 1 : -1, important: false }]));
+    for (const x of plusProches(classer(entites, rep).classees)) affiches[x.id] = (affiches[x.id] ?? 0) + 1;
+  }
+  assert.equal(Object.keys(affiches).length, 9);
+  for (const [id, n] of Object.entries(affiches)) assert.ok(n / tours > 0.25 && n / tours < 0.45, `${id} : affiché dans ${Math.round((100 * n) / tours)} % des cas`);
+});
+
+test('plus proches : trois formations, les égalités en plus, par ordre alphabétique', () => {
+  const l = (...scores) => scores.map((score, i) => ({ nom: 'edcba'[i], score }));
+  assert.deepEqual(plusProches(l(0.9, 0.8, 0.7, 0.6)).map((x) => x.nom), ['c', 'd', 'e']);
+  assert.deepEqual(plusProches(l(0.9, 0.8, 0.704, 0.698, 0.6)).map((x) => x.nom), ['b', 'c', 'd', 'e']);
+  assert.deepEqual(plusProches(l(0.9, 0.8)).map((x) => x.nom), ['d', 'e']);
+  assert.deepEqual(plusProches([]), []);
 });
 
 test('des réponses opposées donnent un score complémentaire', () => {

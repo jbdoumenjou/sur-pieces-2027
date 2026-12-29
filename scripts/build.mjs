@@ -90,6 +90,7 @@ const anciennete = (c) => (c.programme?.etat === 'ancien' ? `Programme de ${c.pr
 
 const themes = [...new Set(questions.map((q) => q.theme))];
 const courte = questions.filter((q) => q.courte);
+const decouverte = questions.filter((q) => q.simple);
 const minutes = (nb) => Math.max(2, Math.round(nb / 4));
 const NOMBRES = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix', 'onze', 'douze'];
 const nbAxes = NOMBRES[axes.length];
@@ -98,7 +99,7 @@ const votesParAxe = `${NOMBRES[Math.min(...tailles)]} à ${NOMBRES[Math.max(...t
 
 // Accueil et questionnaire
 const donneesQuiz = {
-  questions: questions.map((q) => ({ id: q.id, theme: q.theme, courte: Boolean(q.courte), enonce: q.enonce, sujets: q.sujets, aujourdhui: q.aujourdhui, accord: q.accord, desaccord: q.desaccord, pour: q.pour, contre: q.contre, sources: q.sources, contexte: q.contexte, chambre: votes[q.scrutin].chambre, date: dateFr(votes[q.scrutin].date), url: votes[q.scrutin].url })),
+  questions: questions.map((q) => ({ id: q.id, theme: q.theme, courte: Boolean(q.courte), simple: q.simple, enonce: q.enonce, sujets: q.sujets, aujourdhui: q.aujourdhui, accord: q.accord, desaccord: q.desaccord, pour: q.pour, contre: q.contre, sources: q.sources, contexte: q.contexte, chambre: votes[q.scrutin].chambre, date: dateFr(votes[q.scrutin].date), url: votes[q.scrutin].url })),
   entites,
   sansVotes,
   axes: axesPlaces.map(({ absents, ...a }) => a),
@@ -115,6 +116,7 @@ const accueil = page('index.html', 'Sur pièces 2027 : comparez vos avis aux vot
 <fieldset id="formules">
 <legend>Choisissez votre version</legend>
 <ul class="formules">
+<li><label><input type="radio" name="formule" value="decouverte"> <span><strong>Découverte</strong> : ${decouverte.length} questions de la vie quotidienne, avec des mots simples. Idéale si vous suivez peu la politique.</span></label></li>
 <li><label><input type="radio" name="formule" value="courte" checked> <span><strong>Courte</strong> : ${courte.length} questions, environ ${minutes(courte.length)} minutes. L’essentiel, sur tous les grands axes.</span></label></li>
 <li><label><input type="radio" name="formule" value="complete"> <span><strong>Complète</strong> : ${questions.length} questions, environ ${minutes(questions.length)} minutes. Le résultat est plus solide.</span></label></li>
 <li><label><input type="radio" name="formule" value="themes"> <span><strong>Par thèmes</strong> : vous choisissez les sujets qui comptent pour vous.</span></label></li>
@@ -386,6 +388,16 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <p>Chaque axe fait la moyenne de ${votesParAxe} votes choisis parce qu’ils vont dans le même sens. Au-delà de 75 % dans une direction, la position est dite « nettement » marquée, entre 25 et 75 % « plutôt », en dessous « partagée ».</p>
 <p>Nous n’avons pas choisi une carte à deux dimensions, comme les boussoles politiques. Elle oblige à mélanger des sujets sans rapport, et ${lien('https://research-portal.uu.nl/en/publications/visualizing-opinion-space-in-voting-advice-applications-a-user-st/', 'une étude')} montre qu’une carte de ce type peut être plus difficile à interpréter.</p>
 <p>Des sujets sont absents des axes parce que leur sens est ambigu. Exemple : La France insoumise a voté la suppression des zones à faibles émissions, avec la droite. Compter ce vote comme un refus de l’écologie serait trompeur. De même, elle s’est abstenue sur les places réservées aux boursiers, car elle juge la mesure trop faible. Sur les droits, voter contre un texte européen peut aussi vouloir dire que la décision doit rester nationale. Le vote sur l’antisémitisme à l’université est hors des axes : tous les groupes disent le combattre, leur désaccord porte sur les sanctions. Tous ces votes figurent dans le ${'<a href="comparer.html#damier">tableau sujet par sujet</a>'}.</p>
+<h2 id="decouverte">La version Découverte</h2>
+<p>Elle s’adresse aux personnes qui suivent peu la politique. Elle pose ${decouverte.length} questions avec des mots simples. Les votes et le calcul sont les mêmes que dans les autres versions.</p>
+<p>Questions retenues : ${decouverte.map((q) => `<a href="votes.html#${q.id}">${e(q.simple.titre)}</a>`).join(', ')}.</p>
+<ul>
+<li><strong>Une question simplifiée perd des nuances.</strong> La question détaillée, le vote et les sources restent accessibles sous chaque question.</li>
+<li><strong>« Je ne sais pas » est une vraie réponse.</strong> Elle affiche un exemple, puis permet de passer. Une question passée ne compte pas.</li>
+<li><strong>Le résultat n’a ni classement ni pourcentage.</strong> Il montre les trois partis les plus proches, ou plus en cas d’égalité, par ordre alphabétique. Un candidat sans groupe peut y figurer si ses votes personnels sont assez nombreux. Avec des réponses au hasard, les deux premiers ont moins de cinq points d’écart dans 62 % des cas : un podium serait trompeur.</li>
+<li><strong>Les partis n’ont pas tous la même chance de ressortir.</strong> Avec des réponses au hasard, chacun apparaît parmi les partis affichés dans 29 % (Parti socialiste) à 40 % des cas (La France insoumise). Un test vérifie qu’en répondant comme une formation classée, on la retrouve en tête.</li>
+<li><strong>Les axes ne sont pas affichés</strong>, car il faut au moins deux votes par axe.</li>
+</ul>
 <h2 id="courte">La version courte</h2>
 <p>Elle contient ${courte.length} questions, dont deux par axe : c’est le minimum pour vous placer sur les ${nbAxes} axes. Nous avons cherché par calcul les combinaisons qui distinguent le mieux les formations, puis gardé celle dont les questions sont les plus faciles à comprendre. Un test vérifie qu’en répondant comme une formation classée, on la retrouve en tête.</p>
 <p>Questions retenues : ${courte.map((q) => `<a href="votes.html#${q.id}">${e(q.court)}</a>`).join(', ')}.</p>

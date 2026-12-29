@@ -4,7 +4,7 @@ Un site statique pour comparer ses avis aux **votes réels** des partis avant l'
 
 **Site : https://jbdoumenjou.github.io/sur-pieces-2027/**
 
-- Un questionnaire de 55 questions, avec une version courte de 20 questions et un choix par thèmes, chacune liée à un vote public de l'Assemblée nationale ou du Parlement européen.
+- Un questionnaire de 55 questions, avec une version Découverte de 12 questions simplifiées, une version courte de 20 questions et un choix par thèmes, chacune liée à un vote public de l'Assemblée nationale ou du Parlement européen.
 - Une fiche par candidat : parti, programme officiel, affaires judiciaires sourcées avec l'état de la procédure.
 - Les positions des programmes, question par question, avec une citation exacte et un lien.
 - Le détail des votes, parti par parti.

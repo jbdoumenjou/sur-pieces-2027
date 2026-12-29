@@ -30,7 +30,19 @@
     "url": "https://la1ere.franceinfo.fr/reunion/reforme-des-retraites-jour-de-greve-et-de-vote-a-l-assemblee-sur-l-abrogation-de-l-age-de-depart-a-64-ans-1592646.html"
    }
   ],
-  "courte": true
+  "courte": true,
+  "simple": {
+   "titre": "L'âge de la retraite",
+   "question": "Faut-il pouvoir partir à la retraite dès 62 ans ?",
+   "aujourdhui": "Une loi de 2023 fait passer l'âge de départ de 62 à 64 ans, peu à peu. Cette hausse est en pause jusqu'en 2028.",
+   "pour": "Partir plus tard est trop dur pour ceux qui ont commencé jeunes ou qui ont un métier pénible.",
+   "contre": "Il y a de moins en moins de travailleurs pour chaque retraité. Partir plus tôt coûte des milliards d'euros.",
+   "exemple": {
+    "cas": "Une personne est née en 1970.",
+    "oui": "elle peut partir dès 62 ans. Le montant dépend toujours de la durée cotisée.",
+    "non": "elle part plus tard, à 64 ans selon les règles actuelles."
+   }
+  }
  },
  {
   "id": "ultra-riches",
@@ -54,7 +66,19 @@
     "media": "Public Sénat",
     "url": "https://www.publicsenat.fr/actualites/economie/taxe-zucman-quels-sont-les-arguments-pour-et-les-arguments-contre"
    }
-  ]
+  ],
+  "simple": {
+   "titre": "Les impôts des très riches",
+   "question": "Avec plus de 100 millions d'euros, doit-on payer chaque année au moins 2 % de sa fortune en impôts ?",
+   "aujourdhui": "Ce minimum n'existe pas. Les députés l'ont voté en 2025, puis le Sénat l'a rejeté. Il concernerait environ 1 800 personnes.",
+   "pour": "Les plus riches paient, en proportion, moins d'impôts que les classes moyennes.",
+   "contre": "Des fortunes pourraient quitter la France. La valeur des entreprises serait aussi taxée.",
+   "exemple": {
+    "cas": "Une personne possède 200 millions d'euros et paie 1 million d'impôts par an.",
+    "oui": "elle doit payer au moins 4 millions. Elle ajoute donc 3 millions.",
+    "non": "elle continue à payer 1 million, selon les règles actuelles."
+   }
+  }
  },
  {
   "id": "arcelormittal",
@@ -164,7 +188,19 @@
     "url": "https://lcp.fr/actualites/lutter-inflation-encadrement-marges-proposition-de-loi-lfi-rejetee-242526"
    }
   ],
-  "courte": true
+  "courte": true,
+  "simple": {
+   "titre": "Le prix des courses",
+   "question": "Quand les prix montent trop, l'État doit-il pouvoir limiter les gains des supermarchés et des fabricants ?",
+   "aujourdhui": "Les entreprises choisissent librement ce qu'elles gagnent sur chaque produit. L'État peut bloquer un prix pendant une crise, mais il le fait rarement.",
+   "pour": "Pendant la hausse des prix, des entreprises ont gagné plus alors que des familles se privaient.",
+   "contre": "Des produits pourraient manquer en magasin, et les prix ne baisseraient pas longtemps.",
+   "exemple": {
+    "cas": "Le prix des pâtes augmente beaucoup en quelques mois.",
+    "oui": "la loi fixe une limite à ce que gagnent le fabricant et le magasin.",
+    "non": "ils restent libres. On compte sur la concurrence pour faire baisser le prix."
+   }
+  }
  },
  {
   "id": "indexation",
@@ -285,7 +321,19 @@
     "url": "https://www.banquedesterritoires.fr/encadrement-des-loyers-lassemblee-nationale-vote-la-prolongation-malgre-lobstruction-du-rn"
    }
   ],
-  "courte": true
+  "courte": true,
+  "simple": {
+   "titre": "Votre loyer",
+   "question": "Une ville doit-elle pouvoir fixer un loyer maximum ?",
+   "aujourdhui": "Environ 70 communes, dont Paris, peuvent le faire. C'est un essai, prolongé de deux ans.",
+   "pour": "Cela évite que les loyers montent trop là où il est difficile de se loger.",
+   "contre": "Des propriétaires risquent de ne plus louer, et il y aurait encore moins de logements.",
+   "exemple": {
+    "cas": "Vous cherchez un appartement dans une grande ville.",
+    "oui": "la ville peut décider que le loyer ne dépasse pas un maximum.",
+    "non": "le propriétaire fixe librement le loyer du nouveau locataire."
+   }
+  }
  },
  {
   "id": "squats",
@@ -404,7 +452,19 @@
     "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3434/AN/83"
    }
   ],
-  "courte": true
+  "courte": true,
+  "simple": {
+   "titre": "Le nombre de professeurs",
+   "question": "Faut-il recruter 10 000 professeurs de plus dans les écoles, collèges et lycées publics ?",
+   "aujourdhui": "Le nombre d'élèves baisse. Le projet de budget 2027 supprime 1 588 postes d'enseignants, dont 1 250 dans le public.",
+   "pour": "Des classes sont trop chargées et des professeurs absents ne sont pas remplacés.",
+   "contre": "Il y a moins d'élèves et l'État a des dettes. Mieux payer les professeurs serait plus utile.",
+   "exemple": {
+    "cas": "Il y a moins d'élèves à la rentrée.",
+    "oui": "on en profite pour alléger les classes et mieux remplacer les absents.",
+    "non": "le nombre de professeurs reste le même, ou baisse avec le nombre d'élèves."
+   }
+  }
  },
  {
   "id": "ecoles-privees",
@@ -484,7 +544,19 @@
     "url": "https://www.publicsenat.fr/actualites/economie/deserts-medicaux-les-mesures-coercitives-a-linstallation-divisent-les-senateurs"
    }
   ],
-  "courte": true
+  "courte": true,
+  "simple": {
+   "titre": "Trouver un médecin",
+   "question": "Faut-il limiter l'installation de nouveaux médecins là où ils sont déjà nombreux ?",
+   "aujourdhui": "Un médecin à son compte s'installe où il veut. En 2023, plus d'une personne sur dix n'avait pas de médecin traitant.",
+   "pour": "Les aides en argent n'ont pas suffi. Mieux répartir les médecins aiderait les endroits qui en manquent.",
+   "contre": "Cela ne crée pas de nouveaux médecins. Cette contrainte pourrait même en décourager certains.",
+   "exemple": {
+    "cas": "Un jeune médecin veut ouvrir un cabinet dans une ville où ils sont déjà nombreux.",
+    "oui": "il doit prendre la place d'un médecin qui s'en va, ou choisir une autre zone.",
+    "non": "il s'installe où il veut. On compte sur des aides ou sur plus de médecins formés."
+   }
+  }
  },
  {
   "id": "aide-a-mourir",
@@ -516,7 +588,19 @@
     "media": "Public Sénat",
     "url": "https://www.publicsenat.fr/actualites/parlementaire/fin-de-vie-le-senat-rejette-pour-la-troisieme-et-derniere-fois-le-droit-a-laide-a-mourir-le-dernier-mot-va-desormais-a-lassemblee-nationale"
    }
-  ]
+  ],
+  "simple": {
+   "titre": "La fin de vie",
+   "question": "Une personne gravement malade doit-elle pouvoir, sous conditions, recevoir une aide à mourir ?",
+   "aujourdhui": "Une loi de juillet 2026 le permet, mais on attend encore les textes pour l'appliquer. Il faut être majeur, avoir une maladie grave et incurable, et décider soi-même.",
+   "pour": "Les soins ne soulagent pas toutes les souffrances. Chacun doit pouvoir choisir une fin de vie digne.",
+   "contre": "Donner la mort n'est pas un soin. Il faut d'abord garantir à tous de mieux soulager la douleur.",
+   "exemple": {
+    "cas": "Un adulte a une maladie incurable à un stade avancé et une souffrance insupportable.",
+    "oui": "il peut demander une aide à mourir. Un soignant peut refuser d'y participer.",
+    "non": "il n'y a pas droit. Il peut être soulagé et faire arrêter ses traitements."
+   }
+  }
  },
  {
   "id": "avortement-europe",
@@ -840,7 +924,19 @@
     "media": "France 3 Hauts-de-France",
     "url": "https://france3-regions.franceinfo.fr/hauts-de-france/somme/amiens/loi-immigration-un-texte-qui-ne-donne-espoir-a-personne-regrettent-des-militants-des-droits-des-etrangers-2893580.html"
    }
-  ]
+  ],
+  "simple": {
+   "titre": "Les règles pour les étrangers",
+   "question": "Faut-il durcir les règles pour les étrangers qui veulent vivre en France et toucher des aides ?",
+   "aujourdhui": "Une loi votée fin 2023 allait dans ce sens. Le Conseil constitutionnel, qui contrôle les lois, en a annulé plus d'un tiers.",
+   "pour": "Moins de personnes viendraient. Les aides iraient à ceux qui sont installés ou qui travaillent.",
+   "contre": "Des familles qui vivent ici légalement deviendraient plus pauvres et auraient plus de mal à s'intégrer.",
+   "exemple": {
+    "cas": "Une famille étrangère vit légalement en France depuis un an et demande des allocations familiales.",
+    "oui": "elle attend plus longtemps. La loi de 2023 demandait cinq ans de présence, ou trente mois de travail.",
+    "non": "elle n'attend pas plus longtemps. Avant cette loi, il fallait six mois de présence."
+   }
+  }
  },
  {
   "id": "centres-retour",
@@ -980,7 +1076,19 @@
     "media": "franceinfo",
     "url": "https://www.franceinfo.fr/replay-radio/le-decryptage-eco/le-nouveau-devis-pour-les-six-futurs-reacteurs-nucleaires-epr2-enfle-deja-de-8_7659430.html"
    }
-  ]
+  ],
+  "simple": {
+   "titre": "Produire de l'électricité",
+   "question": "Faut-il construire plus vite de nouveaux réacteurs nucléaires ?",
+   "aujourdhui": "Six nouveaux réacteurs sont prévus, le premier vers 2038. En décembre 2026, le président en a annoncé huit de plus.",
+   "pour": "Le nucléaire émet peu de CO2. Il répondra à nos besoins en électricité, qui augmentent.",
+   "contre": "Ces chantiers coûtent cher et sont souvent en retard. Ils arriveront tard pour le climat.",
+   "exemple": {
+    "cas": "La France aura besoin de plus d'électricité.",
+    "oui": "on simplifie les démarches pour lancer des réacteurs le plus vite possible.",
+    "non": "on ralentit ou on arrête, par exemple pour miser plus sur le solaire et l'éolien."
+   }
+  }
  },
  {
   "id": "voitures-2035",
@@ -1009,7 +1117,19 @@
     "media": "Toute l'Europe",
     "url": "https://www.touteleurope.eu/environnement/le-parlement-europeen-approuve-la-fin-des-voitures-thermiques-en-2035/"
    }
-  ]
+  ],
+  "simple": {
+   "titre": "Votre prochaine voiture",
+   "question": "Faut-il interdire la vente de voitures neuves à essence ou diesel à partir de 2035 ?",
+   "aujourdhui": "C'est la règle en Europe depuis 2023, mais elle pourrait être assouplie. Les voitures d'occasion et celles qui roulent déjà ne sont pas concernées.",
+   "pour": "Les voitures rejettent beaucoup de CO2. Une date claire pousse les constructeurs vers l'électrique.",
+   "contre": "Le délai est court pour une industrie qui emploie beaucoup de monde et affronte une forte concurrence.",
+   "exemple": {
+    "cas": "En 2036, vous voulez acheter une voiture.",
+    "oui": "si elle est neuve, elle doit rouler sans émettre de CO2. L'occasion à essence reste possible.",
+    "non": "vous pouvez encore acheter une voiture neuve à essence, diesel ou hybride."
+   }
+  }
  },
  {
   "id": "pesticides",
@@ -1302,7 +1422,19 @@
     "url": "https://lcp.fr/actualites/armees-budget-priorites-tout-comprendre-sur-l-actualisation-de-la-programmation"
    }
   ],
-  "courte": true
+  "courte": true,
+  "simple": {
+   "titre": "L'argent de l'armée",
+   "question": "Faut-il augmenter le budget de l'armée plus que ce qui était déjà prévu ?",
+   "aujourdhui": "Une première hausse a été votée en 2023. Une loi de juillet 2026 y ajoute 36 milliards d'euros d'ici 2030.",
+   "pour": "La Russie est une menace et le monde est instable. L'armée a besoin de plus de matériel et de soldats prêts.",
+   "contre": "Cet argent manquera à l'hôpital, à l'école ou au climat, alors que l'État a déjà des dettes.",
+   "exemple": {
+    "cas": "L'État prépare le budget de l'armée jusqu'en 2030.",
+    "oui": "on garde les 36 milliards de plus, ou on va plus loin.",
+    "non": "on s'en tient à la hausse de 2023, ou on dépense moins."
+   }
+  }
  },
  {
   "id": "frontieres",
@@ -1529,7 +1661,19 @@
     "url": "https://lcp.fr/actualites/reseaux-sociaux-pourquoi-le-conseil-constitutionnel-a-censure-l-interdiction-pour-les"
    }
   ],
-  "courte": true
+  "courte": true,
+  "simple": {
+   "titre": "Les enfants et les réseaux sociaux",
+   "question": "Faut-il interdire les réseaux sociaux avant 15 ans ?",
+   "aujourdhui": "Une loi votée en juillet 2026 le prévoyait. Le Conseil constitutionnel, qui contrôle les lois, a annulé cette interdiction en août.",
+   "pour": "Ils favorisent l'anxiété, le manque de sommeil et le harcèlement chez les plus jeunes.",
+   "contre": "Cela limite la liberté de s'exprimer et la vie privée. Des messageries ou des jeux seraient aussi touchés.",
+   "exemple": {
+    "cas": "Un enfant de 13 ans veut ouvrir un compte sur un réseau social.",
+    "oui": "le réseau doit refuser, et donc vérifier l'âge de ses utilisateurs.",
+    "non": "pas d'interdiction générale. On peut agir par les parents, l'école ou d'autres règles."
+   }
+  }
  },
  {
   "id": "euro-numerique",

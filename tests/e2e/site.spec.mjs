@@ -120,6 +120,63 @@ test('version courte par défaut, puis suite sans perdre ses réponses', async (
   await expect(page.getByText(`Calcul fait sur vos ${nb + 1} réponses`)).toBeVisible();
 });
 
+test('version découverte : exemple, résultat sans score, puis suite avec la version courte', async ({ page }) => {
+  await page.goto('index.html');
+  await page.getByLabel(/^\s*Découverte/).check();
+  await expect(page.locator('#compte')).toContainText('12 questions');
+  await page.getByRole('button', { name: 'Commencer' }).click();
+  // « Je ne sais pas » montre un exemple avant de passer.
+  await expect(page.locator('.exemple')).toBeHidden();
+  await page.getByRole('button', { name: 'Je ne sais pas' }).click();
+  await expect(page.locator('.exemple')).toBeFocused();
+  await page.getByText('Voir la question détaillée et le vote').click();
+  await expect(page.getByRole('link', { name: /vote du/ })).toBeVisible();
+  await sansDebordement(page);
+  await axe(page);
+  await page.getByRole('button', { name: 'Passer cette question' }).click();
+  for (let i = 2; i <= 12; i++) {
+    await expect(page.locator('.etape')).toHaveText(`Question ${i} sur 12`);
+    await page.getByRole('button', { name: i % 2 ? 'Plutôt oui' : 'Plutôt non' }).click();
+  }
+  await expect(page.getByRole('heading', { name: 'Qui vote le plus souvent comme vous ?' })).toBeFocused();
+  await expect(page.getByText('vos 11 réponses')).toBeVisible();
+  const partis = await page.locator('#quiz > ul.resultats > li > h4').allTextContents();
+  expect(partis.length).toBeGreaterThanOrEqual(3);
+  expect(partis).toEqual([...partis].sort((a, b) => a.localeCompare(b, 'fr')));
+  await expect(page.locator('#quiz meter, #quiz .score, #quiz .axe')).toHaveCount(0);
+  expect(await page.locator('#quiz').innerText()).not.toMatch(/\b(null|undefined|NaN)\b|\d %/);
+  await page.getByText(/^Voir les autres résultats/).click();
+  await sansDebordement(page);
+  await axe(page);
+  // La suite garde les réponses et revient aux questions habituelles.
+  await page.getByRole('button', { name: /^Continuer avec 13 autres questions/ }).click();
+  await expect(page.locator('.etape')).toHaveText('Question 13 sur 25');
+  while (await page.locator('.etape').count()) await page.getByRole('button', { name: 'D’accord', exact: true }).click();
+  await expect(page.getByText('Calcul fait sur vos 24 réponses')).toBeVisible();
+});
+
+test('version découverte : trop de questions passées, puis retour sur celles-ci', async ({ page }) => {
+  await page.goto('index.html');
+  await page.getByLabel(/^\s*Découverte/).check();
+  await page.getByRole('button', { name: 'Commencer' }).click();
+  for (let i = 1; i <= 12; i++) {
+    await expect(page.locator('.etape')).toHaveText(`Question ${i} sur 12`);
+    if (i <= 7) await page.getByRole('button', { name: 'Plutôt oui' }).click();
+    else {
+      await page.getByRole('button', { name: 'Je ne sais pas' }).click();
+      await page.getByRole('button', { name: 'Passer cette question' }).click();
+    }
+  }
+  await expect(page.getByRole('heading', { name: 'Pas encore assez de réponses' })).toBeVisible();
+  await expect(page.locator('.resultats')).toHaveCount(0);
+  await axe(page);
+  await page.getByRole('button', { name: 'Revoir les questions passées' }).click();
+  await expect(page.locator('.etape')).toHaveText('Question 8 sur 12');
+  await page.getByRole('button', { name: 'Plutôt non' }).click();
+  await page.getByRole('button', { name: 'Voir mes résultats maintenant' }).click();
+  await expect(page.getByText('vos 8 réponses')).toBeVisible();
+});
+
 test('le dossier de vérification est en ligne et lié', async ({ page, request }) => {
   await page.goto('methode.html');
   const liens = await page.locator('a[href^="verification/"]').evaluateAll((l) => l.map((a) => a.href));

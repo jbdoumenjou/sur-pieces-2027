@@ -65,5 +65,11 @@ export function classer(entites, reponses) {
   };
 }
 
+/** Les `nb` premières formations d'un classement, et celles à égalité avec la dernière, par ordre alphabétique. */
+export function plusProches(classees, nb = 3) {
+  const pct = (e) => Math.round(e.score * 100);
+  return classees.filter((e) => pct(e) >= pct(classees[Math.min(nb, classees.length) - 1])).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+}
+
 /** Range les programmes : le plus de points communs d'abord, puis le moins de désaccords. À égalité, l'ordre reçu est gardé. */
 export const rangerProgrammes = (liste) => [...liste].sort((a, b) => b.oui - a.oui || a.non - b.non);
