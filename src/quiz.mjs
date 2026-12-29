@@ -187,16 +187,15 @@ function pourImpression() {
 
 /** Accords et désaccords d'une formation avec les réponses, sans pourcentage. */
 function carteSimple(e) {
-  const sujets = { oui: [], non: [], partage: [] };
+  const sujets = { oui: [], non: [], partage: [], absent: [] };
   for (const q of questions.filter((x) => reponses[x.id])) {
     const p = e.positions[q.id];
-    if (p === null || p === undefined) continue;
     const a = p * reponses[q.id].valeur;
-    sujets[a > 0.5 ? 'oui' : a < -0.5 ? 'non' : 'partage'].push(q.simple.titre);
+    sujets[p === null || p === undefined ? 'absent' : a > 0.5 ? 'oui' : a < -0.5 ? 'non' : 'partage'].push(q.simple.titre);
   }
   const ligne = (titre, l) => (l.length ? el('li', {}, el('strong', {}, `${titre} (${l.length}) : `), `${l.join(', ')}.`) : null);
   return el('li', { class: 'carte' }, el('h4', {}, e.nom), candidature(e),
-    el('ul', { class: 'sens' }, ligne('Comme vous', sujets.oui), ligne('Pas comme vous', sujets.non), ligne('Avis partagé ou abstention', sujets.partage)),
+    el('ul', { class: 'sens' }, ligne('Comme vous', sujets.oui), ligne('Pas comme vous', sujets.non), ligne('Avis partagé ou abstention', sujets.partage), ligne('Pas de vote connu', sujets.absent)),
     detail(e));
 }
 
@@ -224,6 +223,7 @@ function montrerResultatsSimples() {
     el('p', { class: 'note' }, 'C’est une première idée, pas un conseil de vote. Avec si peu de questions, d’autres partis peuvent être presque aussi proches de vous.'),
     actions(),
     el('h3', {}, 'Les plus proches de vos réponses'),
+    el('p', {}, 'Un désaccord éloigne plus qu’un avis partagé. Un sujet sans vote connu ne compte pas.'),
     el('ul', { class: 'resultats' }, ...proches.map(carteSimple)),
     autres.length ? el('details', {}, el('summary', {}, `Voir les autres résultats (${autres.length})`), el('ul', { class: 'resultats' }, ...autres.map(carteSimple))) : null,
     el('h3', {}, 'Ceux que nous ne pouvons pas comparer ici'),
