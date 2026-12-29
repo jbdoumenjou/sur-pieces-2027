@@ -233,7 +233,7 @@ function montrerResultatsSimples() {
     el('h3', {}, 'Qui décide de quoi ?'),
     el('ul', {},
       el('li', {}, el('strong', {}, 'Le président '), 'nomme le Premier ministre, dirige les armées, négocie les traités et peut dissoudre l’Assemblée nationale.'),
-      el('li', {}, el('strong', {}, 'Le Parlement '), '(les députés et les sénateurs) vote les lois et le budget. Presque toutes nos questions en dépendent. Celle sur les voitures dépend aussi de l’Europe.')),
+      el('li', {}, el('strong', {}, 'Le Parlement '), '(les députés et les sénateurs) vote les lois et le budget. Presque toutes nos questions en dépendent. Celle sur les discriminations dépend aussi de l’Europe.')),
     el('p', {}, 'Un président a donc besoin du Parlement pour appliquer une grande partie de son programme. ', el('a', { href: 'https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur' }, 'Lire la Constitution')),
     el('p', { class: 'nav' }, el('button', { type: 'button', class: 'discret', onclick: () => window.print() }, 'Imprimer ou enregistrer en PDF')),
     el('p', { class: 'doux ecran' }, 'Le résultat disparaît quand vous fermez la page. Le document contient vos opinions politiques : choisissez bien à qui vous l’envoyez.'),

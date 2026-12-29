@@ -394,8 +394,8 @@ const pageMethode = page('methode.html', 'Méthode, sources et limites', 'Commen
 <ul>
 <li><strong>Une question simplifiée perd des nuances.</strong> La question détaillée, le vote et les sources restent accessibles sous chaque question.</li>
 <li><strong>« Je ne sais pas » est une vraie réponse.</strong> Elle affiche un exemple, puis permet de passer. Une question passée ne compte pas.</li>
-<li><strong>Le résultat n’a ni classement ni pourcentage.</strong> Il montre les trois partis les plus proches, ou plus en cas d’égalité, par ordre alphabétique. Un candidat sans groupe peut y figurer si ses votes personnels sont assez nombreux. Avec des réponses au hasard, les deux premiers ont moins de cinq points d’écart dans 62 % des cas : un podium serait trompeur.</li>
-<li><strong>Les partis n’ont pas tous la même chance de ressortir.</strong> Avec des réponses au hasard, chacun apparaît parmi les partis affichés dans 29 % (Parti socialiste) à 40 % des cas (La France insoumise). Un test vérifie qu’en répondant comme une formation classée, on la retrouve en tête.</li>
+<li><strong>Le résultat n’a ni classement ni pourcentage.</strong> Il montre les trois partis les plus proches, ou plus en cas d’égalité, par ordre alphabétique. Un candidat sans groupe peut y figurer si ses votes personnels sont assez nombreux. Avec des réponses au hasard, les deux premiers ont moins de cinq points d’écart dans 63 % des cas : un podium serait trompeur.</li>
+<li><strong>Les partis n’ont pas tous la même chance de ressortir.</strong> Avec des réponses au hasard, chacun apparaît parmi les partis affichés dans 29 % (Parti socialiste) à 39 % des cas (La France insoumise). Un test vérifie qu’en répondant comme une formation classée, on la retrouve en tête.</li>
 <li><strong>Les axes ne sont pas affichés</strong>, car il faut au moins deux votes par axe.</li>
 </ul>
 <h2 id="courte">La version courte</h2>

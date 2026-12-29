@@ -808,7 +808,19 @@
     "url": "https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1723595"
    }
   ],
-  "courte": true
+  "courte": true,
+  "simple": {
+   "titre": "Les discriminations",
+   "question": "Faut-il de nouvelles règles contre le racisme et les discriminations, y compris dans la police et à l'école ?",
+   "aujourdhui": "Les discriminations sont déjà interdites. Une loi européenne pour étendre cette protection est bloquée depuis 2008.",
+   "pour": "L'origine pèse encore pour trouver un emploi ou un logement, et lors des contrôles de police.",
+   "contre": "Ces règles jettent le soupçon sur toute la police et divisent la société en groupes.",
+   "exemple": {
+    "cas": "Une personne pense que la police l'a contrôlée à cause de son origine.",
+    "oui": "on ajoute des règles, par exemple un organisme indépendant pour recevoir sa plainte.",
+    "non": "les lois actuelles interdisent déjà cela. Il faut surtout les appliquer."
+   }
+  }
  },
  {
   "id": "antisemitisme",
@@ -1117,19 +1129,7 @@
     "media": "Toute l'Europe",
     "url": "https://www.touteleurope.eu/environnement/le-parlement-europeen-approuve-la-fin-des-voitures-thermiques-en-2035/"
    }
-  ],
-  "simple": {
-   "titre": "Votre prochaine voiture",
-   "question": "Faut-il interdire la vente de voitures neuves à essence ou diesel à partir de 2035 ?",
-   "aujourdhui": "C'est la règle en Europe depuis 2023, mais elle pourrait être assouplie. Les voitures d'occasion et celles qui roulent déjà ne sont pas concernées.",
-   "pour": "Les voitures rejettent beaucoup de CO2. Une date claire pousse les constructeurs vers l'électrique.",
-   "contre": "Le délai est court pour une industrie qui emploie beaucoup de monde et affronte une forte concurrence.",
-   "exemple": {
-    "cas": "En 2036, vous voulez acheter une voiture.",
-    "oui": "si elle est neuve, elle doit rouler sans émettre de CO2. L'occasion à essence reste possible.",
-    "non": "vous pouvez encore acheter une voiture neuve à essence, diesel ou hybride."
-   }
-  }
+  ]
  },
  {
   "id": "pesticides",

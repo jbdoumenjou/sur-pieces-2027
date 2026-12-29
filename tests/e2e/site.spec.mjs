@@ -149,10 +149,10 @@ test('version découverte : exemple, résultat sans score, puis suite avec la ve
   await sansDebordement(page);
   await axe(page);
   // La suite garde les réponses et revient aux questions habituelles.
-  await page.getByRole('button', { name: /^Continuer avec 13 autres questions/ }).click();
-  await expect(page.locator('.etape')).toHaveText('Question 13 sur 25');
+  await page.getByRole('button', { name: /^Continuer avec 12 autres questions/ }).click();
+  await expect(page.locator('.etape')).toHaveText('Question 13 sur 24');
   while (await page.locator('.etape').count()) await page.getByRole('button', { name: 'D’accord', exact: true }).click();
-  await expect(page.getByText('Calcul fait sur vos 24 réponses')).toBeVisible();
+  await expect(page.getByText('Calcul fait sur vos 23 réponses')).toBeVisible();
 });
 
 test('version découverte : trop de questions passées, puis retour sur celles-ci', async ({ page }) => {
